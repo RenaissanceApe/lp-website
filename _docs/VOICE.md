@@ -74,7 +74,7 @@ short declarative sentences, real numbers, one point per paragraph, no selling u
 | V7 | **"We" is the studio, "you" is the reader.** "I" only in a signed Field Note. Never "our clients" when you mean "you". | — |
 | V8 | **Calm punctuation.** At most one em dash per paragraph, no exclamation marks, no ellipses for effect. | Count `—` and `!`. |
 | V9 | **Sentence case** for headings, buttons and labels in both languages: "Read more", not "Read More". Proper names keep their capitals (service names, products). | — |
-| V10 | **en-GB spelling, -ise forms**: colour, programme (a show programme; "program" only for software), organisation, visualisation, synchronise, centre, enquiry, licence (noun). The site mixes both today. | Grep: `-ize`, `color` outside CSS, `program ` used as a verb. |
+| V10 | **en-GB spelling, -ise forms**: colour, organisation, visualisation, synchronise, centre, enquiry, licence (noun). **program / programmed / programming** for consoles, show files and media servers (the computing sense, also en-GB); **programme** only as a noun for a scheme or an event programme ("the Portugal Events programme"). The site mixes these today. | Grep: `iz`, `color` outside CSS, `programme` used as a verb. |
 | V11 | **Numbers as numerals** for anything measured (4 hours, 48 hours, 6 to 12 weeks, 1,200 guests); words only for "one" in phrases like "one point of contact". Dates: `23 August 2026` (EN), `23 de agosto de 2026` (PT). | — |
 | V12 | **Headings name, body explains.** A heading says what the section is ("Two ways to engage"), not a slogan, unless it's a page's single hero line. | — |
 
