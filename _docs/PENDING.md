@@ -41,6 +41,25 @@ release. Section 3: decisions, each with the answer assumed until the owner give
 - [ ] Open any Portuguese page at desktop width and on a phone with the menu open: the quiz link
       reads "Descubra o seu serviço", on one line (`pt/legal.html` still has the old label, #94).
 
+### v1.62 Newsletter to Brevo
+
+- [ ] Merge this only once the n8n Brevo version is published (the "Switch the newsletter to
+      Brevo" issue), so the Legal page and the workflow change on the same day.
+- [ ] Open `/legal.html` and `/pt/legal.html`, "Third-party services" / "Serviços terceiros":
+      Brevo is listed where MailerLite was, and MailerLite appears nowhere on either page.
+- [ ] Sign up on Home with your own address, once in EN and once in PT: the confirmation email
+      comes from Brevo in that language; after you confirm, the contact is in the Brevo
+      newsletter list with SIGNUP_LANG, SIGNUP_PAGE, CONSENT_TEXT, CONSENT_SOURCE and CONSENT_AT
+      filled in, and the Notion contact still shows Consent Date and Consent Source.
+
+### v1.60 Legal page: every outside service named
+
+- [ ] Open `/legal.html` and `/pt/legal.html`, section "Third-party services" / "Serviços
+      terceiros": nine services are listed (GitHub Pages, Cloudflare, n8n Cloud, Notion,
+      MailerLite, Google (Gmail), Telegram, cal.com, Gumroad), and the sentence above the list
+      names Cloudflare.
+- [ ] Read each new sentence against what n8n v2-01 really does. If one is wrong, say which.
+
 ### v1.59 Contact and enquiry path
 
 - [ ] Services (EN and PT): click each "Ask about …" / "Pergunte sobre …" link. About opens at
@@ -148,8 +167,8 @@ out of the brand refresh (v1.56) and D48–D69 out of discovery run 1 (v1.57,
 [DISCOVERY.md](DISCOVERY.md)); D52 and D53 meant CE4 and CE5 were not built. D70 came out of
 Upkeep 2 (v1.58). D71–D76 came out of the Contact and enquiry path (v1.59): each is built as
 assumed, and stays that way unless the owner says otherwise. D89–D107 came out of the copy review (v1.64), built
-as assumed in the same way; they start at D89 because D77–D81 are used on `main` (v1.60 and
-v1.62) and D82–D88 by the open PR #83 (form front door).
+as assumed in the same way; they start at D89 because D77–D81 came out of v1.60 and v1.62
+and D82–D88 are held by the open PR #83 (form front door).
 
 | # | Question | Assumed until answered |
 |---|---|---|
@@ -229,6 +248,11 @@ v1.62) and D82–D88 by the open PR #83 (form front door).
 | D74 | **CE3.** On a phone, links to the form land on the reply promise ("within one business day"), not the top of the contact section: at 375 px the section from its top to the booking button is 770 px, taller than the screen, so landing at the top would hide the button. Keep this, or land at the section top and tighten the phone spacing of the contact details (a visual change)? | Kept: land on the reply promise |
 | D75 | **CE3.** The words "(required)" / "(obrigatório)" in the name, email and message labels (uppercase, in the label type). Yes to the wording? (D13: no other copy changes without your yes.) | Built as written |
 | D76 | **Working with us.** WW3 (an author block at the end of the articles) needs PW4's founder name, but D67 folds it into CR5, which runs before Proof of work. Build WW3 after PW4 ships, or inside CR5 with the studio name only? | After PW4 ships |
+| D77 | **T1.** The Telegram line says it "sends us an alert for each new enquiry" without saying what is in the alert. If the alert carries the visitor's name, email or message, should the line say so? | Left general |
+| D78 | **T1.** The Gmail line covers only the email to you about each new lead. Once the Sales desk sends visitors a receipt and questions from Gmail, the line needs a second clause, in that change's PR. Agreed? | Not mentioned until it ships |
+| D79 | **Brevo (lp-ops #65).** The contact form's optional email box sends people to MailerLite today, in its own group. The Brevo version sends them to Brevo too (a second list), so MailerLite can close. Keep that, or stop adding contact-form opt-ins to any list? | A second Brevo list, as today |
+| D80 | **Brevo.** After someone clicks the confirmation link, Brevo must open a page. The draft opens the Home page (`/` or `/pt/`). A "you're subscribed" page would be a new page in both languages. | Home page |
+| D81 | **Brevo.** The Legal line says Brevo "records when you confirmed"; the MailerLite line also said it records the IP address. Check in Brevo whether it keeps the IP of the confirmation; if it does, add it back to the line. | Time only |
 | D89 | **CR1.** English spelling: the site mixed US and British. British with -ise (colour, organisation, synchronise), "program" as the verb for consoles and show files; or US spelling throughout? | British with -ise |
 | D90 | **CR1.** The quiz's Portuguese name had three names. "Descubra o seu serviço" (nav, page title, buttons; EN stays "Find your fit"), or "Qual é o meu serviço?", or "Encontre o seu serviço"? | "Descubra o seu serviço" everywhere (CR6 changed the PT nav to it) |
 | D91 | **CR1.** About, the founder's title: the meta description says "creative director and technical director", the social-share description "creative director and lighting designer". Which is right? | Neither changed until you say |

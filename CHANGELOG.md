@@ -154,6 +154,50 @@ judged from here on: `_docs/VOICE.md`; what was found and where: `_docs/COPY_REV
 - A read-through of every page except legal, EN and PT: the telltale list in `_docs/VOICE.md` §3
   now finds nothing that isn't justified.
 
+v1.63 is reserved for the open PR #83 (the form front door), so this release follows v1.62.
+
+---
+
+## v1.62 — November 2026
+
+### Newsletter moves to Brevo: Legal page and intake contract (lp-ops #65)
+
+What a visitor sees: the Legal page (EN and PT) now names Brevo, not MailerLite, as the service
+that runs the newsletter and its confirmation email, in the services list and in the sentence
+above it. Brevo is not yet live: this release goes out together with the owner publishing the
+Brevo version of n8n workflow v2-01. The forms, their fields, consent wording and redirects are
+unchanged; `INTAKE.md` changes only in its "Downstream" note, which says where sign-ups go. The
+owner approved switching the newsletter to Brevo on 18 November 2026. Nothing new loads from
+another origin: the visitor's browser still only talks to n8n.
+
+---
+
+## v1.61 — November 2026
+
+### Roadmap brought up to date
+
+Nothing a visitor sees changes. `_docs/ROADMAP.md` now records what happened since v1.59: the
+repository's new name (`RenaissanceApe/lp-website`), v1.60 (T1) in "Built", PW1 of Proof of work
+in progress as draft PR #76 waiting on the owner's four cases, #77 folded into the Legal set, and
+a suggested order that finishes PW1 beside the copy review.
+
+---
+
+## v1.60 — November 2026
+
+### Legal page: every outside service named (T1)
+
+What a visitor sees: the privacy section of the Legal page now lists all nine outside services
+that handle visitors' data, not four. Added: Cloudflare (it sits in front of the site on every
+visit), Notion (stores enquiries and newsletter consent), MailerLite (runs the newsletter and its
+confirmation email), Google's Gmail (emails us each new enquiry) and Telegram (alerts us to each
+new enquiry). The sentence above the list said the browser contacts these services only when a
+form is sent or a link followed; that was not true for Cloudflare, so it now says every page
+passes through Cloudflare and GitHub Pages, and that the browser never contacts Notion,
+MailerLite, Google or Telegram directly. The owner approved changing these lines. No other
+wording changed, no form or field changed, `INTAKE.md` is unchanged, and nothing new loads from
+another origin. English and Portuguese changed together.
+
 ---
 
 ## v1.59 — November 2026
