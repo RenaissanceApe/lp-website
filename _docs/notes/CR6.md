@@ -32,7 +32,7 @@ is complete apart from the owner's open decisions and #88.
 ## Pending: new questions (section 3)
 - **`pt/legal.html` nav.** It still says "Qual é o meu serviço?" because legal pages were outside
   this set (#28, PR #83 also edits them). Assumed: the next PR that touches `pt/legal.html`
-  changes those two lines (issue filed).
+  changes those two lines (#94).
 - **About, "Within 1 business day" (label) beside "within one business day" (sentence).** Both are
   allowed by VOICE.md (V11 numerals for measured things; the label is a data line). Left as it is.
   Options: numerals in both, or keep.
