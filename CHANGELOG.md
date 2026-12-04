@@ -6,6 +6,200 @@ Format: version → date → what changed and why.
 
 ---
 
+## v1.64 — December 2026
+
+### Copy review: every page read against one voice guide (CR1–CR6)
+
+What a visitor sees: the same site, saying the same things in plainer sentences. Every page except
+the legal pages was read against a new voice guide (`_docs/VOICE.md`) in English and in
+Portuguese: dash asides, "not X but Y" flourishes, rhythm triplets and filler words are gone,
+labels and headings are in sentence case, English uses British spelling, and the Portuguese pages
+read as European Portuguese, with the English left-overs, Brazilian forms and word-for-word
+translations fixed. Where the English and Portuguese pages said different things, they now say
+the same. No number, claim, service, call to action, consent wording or form field changed;
+`INTAKE.md` is unchanged, no shared file (`base.css`, `site.css`, `site.js`, `fonts.css`) changed,
+and nothing loads from another origin.
+
+Not in this set: the legal pages (#28; the open PR #83 also edits them), so `pt/legal.html` still
+has the old Portuguese quiz label in its nav (#94); the eight engagement names in Title Case on
+Services and the quiz, which change together in one later PR (#88); and **Working with us**
+(WW1–WW3), which waits for the owner's facts (D57–D61). Closes #38 and #41. How the copy is
+judged from here on: `_docs/VOICE.md`; what was found and where: `_docs/COPY_REVIEW.md`.
+
+### CR1: the yardstick (voice guide and copy inventory)
+
+#### Added
+
+- `_docs/VOICE.md`: the voice guide for the copy review, in short rules you can check. What may
+  not change (numbers, claims, services, calls to action, the consent wording, legal pages); the
+  voice itself (Brand Book §10, "expert in repose"); a list of words and patterns that read as
+  machine-written or as generic marketing, each with what to do instead, and a grep command to
+  find them; European Portuguese rules beside the English ones, with Portuguese telltales and
+  Brazilian forms; a glossary of studio terms in both languages; and a checklist for each rewrite.
+- `_docs/COPY_REVIEW.md`: every piece of visitor copy on every page except legal, EN and PT,
+  read against that guide. 90 problems listed by page and by the step that rewrites them
+  (CR2–CR5), each with a snippet to find it, the rule it breaks and whether it must be fixed or
+  only considered. No page changed in this step.
+
+### CR2: Home, 404, thank-you and check-your-inbox
+
+#### Changed
+
+- **Home (EN and PT):** the four service cards say the same things in shorter, plainer sentences,
+  without the dash asides and "every cue, every beat, every transition" rhythm. "Read more" and
+  "What we do" are in sentence case. The closing banner is one sentence ("One partner for every
+  system on your show") instead of three fragments. The newsletter block names what it is
+  ("Newsletter", "Occasional emails from the studio") instead of "Stay in the loop / Keep up with
+  the latest news / Sign up today". US "synchronize" is now British "synchronise".
+- **Home (PT only):** the social-share description now lists the four services as the English one
+  does; "baseado em Portugal" is "sediado em Portugal"; the second service is named in full
+  ("Controlo de Cena & Automação"); the hero says "A parte criativa está pronta" and "em todo o
+  mundo" (as About does); the quiz button says "Descubra o seu serviço"; the "What we do" heading
+  no longer reads as a word-for-word translation; the grammar slip "aterro" is now "aterre"; the
+  email placeholder no longer writes "você".
+- **404 (EN and PT):** a shorter headline with the same joke, and the broken "never shipped to
+  site" is gone. PT: "Error 404" is now "Erro 404", and the closing line no longer assumes a male
+  reader.
+- **Thank you (EN and PT):** title in sentence case; the page no longer says "message received"
+  three times; PT uses "mensagem" throughout instead of "submissão". The reply time now says
+  "within one business day", the promise About already makes for the contact form (the only form
+  that lands on this page).
+- **Check your inbox (EN):** title in sentence case.
+
+### CR3: Services and About
+
+#### Changed
+
+- **Services (EN and PT):** most em dashes are gone (51 per language before; the ones left are
+  inside the visitors' own quoted questions). "Not X but Y" flourishes, rhythm triplets and
+  "-ing" tails are cut; two sales-deck headings are plain now ("Systems in sync",
+  "Infrastructure, planned from the start"). Labels and headings are in sentence case, except the
+  service names and the eight engagement names, which stay as the quiz shows them (#88). British
+  spelling (synchronise, visualisation); "grandMA2/grandMA3" and "Art-Net" as their makers write
+  them; "pre-viz" and "timecoded" as in the glossary. The closing box says "four questions" (the
+  quiz's real number) instead of "a few quick questions". The share descriptions now write "Show
+  Control & Automation" like the page.
+- **Services (PT only):** the three service headings that were still in English now show the
+  Portuguese names (Design de Espetáculo, Arquitetura de Sistemas, Direção Técnica). The English
+  sentence about lighting control networks is translated. "show" becomes "espetáculo" and
+  "load-in" becomes "montagem" in running text; Brazilian forms ("gambiarras", "roteamento",
+  "qual serviço") and calques ("tomar uma decisão confiante", "Transportamos caminhos de sinal",
+  "Chamador de Show") are fixed; the "Ask about…" links use the infinitive.
+- **About (EN and PT):** the three off-voice lines from #41 are rewritten: the opening quote
+  speaks as the studio, without "my passion"; "world-class" (PT "excelência… de classe mundial")
+  is gone; the contact heading is "Let's start with a conversation." (PT "Comecemos por uma
+  conversa.") instead of "Let's make something great." Also: "the only metric that truly matters"
+  loses "truly", "a signal flow that actually worked" loses "actually", value titles are in
+  sentence case, "Company / Organisation", and the form placeholders are a neutral local example
+  (Ana Costa, Production company, ana@example.com).
+- **About (PT only):** the value title matches the English ("Clareza antes da complexidade"), the
+  label reads "Trabalhamos com clientes" next to "Sediados em", and the quote is credited to the
+  "Gestor de Produção" like the English "Production Manager". Consent text, the "By submitting"
+  notice, field names and values, the client's quote and the hidden founder section are
+  unchanged.
+
+### CR4: Find your fit and Resources
+
+#### Changed
+
+- **Find your fit (EN and PT):** the page title is in sentence case, and the Portuguese page is
+  called "Descubra o seu serviço" everywhere (title, sharing preview, no-JS message). The four
+  result texts are shorter and plainer: no em-dash asides, no "actually", British spelling
+  ("synchronisation", "pre-visualisation") and "program" as the verb. One filler line is gone
+  from the Show Control result ("Real-time flexibility is what your situation demands.").
+- **Find your fit (PT only):** "Questão" is now "Pergunta", "show" is "espetáculo" and "load-in"
+  is "montagem" in running text, and four mistranslations are fixed ("qualquer coisa que se
+  movesse", "dotada de pessoal", "quantas vezes toca", "aterro"). Two lines the Portuguese results
+  had dropped are back ("not only contribute to it"; "for your suppliers and crew"). The
+  questions, answers, scoring and result logic are unchanged.
+- **Resources (EN and PT):** one description for search and for sharing (they said two different
+  things); a plainer hero ("Templates and training for live production"); the lead is one
+  sentence instead of three fragments; labels in sentence case; "who want to go deeper, faster"
+  removed. The "Coming soon" label and the "Academy launching soon" button are unchanged.
+
+### CR5: Field Notes hub, template and article
+
+#### Changed
+
+- **Field Notes hub (EN and PT):** when a filter has nothing in it, the page now says "Nothing in
+  this category yet" / "Ainda não há nada nesta categoria", the same in both languages, with no
+  date or launch promise (#38). The description (page, search and sharing) is one plain line
+  without "and the thinking behind the work". "Case studies" / "Casos de estudo" in sentence
+  case. In Portuguese the card date reads "agosto de 2026" and "excepção" is "exceção".
+- **Article (EN and PT):** two of the four "not X, it is Y" turns are now plain statements (the
+  half-budget line and "decide the type first"). In Portuguese: current spelling (exceção, tetos,
+  ações, diretamente, exatamente; "redacção" stays inside the quoted law title), "25 %", curly
+  quotes, "Abre a 1 de setembro", two clumsy phrases fixed, and the closing note now says
+  "Confirma" so the whole piece uses "tu". Facts, figures, dates, the citation and the ending are
+  unchanged.
+- **Article template (EN and PT):** the "Case study" tag example in sentence case; PT placeholder
+  "O corpo do artigo começa aqui." The ending is unchanged (D43).
+
+### CR6: read-through and telltale hunt
+
+#### Changed
+
+- **Navigation, Portuguese pages:** the quiz link in the top bar and the mobile menu reads
+  "Descubra o seu serviço", the name the quiz page, its title and its buttons already use (it said
+  "Qual é o meu serviço?"). Changed on every PT page that carries it except `pt/legal.html`,
+  which is outside this set (#94). English nav, mobile menu and footer text were already
+  consistent and are unchanged.
+- **Services (EN and PT):** in the Show Control "Where we intervene" table, the situation label
+  "Spectacular moments" / "Momentos espetaculares" is now "Big reveals" / "Grandes revelações",
+  matching the visitor's quote beside it ("We want the reveal…").
+- **Home (EN and PT):** the hidden screen-reader label on the second "Read more" link names the
+  service in full ("Show Control & Automation" / "Controlo de Cena & Automação").
+- **Find your fit (EN):** the Design Lead result says "handover", the word Services uses for the
+  same step (it said "handoff").
+- A read-through of every page except legal, EN and PT: the telltale list in `_docs/VOICE.md` §3
+  now finds nothing that isn't justified.
+
+v1.63 is reserved for the open PR #83 (the form front door), so this release follows v1.62.
+
+---
+
+## v1.62 — November 2026
+
+### Newsletter moves to Brevo: Legal page and intake contract (lp-ops #65)
+
+What a visitor sees: the Legal page (EN and PT) now names Brevo, not MailerLite, as the service
+that runs the newsletter and its confirmation email, in the services list and in the sentence
+above it. Brevo is not yet live: this release goes out together with the owner publishing the
+Brevo version of n8n workflow v2-01. The forms, their fields, consent wording and redirects are
+unchanged; `INTAKE.md` changes only in its "Downstream" note, which says where sign-ups go. The
+owner approved switching the newsletter to Brevo on 18 November 2026. Nothing new loads from
+another origin: the visitor's browser still only talks to n8n.
+
+---
+
+## v1.61 — November 2026
+
+### Roadmap brought up to date
+
+Nothing a visitor sees changes. `_docs/ROADMAP.md` now records what happened since v1.59: the
+repository's new name (`RenaissanceApe/lp-website`), v1.60 (T1) in "Built", PW1 of Proof of work
+in progress as draft PR #76 waiting on the owner's four cases, #77 folded into the Legal set, and
+a suggested order that finishes PW1 beside the copy review.
+
+---
+
+## v1.60 — November 2026
+
+### Legal page: every outside service named (T1)
+
+What a visitor sees: the privacy section of the Legal page now lists all nine outside services
+that handle visitors' data, not four. Added: Cloudflare (it sits in front of the site on every
+visit), Notion (stores enquiries and newsletter consent), MailerLite (runs the newsletter and its
+confirmation email), Google's Gmail (emails us each new enquiry) and Telegram (alerts us to each
+new enquiry). The sentence above the list said the browser contacts these services only when a
+form is sent or a link followed; that was not true for Cloudflare, so it now says every page
+passes through Cloudflare and GitHub Pages, and that the browser never contacts Notion,
+MailerLite, Google or Telegram directly. The owner approved changing these lines. No other
+wording changed, no form or field changed, `INTAKE.md` is unchanged, and nothing new loads from
+another origin. English and Portuguese changed together.
+
+---
+
 ## v1.59 — November 2026
 
 ### Contact and enquiry path: fewer steps from reading to asking (CE1–CE3)
