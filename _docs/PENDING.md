@@ -13,6 +13,34 @@ release. Section 3: decisions, each with the answer assumed until the owner give
 
 ## 2. To try by hand
 
+### v1.64 Copy review
+
+- [ ] Read `_docs/VOICE.md` §1 ("Meaning stays fixed") and say whether the frozen list is right;
+      it is the yardstick for every later copy change.
+- [ ] Skim `_docs/COPY_REVIEW.md`, "EN/PT mismatches in meaning": eight places where the English
+      and Portuguese pages said different things.
+- [ ] Home, EN and PT, on a phone and a desktop: read the four service cards, the banner above
+      the newsletter and the newsletter block. Each should read as one plain point, with no dashes.
+- [ ] Go to a page that doesn't exist (e.g. `/nope` and `/pt/nope`): the PT eyebrow reads
+      "Erro 404".
+- [ ] Send the contact form from About in each language: the thank-you page says you'll get a
+      reply within one business day.
+- [ ] Read Services top to bottom in Portuguese: no English left except the kept trade terms
+      (rig, rider, briefing, timecode, plot, patch, click track, show caller, ficheiro de show).
+- [ ] Services, Show Control, "Where we intervene": the fourth row is "Big reveals" / "Grandes
+      revelações".
+- [ ] On About, read the three #41 lines (opening quote, first paragraph, contact heading) in both
+      languages and say whether they sound like the studio.
+- [ ] Take Find your fit to a result in English and in Portuguese, and read the result text: it
+      should read as plainly as the answer cards.
+- [ ] Open Resources in both languages and check the hero and the two cards.
+- [ ] Open Field Notes in both languages, click "Case studies": the message says there is nothing
+      in this category yet, with no date.
+- [ ] Read the Portugal Events article in Portuguese: the note at the end addresses the reader as
+      "tu", like the rest of the piece.
+- [ ] Open any Portuguese page at desktop width and on a phone with the menu open: the quiz link
+      reads "Descubra o seu serviço", on one line (`pt/legal.html` still has the old label, #94).
+
 ### v1.59 Contact and enquiry path
 
 - [ ] Services (EN and PT): click each "Ask about …" / "Pergunte sobre …" link. About opens at
@@ -119,7 +147,9 @@ because rows from D71 on are still open. D21 was used as assumed by discovery ru
 out of the brand refresh (v1.56) and D48–D69 out of discovery run 1 (v1.57,
 [DISCOVERY.md](DISCOVERY.md)); D52 and D53 meant CE4 and CE5 were not built. D70 came out of
 Upkeep 2 (v1.58). D71–D76 came out of the Contact and enquiry path (v1.59): each is built as
-assumed, and stays that way unless the owner says otherwise.
+assumed, and stays that way unless the owner says otherwise. D82–D100 came out of the copy review (v1.64), built
+as assumed in the same way; they start at D82 because D77–D81 are already used on `main` (v1.60
+and v1.62).
 
 | # | Question | Assumed until answered |
 |---|---|---|
@@ -199,3 +229,22 @@ assumed, and stays that way unless the owner says otherwise.
 | D74 | **CE3.** On a phone, links to the form land on the reply promise ("within one business day"), not the top of the contact section: at 375 px the section from its top to the booking button is 770 px, taller than the screen, so landing at the top would hide the button. Keep this, or land at the section top and tighten the phone spacing of the contact details (a visual change)? | Kept: land on the reply promise |
 | D75 | **CE3.** The words "(required)" / "(obrigatório)" in the name, email and message labels (uppercase, in the label type). Yes to the wording? (D13: no other copy changes without your yes.) | Built as written |
 | D76 | **Working with us.** WW3 (an author block at the end of the articles) needs PW4's founder name, but D67 folds it into CR5, which runs before Proof of work. Build WW3 after PW4 ships, or inside CR5 with the studio name only? | After PW4 ships |
+| D82 | **CR1.** English spelling: the site mixed US and British. British with -ise (colour, organisation, synchronise), "program" as the verb for consoles and show files; or US spelling throughout? | British with -ise |
+| D83 | **CR1.** The quiz's Portuguese name had three names. "Descubra o seu serviço" (nav, page title, buttons; EN stays "Find your fit"), or "Qual é o meu serviço?", or "Encontre o seu serviço"? | "Descubra o seu serviço" everywhere (CR6 changed the PT nav to it) |
+| D84 | **CR1.** About, the founder's title: the meta description says "creative director and technical director", the social-share description "creative director and lighting designer". Which is right? | Neither changed until you say |
+| D85 | **CR1.** The Portuguese Field Note addresses the reader as "tu"; every other PT page uses the formal "você" form. Keep the informal voice for signed articles, or align? | Kept (the author's voice); CR5 made the closing note "tu" too |
+| D86 | **CR1, CR3.** "load-in" in Portuguese: "montagem" by default, "load-in" kept where the trade sense matters, one choice per page? PT About keeps "load-in" because the client's quote, which is frozen, uses it; Services and the quiz use "montagem". | As described |
+| D87 | **CR2.** Newsletter name: the Home block says "Newsletter · Occasional emails from the studio". If the newsletter is Field Notes by email, or has a set frequency, say so and the block can name it. | No such fact yet; as written |
+| D88 | **CR2.** "Built to perform under any condition" (System Architecture card on Home) is a broad promise. Keep, soften, or cut? | Kept (removing it drops a claim) |
+| D89 | **CR2.** Thank-you page: it still says "If you signed up for updates, check your inbox", though newsletter sign-ups now land on check-your-inbox. Remove the line? | Kept |
+| D90 | **CR2.** Home slogan "System-level thinking. Show-level results." kept as the page's one brand line; PT now reads "Pensamos no sistema. O resultado vê-se no espetáculo." Happy with both? | Yes |
+| D91 | **CR3 (#41).** About's opening quote was the founder speaking ("my passion"). The studio now speaks ("Design, lighting and video are what we do. Exploring and creating are what we enjoy most."). Or keep it first person and attribute it to the founder once the founder section (#42, D32) is published? | The studio speaks |
+| D92 | **CR3.** About's contact heading: "Let's start with a conversation." (it matches the "Start a conversation" buttons that link to it), or "Tell us about the show."? | "Let's start with a conversation." |
+| D93 | **CR3, CR4 (#88).** The eight engagement names stay in Title Case on Services and in the quiz ("On-Site Programming & Operation"; PT "Direção no Dia do Show"), so both pages match. Sentence case and "Direção no Dia do Espetáculo" on both pages in one later PR, or keep them as proper names? | Unchanged until both pages change together (#88) |
+| D94 | **CR4.** The Academy card on Resources says "soon" twice ("Coming soon" label and "Academy launching soon" button). The label is the card's text signal that it isn't live; the button was out of scope (D38). Leave? | Left |
+| D95 | **CR5.** The English article writes "500.000 €", "40.000 €" (Portuguese style); `_docs/VOICE.md` §4a says English uses "500,000 €". Commas in EN (article and the template's "1.000 €" example), or keep the dot everywhere? | Left (the article's numbers were frozen in this set) |
+| D96 | **CR5.** Template ending "Working on a production? Let's talk." / "A trabalhar numa produção? Fale connosco." is a rhetorical opener plus "Let's talk" (VOICE.md 3a/3b). Rewrite? Re-ask with D43 and WW3. | Left (D43, endings stay as they are) |
+| D97 | **CR5.** The article's date label "23 AUG 2026" / "23 AGO 2026" is abbreviated and upper case, while the hub card says "August 2026" / "agosto de 2026". Keep, or "23 August 2026" / "23 de agosto de 2026" in both places? | Left (data style) |
+| D98 | **CR6.** `pt/legal.html` nav still says "Qual é o meu serviço?": legal pages were outside this set (#28; PR #83 also edits them). The next PR that touches `pt/legal.html` changes those two lines (#94)? | Yes |
+| D99 | **CR6.** About shows "Within 1 business day" (a label) beside "within one business day" (a sentence). Both are allowed by VOICE.md (numerals for measured things; the label is a data line). Numerals in both, or keep? | Kept |
+| D100 | **CR6.** The English grep line in `_docs/VOICE.md` §3c misses "spectacular" and "magic". Add `spectacular\|magic` when VOICE.md next changes? | Not edited yet (shared doc) |
