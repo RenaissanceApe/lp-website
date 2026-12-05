@@ -129,7 +129,7 @@ running, and Jekyll is running only because Pages turns it on by default.
 English sits at the root; Portuguese, German, French and Spanish in `pt/`, `de/`,
 `fr/` and `es/`, with the same file names. Every page exists in all five, except
 `legal.html`, which is English and Portuguese only (the DE/FR/ES footers link to
-`/legal.html`). The pages of one page are separate files that must be changed
+`/legal.html`). The copies of a page are separate files that must be changed
 together. The language switcher (nav and mobile menu) links each page to its
 counterparts; the logo always points at the home page **of the current
 language**. Terms and register per language: `_docs/GLOSSARY.md`.

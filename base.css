@@ -481,6 +481,20 @@ nav :focus-visible,.mobile-menu :focus-visible {
   .mobile-menu { display: block; }
   .mobile-lang-switch { display: flex; align-items: center; }
 }
+/* Five languages in the switcher (v1.65): just above the mobile breakpoint
+   the bar runs out of room, so the links close up and the switcher drops its
+   slashes. The current language keeps its weight and underline. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav-links { gap: var(--space-lg); }
+  .lang-switch { gap: var(--space-sm); }
+  .lang-switch span[aria-hidden="true"] { display: none; }
+}
+/* The confirmation pages' short nav: on a phone the logo (a home link) and
+   the five languages fill the bar, and the card below has its own "Back to
+   home" button, so the text link steps aside. */
+@media (max-width: 600px) {
+  .nav-aside .nav-home { display: none; }
+}
 
 /* ── Footer (DESIGN.md "footer") ─────────────────────────────────────── */
 footer {
