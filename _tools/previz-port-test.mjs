@@ -40,7 +40,7 @@ const fail = msg => { console.error(`✗ ${msg}`); process.exit(1); };
 if (!fs.existsSync(path.join(tool, 'tests'))) fail(`no tool checkout at ${tool} (pass its path)`);
 
 function parts(rel) {
-  const src = fs.readFileSync(path.join(repo, rel), 'utf8');
+  const src = fs.readFileSync(path.join(repo, 'dist', rel), 'utf8');  // the built pages: npm run build first
   const json = /<script type="application\/json" id="pq-content">([\s\S]*?)<\/script>/.exec(src);
   const engine = /<script>\s*(\/\*[\s\S]*?\*\/\s*window\.PQEngine = [\s\S]*?)<\/script>/.exec(src);
   const screens = /<script>\s*(\/\*[^]*?\*\/\s*\(function \(\) \{[\s\S]*?)<\/script>\s*<\/body>/.exec(src);

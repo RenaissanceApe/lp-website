@@ -3,7 +3,13 @@
  *   node _tools/check.mjs                 # all checks
  *   node _tools/check.mjs --only links    # one check
  *   node _tools/check.mjs --list          # names
+ *   node _tools/check.mjs --root <dir>    # check another folder (default: dist/)
+ *
+ * The checks read the built site in dist/: run `npm run build` at the repository
+ * root first. SITE_ROOT=<dir> does the same as --root.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import * as htmlStructure from './checks/html-structure.mjs';
 import * as links from './checks/links.mjs';
 import * as parity from './checks/parity.mjs';
@@ -18,6 +24,12 @@ const argv = process.argv.slice(2);
 if (argv.includes('--list')) {
   for (const c of CHECKS) console.log(c.name);
   process.exit(0);
+}
+if (argv.includes('--root')) process.env.SITE_ROOT = path.resolve(argv[argv.indexOf('--root') + 1]);
+const { root } = await import('./checks/lib.mjs');
+if (!fs.existsSync(path.join(root(), 'index.html'))) {
+  console.error(`no site at ${root()}: run \`npm run build\` at the repository root first`);
+  process.exit(2);
 }
 const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
 const selected = only ? CHECKS.filter(c => c.name === only) : CHECKS;

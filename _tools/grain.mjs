@@ -61,6 +61,6 @@ const png = Buffer.concat([
   chunk('IEND', Buffer.alloc(0)),
 ]);
 
-const out = path.resolve(import.meta.dirname, '..', 'images', 'grain-tile-512.png');
+const out = path.resolve(import.meta.dirname, '..', 'public', 'images', 'grain-tile-512.png');
 fs.writeFileSync(out, png);
 console.log(`images/grain-tile-512.png  ${(png.length / 1024).toFixed(0)} KB`);

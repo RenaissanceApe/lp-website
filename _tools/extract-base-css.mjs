@@ -24,11 +24,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /* SITE_ROOT lets _tools/selftest.mjs point the extractor at a fixture site,
-   so check 6 can be proven to fire like the other five. */
+   so check 6 can be proven to fire like the other five.
+   Since the Astro migration the default is the built site in dist/ (run `npm run build`
+   first), and only --check runs there: base.css is edited by hand in public/base.css. */
 const ROOT = process.env.SITE_ROOT
   ? path.resolve(process.env.SITE_ROOT)
-  : path.resolve(import.meta.dirname, '..');
+  : path.resolve(import.meta.dirname, '..', 'dist');
 const CHECK = process.argv.includes('--check');
+if (!CHECK && !process.env.SITE_ROOT) {
+  console.error('Rewrite mode would write into dist/, which the next build replaces. Edit public/base.css ' +
+    'by hand and run with --check.');
+  process.exit(2);
+}
 
 /* ── Which selectors belong to the shared design system ──────────────────
    Curated rather than inferred, so the split stays reviewable. Each was

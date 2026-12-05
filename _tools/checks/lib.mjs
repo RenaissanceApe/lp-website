@@ -9,8 +9,12 @@ import path from 'node:path';
 
 /* The site root, read at call time rather than captured at import: the
    self-test points the checks at fixture directories, and a module-level
-   const would freeze on whichever fixture was loaded first. */
-const DEFAULT_ROOT = path.resolve(import.meta.dirname, '..', '..');
+   const would freeze on whichever fixture was loaded first.
+
+   Since the Astro migration the site is what the build writes to dist/, not the
+   repository: the checks read dist/ unless SITE_ROOT (or check.mjs --root) says
+   otherwise. Run `npm run build` at the repository root first. */
+const DEFAULT_ROOT = path.resolve(import.meta.dirname, '..', '..', 'dist');
 export const root = () =>
   process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : DEFAULT_ROOT;
 

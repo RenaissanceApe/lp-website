@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..', 'public');  // static files live in public/ since the Astro migration
 
 const IMAGES = [
   { file: 'images/og-image.jpg', title: 'The creative is ready.<br>Is the system?' },

@@ -1,0 +1,165 @@
+---
+/* The one layout: <head>, nav, mobile menu, language switcher and footer.
+ *
+ * A page passes its own <style> in the "style" slot (it lands between base.css and
+ * site.css, the order README "Shared files" requires), anything after site.js in the
+ * "head" slot (JSON-LD), and its <main> as the default slot. Both inline blocks use
+ * is:inline so Astro copies them as written. Recipe: _docs/ASTRO.md.
+ */
+import { LANGS, STRINGS, VERSION, fileOf, urlOf, rel } from '../lib/site.mjs';
+
+interface Props {
+  lang: 'en' | 'pt' | 'de' | 'fr' | 'es';
+  /** The page's path inside a language folder: 'index.html', 'field-notes/index.html'. */
+  page: string;
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** 'website' by default; null leaves og:type out (articles write their own after twitter:image). */
+  ogType?: string | null;
+  /** 'index, follow' by default; null leaves the robots meta out. */
+  robots?: string | null;
+  /** The languages the page exists in. Legal: ['en', 'pt']. */
+  langs?: string[];
+  /** The nav entry for this page, marked active: 'services' | 'about' | 'fieldNotes' | 'quiz'. */
+  active?: string;
+  /** Where "Get started" points; the About page points at its own #contact-form. */
+  ctaHref?: string;
+}
+
+const {
+  lang, page, title, description,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = `${urlOf('images/og-image.jpg')}`,
+  ogImageAlt = STRINGS[lang].ogImageAlt,
+  ogType = 'website',
+  robots = 'index, follow',
+  langs = LANGS,
+  active,
+} = Astro.props;
+
+const t = STRINGS[lang];
+const file = fileOf(lang, page);
+const to = (target) => rel(file, target);           // target: a path from the site root
+const inLang = (p) => to(fileOf(lang, p));           // p: a path inside this language
+const ctaHref = Astro.props.ctaHref ?? inLang('about.html#contact-form');
+
+const nav = {
+  services: inLang('services.html'),
+  about: inLang('about.html'),
+  fieldNotes: inLang('field-notes/index.html'),
+  quiz: inLang('quiz.html'),
+};
+// The current page's nav entry: class "active" (desktop) and aria-current="page" (both menus).
+const page_ = (key) => (key === active ? 'page' : undefined);
+const here = (key, cls = '') => [cls, key === active ? 'active' : ''].filter(Boolean).join(' ') || undefined;const switcher = langs.map((l) => ({ l, href: to(fileOf(l, page)), name: STRINGS[l].name }));
+const v = `?v=${VERSION}`;
+---
+<!DOCTYPE html>
+<html lang={t.htmlLang}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<link rel="icon" type="image/svg+xml" href={to('images/favicon.svg')} />
+<link rel="icon" type="image/png" sizes="32x32" href={to('images/favicon-32x32.png')} />
+<link rel="icon" type="image/png" sizes="16x16" href={to('images/favicon-16x16.png')} />
+<link rel="apple-touch-icon" sizes="180x180" href={to('images/apple-touch-icon.png')} />
+<link rel="manifest" href={to('site.webmanifest')} />
+<meta name="theme-color" content="#021829" />
+<link rel="canonical" href={urlOf(file)} />
+{langs.map((l) => <link rel="alternate" hreflang={l} href={urlOf(fileOf(l, page))} />)}
+<link rel="alternate" hreflang="x-default" href={urlOf(fileOf('en', page))} />
+{robots && <meta name="robots" content={robots} />}
+<meta name="description" content={description} />
+{ogType && <meta property="og:type" content={ogType} />}
+<meta property="og:site_name" content="Lumen and Pixel" />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:url" content={urlOf(file)} />
+<meta property="og:locale" content={t.ogLocale} />
+{langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={STRINGS[l].ogLocale} />)}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:image" content={ogImage} />
+<slot name="meta" />
+<link rel="stylesheet" href={`/fonts.css${v}`} />
+<link rel="stylesheet" href={`/base.css${v}`} />
+<slot name="style" />
+<link rel="stylesheet" href={`/site.css${v}`} />
+<noscript><style is:inline>.reveal{opacity:1;transform:none;}</style></noscript>
+<script is:inline>window.__lpRevealFailsafe=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("visible");});},4000);</script>
+<script is:inline src={`/site.js${v}`} defer></script>
+<slot name="head" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">{t.skipLink}</a>
+<nav aria-label={t.navLabel}>
+  <a href={inLang('index.html')} class="nav-logo" aria-label={t.logoLabel}>
+    <img class="nav-logo-mark" src={to('images/logo-mark.svg')} alt="Lumen and Pixel" width="236" height="236" />
+  </a>
+  <ul class="nav-links">
+    <li><a href={nav.services} class={here('services')} aria-current={page_('services')}>{t.services}</a></li>
+    <li><a href={nav.about} class={here('about')} aria-current={page_('about')}>{t.about}</a></li>
+    <li><a href={nav.fieldNotes} class={here('fieldNotes')} aria-current={page_('fieldNotes')}>{t.fieldNotes}</a></li>
+    <li><a href={nav.quiz} class={here('quiz', 'nav-quiz-link')} aria-current={page_('quiz')}>{t.quiz}</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href={ctaHref} class="nav-cta">{t.cta}</a>
+    <div class="lang-switch" role="group" aria-label={t.langSelector}>
+      {switcher.map(({ l, href, name }, i) => <Fragment>{i > 0 && <span aria-hidden="true">/</span>}<a href={href} hreflang={l} lang={l} class={l === lang ? 'active' : undefined} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}<span class="sr-only"> {name}</span></a></Fragment>)}
+    </div>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label={t.menuOpen} data-label-close={t.menuClose} aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label={t.menuLabel} aria-modal="true">
+  <ul>
+    <li><a href={nav.services} aria-current={page_('services')}>{t.services}</a></li>
+    <li><a href={nav.about} aria-current={page_('about')}>{t.about}</a></li>
+    <li><a href={nav.fieldNotes} aria-current={page_('fieldNotes')}>{t.fieldNotes}</a></li>
+    <li><a href={nav.quiz} aria-current={page_('quiz')}>{t.quiz}</a></li>
+  </ul>
+  <a href={ctaHref} class="mobile-cta">{t.cta}</a>
+  <div class="mobile-lang-switch" role="group" aria-label={t.langSelector}>
+    {switcher.map(({ l, href, name }, i) => <Fragment>{i > 0 && <span aria-hidden="true">/</span>}<a href={href} hreflang={l} lang={l} class={l === lang ? 'active' : undefined} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}<span class="sr-only"> {name}</span></a></Fragment>)}
+  </div>
+</div>
+
+<slot />
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Lumen and Pixel</span>
+    <div class="footer-nav" role="navigation" aria-label={t.footerLabel}>
+      <ul>
+        <li><a href={inLang('services.html')}>{t.services}</a></li>
+        <li><a href={inLang('about.html')}>{t.about}</a></li>
+        <li><a href={inLang('field-notes/index.html')}>{t.fieldNotes}</a></li>
+        <li><a href={inLang('resources.html')}>{t.resources}</a></li>
+        <li><a href={inLang('about.html#contact-form')}>{t.contact}</a></li>
+      </ul>
+    </div>
+    <ul class="footer-social">
+      <li><a href="https://www.instagram.com/lumenandpixel" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-and-pixel" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={to(`${t.legalPage}#privacy`)}>{t.privacy}</a></li>
+      <li><a href={to(`${t.legalPage}#terms`)}>{t.terms}</a></li>
+      <li><a href={to(`${t.legalPage}#cookies`)}>{t.cookies}</a></li>
+    </ul>
+    <span class="footer-copy" data-copyright-year>© Lumen and Pixel 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>

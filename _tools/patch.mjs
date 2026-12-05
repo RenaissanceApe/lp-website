@@ -68,7 +68,7 @@ if (import.meta.filename === path.resolve(process.argv[1] ?? '')) {
   const i = process.argv.indexOf('--seed');
   const seed = i > -1 ? Number(process.argv[i + 1]) : 77;
   if (!Number.isInteger(seed)) { console.error('--seed needs a whole number'); process.exit(1); }
-  const out = path.resolve(import.meta.dirname, '..', 'images', 'patterns');
+  const out = path.resolve(import.meta.dirname, '..', 'public', 'images', 'patterns');
   fs.mkdirSync(out, { recursive: true });
   const files = {
     /* 20 × 12 marks at a 24 px cell: 1920 × 1152 px, each mark 120 px. */

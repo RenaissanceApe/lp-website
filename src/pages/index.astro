@@ -1,44 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Lumen and Pixel</title>
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#021829" />
-  <link rel="canonical" href="https://www.lumenandpixel.com/" />
-<link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/" />
-<link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/" />
-<link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/" />
-<link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/" />
-<link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/" />
-<link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/" />
-  <meta name="robots" content="index, follow" />
-  <meta name="description" content="Lumen and Pixel — live event production studio based in Portugal. Show Design, Show Control & Automation, System Architecture, and Technical Direction." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Lumen and Pixel" />
-<meta property="og:title" content="Lumen and Pixel" />
-<meta property="og:description" content="Lumen and Pixel — a live event production studio based in Portugal. Show Design, Show Control &amp; Automation, System Architecture, and Technical Direction." />
-<meta property="og:url" content="https://www.lumenandpixel.com/" />
-<meta property="og:locale" content="en_GB" />
-<meta property="og:locale:alternate" content="pt_PT" />
-<meta property="og:locale:alternate" content="de_DE" />
-<meta property="og:locale:alternate" content="fr_FR" />
-<meta property="og:locale:alternate" content="es_ES" />
-<meta property="og:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Lumen and Pixel logo and the line “The creative is ready. Is the system?” on dark blue" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Lumen and Pixel" />
-<meta name="twitter:description" content="Lumen and Pixel — a live event production studio based in Portugal. Show Design, Show Control &amp; Automation, System Architecture, and Technical Direction." />
-<meta name="twitter:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
-<link rel="stylesheet" href="/fonts.css?v=1.65" />
-<link rel="stylesheet" href="/base.css?v=1.65" />
-<style>
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  lang="en"
+  page="index.html"
+  title="Lumen and Pixel"
+  description="Lumen and Pixel — live event production studio based in Portugal. Show Design, Show Control & Automation, System Architecture, and Technical Direction."
+  ogDescription="Lumen and Pixel — a live event production studio based in Portugal. Show Design, Show Control & Automation, System Architecture, and Technical Direction."
+>
+<Fragment slot="style"><style is:inline>
 body{display:flex;flex-direction:column;}
   /* ── HERO: Signal Glow (green-500 radial at 42% over blue-700) under sand grain ── */
   .hero{min-height:max(640px,100vh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(68px + var(--space-3xl)) 0 var(--space-4xl);overflow:hidden;background:var(--bg);}
@@ -109,12 +79,8 @@ body{display:flex;flex-direction:column;}
     .service-grid{grid-template-columns:1fr;}
     .service-card{padding:var(--space-xl) var(--space-lg);}
   }
-</style>
-<link rel="stylesheet" href="/site.css?v=1.65" />
-<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
-<script>window.__lpRevealFailsafe=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("visible");});},4000);</script>
-<script src="/site.js?v=1.65" defer></script>
-  <script type="application/ld+json">
+</style></Fragment>
+<Fragment slot="head"><script is:inline type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -137,42 +103,7 @@ body{display:flex;flex-direction:column;}
       "https://www.linkedin.com/company/lumen-and-pixel"
     ]
   }
-  </script>
-</head>
-<body>
-<a href="#main-content" class="skip-link">Skip to main content</a>
-<nav aria-label="Main navigation">
-  <a href="index.html" class="nav-logo" aria-label="Lumen and Pixel — home">
-    <img class="nav-logo-mark" src="images/logo-mark.svg" alt="Lumen and Pixel" width="236" height="236" />
-  </a>
-  <ul class="nav-links">
-    <li><a href="services.html">Services</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="field-notes/index.html">Field Notes</a></li>
-    <li><a href="quiz.html" class="nav-quiz-link">Find your fit</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="about.html#contact-form" class="nav-cta">Get started</a>
-    <div class="lang-switch" role="group" aria-label="Language selector">
-      <a href="index.html" hreflang="en" lang="en" class="active" aria-current="true">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="pt/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="de/index.html" hreflang="de" lang="de">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="fr/index.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="es/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
-    </div>
-  </div>
-  <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" data-label-close="Close navigation menu" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-modal="true">
-  <ul>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="field-notes/index.html">Field Notes</a></li>
-    <li><a href="quiz.html">Find your fit</a></li>
-  </ul>
-  <a href="about.html#contact-form" class="mobile-cta">Get started</a>
-  <div class="mobile-lang-switch" role="group" aria-label="Language selector">
-    <a href="index.html" hreflang="en" lang="en" class="active" aria-current="true">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="pt/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="de/index.html" hreflang="de" lang="de">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="fr/index.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="es/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
-  </div>
-</div>
+  </script></Fragment>
 
 <main id="main-content">
 <section class="hero grain">
@@ -304,29 +235,4 @@ body{display:flex;flex-direction:column;}
 </div>
 
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <span class="footer-logo">Lumen and Pixel</span>
-    <div class="footer-nav" role="navigation" aria-label="Footer">
-      <ul>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="field-notes/index.html">Field Notes</a></li>
-        <li><a href="resources.html">Resources</a></li>
-        <li><a href="about.html#contact-form">Contact</a></li>
-      </ul>
-    </div>
-    <ul class="footer-social">
-      <li><a href="https://www.instagram.com/lumenandpixel" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.linkedin.com/company/lumen-and-pixel" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="legal.html#privacy">Privacy</a></li>
-      <li><a href="legal.html#terms">Terms</a></li>
-      <li><a href="legal.html#cookies">Cookies</a></li>
-    </ul>
-    <span class="footer-copy" data-copyright-year>© Lumen and Pixel 2026</span>
-  </div>
-</footer>
-
-</body>
-</html>
+</Layout>

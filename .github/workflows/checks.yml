@@ -1,8 +1,10 @@
 # Site checks. Nothing here touches the published site — GitHub Pages deploys
 # from main independently of this workflow.
 #
-# What each check protects is documented in _tools/checks/*.mjs. Run the same
-# checks locally with:  cd _tools && npm ci && npm run check
+# Since the Astro migration the checks read the built site: this workflow builds
+# it into dist/ first. What each check protects is documented in
+# _tools/checks/*.mjs. Run the same locally with:
+#   npm ci && npm run build && (cd _tools && npm ci && node check.mjs)
 name: checks
 
 on:
@@ -22,12 +24,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: _tools/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            _tools/package-lock.json
+
+      - name: Install Astro
+        run: npm ci
+
+      - name: Build the site into dist/
+        run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+
+      # Every converted page must come out identical to the static page it
+      # replaces. The reference is where this branch last met main (the
+      # merge base), so a later change on main shows up as "behind main" in a
+      # sync, not as a red check here. Needs the full history (fetch-depth 0).
+      - name: Compare the build with the static site
+        run: |
+          git fetch --no-tags origin main
+          node _tools/compare-build.mjs --no-build --ref "$(git merge-base HEAD FETCH_HEAD)"
 
       - name: Install dev tooling
         working-directory: _tools
@@ -67,5 +90,5 @@ jobs:
         working-directory: _tools
         run: node selftest.mjs
 
-      - name: Run site checks
+      - name: Run site checks on dist/
         run: node _tools/check.mjs
