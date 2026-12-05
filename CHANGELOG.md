@@ -6,6 +6,124 @@ Format: version → date → what changed and why.
 
 ---
 
+## v1.65 — December 2026
+
+### Languages: German, French and Spanish (TR1–TR5)
+
+What a visitor sees: the whole site, except the legal pages, now in German, French and Spanish
+beside English and Portuguese, at `/de/`, `/fr/` and `/es/`. A five-language switcher sits in the
+nav and the mobile menu of every page and goes to the same page in the chosen language. German,
+French and Spanish pages carry no form: where English has the contact or newsletter form, they say
+the studio replies in English or Portuguese and link to the English form (D19), so `INTAKE.md`, n8n
+and the newsletter are unchanged. The legal pages stay English and Portuguese (D20). Nothing loads
+from another origin. `base.css` and `site.js` changed, so every page asks for the shared files
+with `?v=1.65`. Decisions D17–D20 were taken on 5 Dec 2026 (lp-ops #148, D-1205-W6 to W8).
+
+### TR1: groundwork
+
+#### Added
+
+- `de/`, `fr/`, `es/`: every page except legal, same file names as English (D17, D20). Each
+  started as a placeholder copy of the English page with the right `lang`, canonical, `og:url`,
+  `og:locale`, `hreflang` and asset paths.
+- The language switcher for five languages in the nav and the mobile menu of every page: EN · PT ·
+  DE · FR · ES, each pointing at the same page in that language (on `legal.html` and
+  `pt/legal.html`: EN and PT only). Each link carries `lang` and `hreflang` and its language's own
+  name for screen readers ("DE Deutsch"); the current language is bold and underlined, not only a
+  different colour; the slashes are hidden from screen readers; the group is labelled in the
+  page's language.
+- `hreflang` for all five languages and `x-default` on every page (legal: EN and PT), and the
+  matching `og:locale:alternate` tags. `sitemap.xml` lists every indexable page in each of its
+  languages, with all alternates (32 entries, from 14).
+- The no-form block (D19): where the English page has the contact or the newsletter form, German,
+  French and Spanish pages have a `.no-form` block (styled in `base.css`) that keeps the form's
+  `id`, says the studio replies in English or Portuguese, and links to the English form. No new
+  `lang` or `source_page` value.
+- `_docs/GLOSSARY.md`: the studio's terms in German, French and Spanish beside VOICE.md §5, the
+  register (Sie, vous, usted), each language's dates, numbers, quotes and punctuation, and the
+  fixed lines (language names, the no-form block).
+- The `parity` check covers five languages: every page in each of its languages, `hreflang` for
+  each pointing at the right file, no `hreflang` for a page that does not exist, legal in EN and
+  PT only, no form on a DE/FR/ES page and a `.no-form` block for each English form, and page CSS
+  and JavaScript identical to English. Nine new self-tests prove it fires (44 in all).
+
+#### Changed
+
+- The menu button's label follows the page's language: `site.js` keeps the label the markup
+  starts with for "open" and reads "close" from the button's `data-label-close` (#95: Portuguese
+  pages heard "Close navigation menu" in English after the first tap).
+- Between 901 and 1180 px the desktop nav closes up (24 px between links, no slashes in the
+  switcher) so five languages and longer German labels fit. Below 600 px the confirmation pages'
+  nav drops its "Back to home" text link: the logo is a home link and the card has the same
+  button.
+- `?v=1.65` on the four shared files in every page (`base.css`, `site.js` changed).
+- README: five languages, the no-form block, the parity check's new reach.
+
+### TR2: German
+
+#### Changed
+
+- Every page in `de/` is now in German (de-DE, "Sie"), translated from the English text of the
+  copy review (v1.64): Home, Services, About, Find your fit (the quiz, with its questions, answers
+  and results), Resources, Field Notes, the Field Note on Portugal Events, the article template,
+  404, and the two confirmation pages. The nav, mobile menu, footer, page titles, descriptions,
+  social-card text, image `alt` text, screen-reader labels and JSON-LD are German too.
+- German pages no longer carry the placeholder `noindex`, so search engines can list them (the
+  quiz, 404, the confirmation pages and the article template keep their own `noindex, nofollow`).
+- The no-form blocks on Home and About use the glossary's German lines.
+- Nav labels: Leistungen · Über uns · Field Notes · Welcher Service passt? · Jetzt anfragen. They
+  fit the bar at 920 px.
+
+### TR3: French
+
+#### Changed
+
+- Every page in `fr/` is now in French (fr-FR, "vous"), translated from the v1.64 English: visible
+  text, titles, meta and social descriptions, JSON-LD text, alt text, screen-reader labels, the
+  quiz's questions, answers and results, the Field Notes filters and empty message, and the
+  no-form blocks.
+- The placeholder `noindex` line is gone from every French page.
+- French typography: a no-break space before `; : ! ?` and inside « ».
+
+### TR4: Spanish
+
+#### Changed
+
+- Every page in `es/` is now in European Spanish (es-ES, "usted"), translated from the v1.64
+  English text, with the same reach as German and French.
+- The `noindex` placeholder line is gone from every `es/` page. Pages that were `noindex,
+  nofollow` in English still are.
+
+### TR5: second reading, checks in the browser, docs
+
+#### Changed
+
+- A second reader went through every page in each language against the glossary and the voice
+  guide. German: 25 fixes in six pages (calques such as "bevor sich die Türen öffnen", the
+  Technical Direction text where a sentence starting "Sie" read as "you", a leftover
+  "Corporate", one en dash for the title separator). French: 54 fixes in six pages (36 missing
+  no-break spaces before `:` and `?` on Services, an English "Back to Field Notes" and a
+  `{N}` placeholder left in visible text, anglicisms such as "timing", "nodes", "en live").
+  Spanish: 6 fixes (newsletter is "Boletín" throughout, "rutas de señal", "visitas técnicas", a
+  button in the infinitive). No number, claim or link changed.
+- The Field Note's link-preview image in German, French and Spanish shows the article's line in
+  that language (`images/og/portugal-events-de.jpg`, `-fr.jpg`, `-es.jpg`, from `_tools/og.mjs`),
+  with the `alt` text to match.
+- `CLAUDE.md` and `README.md` state the rules for five languages: every page mirrors into `pt/`,
+  `de/`, `fr/` and `es/`; legal pages and forms stay EN and PT; the done-checklist and the browser
+  check cover each of a page's languages.
+- `_docs/GLOSSARY.md` §4: the terms the translators chose (labels, engagement modes, trade terms).
+
+#### Checked
+
+- In a browser, in all five languages: the switcher on every page goes to the same page in each
+  language and back; `hreflang` and canonical agree; the no-form links resolve to the English
+  form and sign-up; the quiz reaches a result; the Field Notes filters show and hide the empty
+  line; 375 px with the menu open and 1440 px; the nav at 920 px without overlap; with JavaScript
+  off, the content is shown.
+
+---
+
 ## v1.64 — December 2026
 
 ### Copy review: every page read against one voice guide (CR1–CR6)

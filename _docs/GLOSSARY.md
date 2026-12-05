@@ -99,3 +99,64 @@ block, with these words:
 
 Text around the block that still talks about a form ("Send a message", "Leave your email address
 to subscribe") is rewritten to fit the block, in the translator's words.
+
+## 4. Terms chosen in translation (TR2–TR5)
+
+Chosen by the translators and confirmed by the second readers in TR5 (v1.65). Use them as the
+terms in §2.
+
+### Labels and buttons
+
+| EN | German | French | Spanish |
+|---|---|---|---|
+| Services · About (nav) | Leistungen · Über uns | Services · À propos | Servicios · Sobre nosotros |
+| Get started (nav button) | Jetzt anfragen | Nous contacter | Empezar |
+| Start a conversation | Gespräch beginnen | Prendre contact | Iniciar una conversación |
+| Explore services | Leistungen ansehen | Découvrir les services | Ver servicios |
+| Read more | Mehr erfahren | En savoir plus | Leer más |
+| Ask about (a service) | Anfrage zu … | Parler de … | Consultar sobre … |
+| Back to home | Zur Startseite | Retour à l’accueil | Volver al inicio |
+| Contact us (button) | — | — | Contactar (the footer link stays "Contacto") |
+| Service 01 (eyebrow) | Leistung 01 | Service 01 | Servicio 01 |
+| Privacy · Terms · Cookies (footer) | Datenschutz · Nutzungsbedingungen · Cookies | Confidentialité · Conditions · Cookies | Privacidad · Condiciones · Cookies |
+| Newsletter | Newsletter | newsletter | boletín |
+| Case studies · article (Field Notes filters) | Fallstudien · Artikel | Études de cas · article | Casos prácticos · artículo |
+
+### Engagement modes (Services and the quiz)
+
+| EN | German | French | Spanish |
+|---|---|---|---|
+| Design Lead · Design Support | Design-Leitung · Design-Unterstützung | Conception complète · Appui à la conception | Dirección del diseño · Apoyo al diseño |
+| On-Site Programming & Operation | Programmierung & Betrieb vor Ort | Programmation & exploitation sur place | Programación y operación in situ |
+| Pre-Production Programming | Programmierung in der Vorproduktion | Programmation en préproduction | Programación en preproducción |
+| Full Architecture · Audit & Review | Komplette Architektur · Audit & Prüfung | Architecture complète · Audit & revue | Arquitectura completa · Auditoría y revisión |
+| Full Production Cycle · Show-Day Direction | Kompletter Produktionszyklus · Leitung am Showtag | Cycle de production complet · Direction le jour J | Ciclo de producción completo · Dirección el día del evento |
+
+French Services tabs are shortened to Conception / Contrôle / Architecture / Direction technique.
+
+### Trade terms
+
+| EN | German | French | Spanish |
+|---|---|---|---|
+| pre-production | Vorproduktion | préproduction | preproducción |
+| site visit | Ortsbesichtigung | visite technique | visita técnica |
+| discovery call | Erstgespräch | appel découverte | — |
+| business day · calendar day | Werktag · Kalendertag | jour ouvré · jour calendaire | día hábil · día natural |
+| operator (console) | Operator (kept) | pupitreur | operador |
+| comms | — | intercom | intercom |
+| click track | Clicktrack (kept) | piste de clic | pista de claqueta |
+| run-through | — | filage | pasada |
+| patch sheet | Patch-Liste | — | hoja de patch |
+| department (crew) | Gewerk | équipe | — |
+| in-house venue technicians | Haustechnik | — | — |
+| point of contact | Ansprechperson | interlocuteur unique | único interlocutor |
+| technical producer | — | régie technique | producción técnica |
+| show caller (as a service) | Show Caller | show caller | Regiduría |
+| wrap | — | clôture | — |
+| eligible cost · eligible base | förderfähig | coût éligible · assiette éligible | gasto subvencionable · base subvencionable |
+| store · Academy | Shop · Akademie | boutique · Académie | tienda · Academia |
+| Trusted by (client logos) | Kunden | — | — |
+
+German also keeps these English trade words in running text, as German crews use them: Reveal,
+Screen, Equipment, Downbeat, Timeline (with Operator and Clicktrack above). French keeps "spec".
+A dash means the page has no such line yet; pick the term the same way when one appears.

@@ -17,6 +17,10 @@ four cases; #77 (a Legal sentence that Cloudflare makes untrue) is open. Nothing
 (CR1–CR6) is on `test` as v1.64, without Working with us (D57–D61 not given). v1.63 is held for
 the open PR #83 (the form front door). PW1 is still a draft (#76).
 
+**State on 2026-12-05.** Languages (TR1–TR5) is on `test` as v1.65: the site in German, French
+and Spanish beside English and Portuguese, without forms or legal pages in the new languages
+(D17–D20, decided on lp-ops #148, D-1205-W6 to W8). Next: the Previz quadrant (PQ1).
+
 ## Next
 
 ### 1. Previz maturity quadrant: the 3D previsualization assessment, live on the site
@@ -27,29 +31,12 @@ tool visitors use, linked from Resources, in the site's brand and languages.
 | Step | What | Needs | Owns |
 |---|---|---|---|
 | **PQ1** | Bring the tool in: its files under a tools path, working as static pages with zero off-origin requests, result reachable without giving an email | access to the tool's repository (D14, D15) | the tool's folder |
-| **PQ2** | Brand and languages: tokens, type and components from `base.css`; EN and PT; copy to `_docs/VOICE.md` | PQ1, CR1 | the tool's folder |
-| **PQ3** | Connect: cards on `resources.html` and `pt/`, nav slot if wanted, sitemap, `hreflang`, OG image; if it collects an email, the form and `INTAKE.md` (D16) | PQ2 | `resources.html`, `sitemap.xml`, `INTAKE.md` |
+| **PQ2** | Brand and languages: tokens, type and components from `base.css`; EN and PT, then DE, FR and ES to `_docs/GLOSSARY.md` (no form in DE/FR/ES, D19); copy to `_docs/VOICE.md` | PQ1, CR1 | the tool's folder |
+| **PQ3** | Connect: cards on `resources.html` in all five languages, nav slot if wanted, sitemap, `hreflang`, OG image; if it collects an email, the form and `INTAKE.md` (D16) | PQ2 | `resources.html`, `sitemap.xml`, `INTAKE.md` |
 
 Runs: PQ1 → PQ2 → PQ3, one at a time.
 
-### 2. Languages: DE, FR and ES beside EN and PT
-
-The whole site in five languages. Runs after the copy review (built, v1.64: translate the final
-text, once). Planned before the quadrant tool, which is then built in five languages from the
-start; if the quadrant goes first, it is translated with the rest. Strongly better after **Markup**
-(#12): five languages multiply the repeated nav and footer markup by five.
-
-| Step | What | Needs | Owns |
-|---|---|---|---|
-| **TR1** | Groundwork: `de/`, `fr/`, `es/` structure; language switcher for five; `hreflang` and sitemap for five; the parity check extended from EN/PT pairs to all five; `lang` values in forms and `INTAKE.md` (D19); a glossary of studio terms per language (`_docs/GLOSSARY.md`) | copy review, D17–D20 | shared files, `_tools/checks/parity.mjs`, `INTAKE.md` |
-| **TR2** | German: every page | TR1 | `de/` |
-| **TR3** | French: every page | TR1 | `fr/` |
-| **TR4** | Spanish: every page | TR1 | `es/` |
-| **TR5** | Sweep: a second reader per language against the glossary; links, switcher and forms tried in each language; `CLAUDE.md` and README updated from "EN and PT" to five languages | TR2–TR4 | leftovers, docs |
-
-Runs: TR1 alone → TR2, TR3, TR4 together → TR5 alone.
-
-### 3. Proof of work
+### 2. Proof of work
 
 **Proposed by discovery run 1 (v1.57); picked by the owner (D48, 2026-11-11). Started early on
 2026-11-17, when the owner said four case studies are ready to write (PW1, PR #76).** The gap every
@@ -73,7 +60,7 @@ Owner first: 3–4 projects with facts and photos, and which clients may be name
 founder (D32) and the photo and bio facts (D55); 3–4 figures (D56); cleared documents (D64). A
 showreel (D63) and a studio PDF (D62) come after this set, from its content.
 
-### 4. Working with us
+### 3. Working with us
 
 **Proposed by discovery run 1 (v1.57); picked by the owner (D48, 2026-11-11).** A few short blocks
 that answer an agency's first questions: how a quote is built, what the studio supplies, how early
@@ -113,32 +100,32 @@ Proof of work ships, so the scouts judge the site with its proof in place.
 
 | Set | What | Waiting on |
 |---|---|---|
-| **Markup** | Stop repeating nav and footer markup: partials or a site generator (#12). Best done before Languages | the owner (`needs-ricardo`) |
-| **Legal** | Privacy, Terms, Cookies and Disclaimer revised for the v2 stack (#28), including #77 (the line saying a page load discloses no IP address to a third party, untrue with Cloudflare in front). Before Languages translates them. T1 (v1.60) already lists every outside service | the owner (`needs-ricardo`) |
+| **Markup** | Stop repeating nav and footer markup: partials or a site generator (#12). Since v1.65 every change to it repeats in five languages | the owner (`needs-ricardo`) |
+| **Legal** | Privacy, Terms, Cookies and Disclaimer revised for the v2 stack (#28), including #77 (the line saying a page load discloses no IP address to a third party, untrue with Cloudflare in front). Stays EN and PT (D20); a DE/FR/ES version only with a human check (D18) T1 (v1.60) already lists every outside service | the owner (`needs-ricardo`) |
 | **Layout** | Rail Grid on every page (DESIGN.md "Layout") | D3 in PENDING; better after #12 |
 | **Icons and motion** | Signal Pixel icons replacing the PNG service icons; Pixel Build logo reveal; favicon and app icons redrawn in one green (#31) | `ICONS.md` from the owner (D5) |
 | **Upkeep** | U1: keep `CLAUDE.md`, `DESIGN.md`, `INTAKE.md`, `CHANGELOG.md` off the public site (D11) | the owner's yes |
 
 ### Suggested order
 
-1. **Proof of work**: finish PW1 (draft PR #76) as soon as the owner's four cases are in (D54);
-   it owns only new pages (`work/`, `pt/work/`) and `sitemap.xml`, so it can run beside anything
-   below. PW2–PW6 follow with the owner's material (D54–D56); the copy review they waited for is
-   built (v1.64). It waits for the owner, not for another set.
-2. **Languages** (TR1–TR5) can start now that the copy is final: translate the final text once.
-   Answer D17–D20 before TR1.
-3. **Previz quadrant**, after Languages (or before it, if the quadrant should be translated with
-   the rest).
-4. **Working with us** (WW1–WW3), whenever the owner's facts (D57–D61) are in.
-5. **Layout, Icons and motion**: visual sets that wait on D3 and `ICONS.md`.
+1. **Previz quadrant** (PQ1–PQ3), starting with PQ1 once the tool's repository is attached (D15).
+   Built in five languages from PQ2 on.
+2. **Proof of work**: finish PW1 (draft PR #76) when the owner's four cases arrive (D54); PW2–PW6
+   follow with the owner's material (D54–D56). It owns only new pages (`work/`, `pt/work/`) and
+   `sitemap.xml` at first, so it can run beside the quadrant. Its pages will need DE, FR and ES
+   too (or a decision that case pages stay EN and PT).
+3. **Working with us** (WW1–WW3), whenever the owner's facts (D57–D61) are in.
+4. **Layout, Icons and motion**: visual sets that wait on D3 and `ICONS.md`.
 
-**Markup** and **Legal** (Later sets) slot in whenever the owner decides them; both are best done
-before Languages.
+Held for the owner: an **Academy interest form** (a new form means `INTAKE.md`, n8n and the legal
+pages change with it; only on the owner's yes). **Markup** and **Legal** (Later sets) slot in
+whenever the owner decides them.
 
 ## Built
 
 | Version | What | How it works |
 |---|---|---|
+| v1.65 | Languages (TR1–TR5): every page except legal in German, French and Spanish (`de/`, `fr/`, `es/`; de-DE Sie, fr-FR vous, es-ES usted), a five-language switcher, `hreflang`, `og:locale` and sitemap for five, and the `parity` check for five. TR1 added no form `lang` values and left `INTAKE.md` alone: DE/FR/ES pages carry a `.no-form` block linking to the English form (D19). Legal stays EN and PT (D20). TR5: a second reader per language, link-preview images for the Field Note, CLAUDE.md and README for five languages | [GLOSSARY.md](GLOSSARY.md), README "Working in five languages", `_tools/checks/parity.mjs` |
 | v1.64 | Copy review (CR1–CR6): every page except legal, EN and PT, rewritten to one voice guide (plainer sentences, sentence case, British English, European Portuguese, EN and PT saying the same); the PT nav label is "Descubra o seu serviço". Working with us not folded in (D57–D61 not given). Closed #38, #41 | [VOICE.md](VOICE.md), [COPY_REVIEW.md](COPY_REVIEW.md) |
 | v1.62 | Newsletter to Brevo (lp-ops #65): Legal page (EN and PT) and `INTAKE.md` name Brevo instead of MailerLite; an unpublished n8n v2-01 version sends consented sign-ups to Brevo double opt-in. Ships together with the owner publishing that version. Solo PR | `legal.html`, `pt/legal.html`, `INTAKE.md`, n8n v2-01 |
 | v1.60 | Legal page lists all nine outside services (Cloudflare, Notion, MailerLite, Gmail and Telegram added) and says every page passes through Cloudflare and GitHub Pages (T1, #78). Solo PR | `legal.html`, `pt/legal.html` |

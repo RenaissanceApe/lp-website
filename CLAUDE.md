@@ -2,8 +2,10 @@
 
 lumenandpixel.com: the website of Lumen and Pixel, a live-event technical production studio in
 Porto. Static HTML, CSS and JavaScript, no framework and no build: what is on `main` is what
-GitHub Pages serves. Every page exists in English and in Portuguese (`pt/`). Dev tooling (Node 22,
-Playwright, PostCSS) lives in `_tools/` and never reaches the browser.
+GitHub Pages serves. Every page exists in five languages: English at the root, Portuguese (`pt/`),
+German (`de/`), French (`fr/`) and Spanish (`es/`); the legal page is English and Portuguese only,
+and only EN and PT pages carry forms. Dev tooling (Node 22, Playwright, PostCSS) lives in `_tools/`
+and never reaches the browser.
 
 These rules are the only governance for this repository. Earlier rules from lp-brain, automata,
 lp-warden and contract-checker are retired: those systems are archived and have no authority here.
@@ -16,13 +18,14 @@ disagree, trust the code and say so.
   (Read with `offset`/`limit`).
 - **Never read these whole:**
   - `CHANGELOG.md` (55 KB): read only the top section (`head -40`) to copy its format
-  - `services.html`, `quiz.html`, `about.html` and their `pt/` mirrors (30–48 KB each): read in
-    ranges around what you're changing
+  - `services.html`, `quiz.html`, `about.html` and their mirrors in every language (30–48 KB
+    each): read in ranges around what you're changing
   - `DESIGN.md`: grep for the section or token you need
   - `_tools/package-lock.json`, anything in `images/` or `fonts/`
 - `_docs/*.md`: open one only when the task is about it. `_docs/ROADMAP.md` is short: read it at
   the start of a session.
-- An EN page and its PT mirror have the same structure: read one, then grep the other.
+- An EN page and its mirrors (PT, DE, FR, ES) have the same structure: read one, then grep the
+  others.
 - Don't re-read a file you've already read in this session unless it changed.
 
 ## Where things live
@@ -33,6 +36,7 @@ resources.html, legal.html, 404.html, thank-you.html,
 check-your-inbox.html
 field-notes/         hub, article template, articles
 pt/                  the Portuguese mirror of all of the above, same file names
+de/, fr/, es/        German, French, Spanish: every page but legal, same file names; no forms
 articles/, pt/field-notes.html   redirect stubs (meta refresh); leave them
 base.css             the shared design system: tokens (:root), reset, nav, mobile menu, footer
 site.css             loads last and wins ties: reduced motion, menu focus safety, honeypot style
@@ -74,8 +78,12 @@ Every other file in the repo, this one included, is served on the public site.
 
 ## Rules the checks enforce
 
-- **EN mirrors to PT.** Every page has its counterpart under `pt/`; the same change goes to both,
-  with the same structure, ids and field names. `hreflang` pairs point at each other.
+- **EN mirrors to every language.** Every page has its counterpart under `pt/`, `de/`, `fr/` and
+  `es/` (`legal.html`: `pt/` only); the same change goes to all of them, with the same structure,
+  ids, page CSS and JavaScript. `hreflang` for each language and `x-default` point at the right
+  files.
+- **Forms are EN and PT only.** Where the English page has a form, the DE/FR/ES page has the
+  `.no-form` block linking to the English form (D19). Legal pages are EN and PT only (D20).
 - **Shared code stays shared.** Nav, menu, footer and token styles are edited in `base.css`;
   reveal and menu logic in `site.js`. Pasting either into a page fails CI.
 - **Every internal link and asset resolves.**
@@ -100,6 +108,8 @@ Every other file in the repo, this one included, is served on the public site.
 - **Content is reachable without JavaScript.**
 - **Portuguese is European Portuguese** (pt-PT), written as a translation of meaning, not word for
   word. Form option *values* stay in English in both languages; only labels are translated.
+- **German, French and Spanish** are de-DE (Sie), fr-FR (vous) and es-ES (usted), with the terms
+  and typography in `_docs/GLOSSARY.md`; translated for meaning, like Portuguese.
 - **Voice** follows DESIGN.md and Brand Book §10: specific numbers, no filler ("passionate",
   "seamless", "bespoke").
 
@@ -139,11 +149,12 @@ Every other file in the repo, this one included, is served on the public site.
 
 ## A page or feature is done only when
 
-- it ships in both languages, each linking to the other (`hreflang`, language switcher);
+- it ships in all five languages (EN, PT, DE, FR, ES; legal and forms in EN and PT only), each
+  linking to the others (`hreflang`, language switcher);
 - a new page has: `<title>`, meta description, canonical, Open Graph tags, an entry in
-  `sitemap.xml` for both languages, and the stylesheet order above;
-- it has been looked at in a browser at **375 px and 1440 px, in EN and PT**, with the mobile menu
-  open, and once with JavaScript disabled;
+  `sitemap.xml` for each of its languages, and the stylesheet order above;
+- it has been looked at in a browser at **375 px and 1440 px, in each of its languages**, with the
+  mobile menu open, and once with JavaScript disabled;
 - `npm run check` passes.
 
 ## Releases and git
