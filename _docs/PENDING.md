@@ -10,8 +10,27 @@ release. Section 3: decisions, each with the answer assumed until the owner give
 - [ ] Optional: branch rules on `test` and `main` requiring the `checks` job.
 - [ ] Issue #14 ("start here") is the old running order; `_docs/ROADMAP.md` replaces it. Close it
       or point it at the roadmap.
+- [ ] **Before v1.67 (Academy interest form) merges, n8n:** route `form_type=academy_interest`
+      in the inbound-lead workflow. Discard it if `lp_ref_code` is not empty; require `email` and
+      `consent=yes`; accept `academy_lang` only as `en` or `pt`. Send the contact to Brevo's double
+      opt-in into its own list ("Academy interest", not the newsletter list), with `academy_lang`,
+      `lang`, `source_page`, the consent wording (by `form_type` and `lang`, from `INTAKE.md`) and the
+      time as attributes; record the consent on the Notion contact as for the newsletter. Answer with
+      a 303 to `/check-your-inbox.html` (`lang=en`) or `/pt/check-your-inbox.html` (`lang=pt`).
+      Brevo sends the confirmation and, later, the "applications are open" email; the site does no
+      email logic. Until this is live, a sign-up would fall through to whatever n8n does with an
+      unknown `form_type`.
 
 ## 2. To try by hand
+
+### v1.67 Academy interest form
+
+- [ ] On `/resources.html` and `/pt/resources.html`, with n8n routing `academy_interest`: sign up
+      with a real address, once choosing English and once Portuguese. Each lands on "check your
+      inbox" in the page's language; Brevo's confirmation arrives; once confirmed, the contact is in
+      the Academy list (not the newsletter list) with the chosen language. Try without ticking the
+      box: the browser stops it. On `/de/resources.html`, the Academy card's button opens the English
+      form.
 
 ### v1.65 Languages: German, French and Spanish
 
@@ -194,7 +213,7 @@ Upkeep 2 (v1.58). D71–D76 came out of the Contact and enquiry path (v1.59): ea
 assumed, and stays that way unless the owner says otherwise. D89–D107 came out of the copy review (v1.64), built
 as assumed in the same way; they start at D89 because D77–D81 came out of v1.60 and v1.62
 and D82–D88 are held by the open PR #83 (form front door). D17–D20 were decided on 5 Dec 2026
-(lp-ops #148, D-1205-W6 to W8). D108–D119 came out of Languages (v1.65), built as assumed.
+(lp-ops #148, D-1205-W6 to W8). D108–D119 came out of Languages (v1.65), built as assumed. D120–D127 came out of the Academy interest form (v1.67, held for the owner), built as assumed.
 
 | # | Question | Assumed until answered |
 |---|---|---|
@@ -310,3 +329,11 @@ and D82–D88 are held by the open PR #83 (form front door). D17–D20 were deci
 | D117 | **TR4.** The Spanish Field Note writes "500 000 €" and "25 %" (GLOSSARY) where English writes "500.000 €" (D102). Format only. | Kept |
 | D118 | **TR5.** Lines the second readers left but flagged: ES 404 "Volvamos a entrar a tiempo." ("Let's get you back on cue."); ES Home "Para suscribirse solo necesita su dirección de correo electrónico." above a notice that sends readers to the English page; FR Services « Régie technique » for "Technical producer" (« régie » is also the control booth; « Production technique » possible); FR Field Note « contractés au Portugal » (« commandés » possible). Change any? | Left as they are |
 | D119 | **TR5.** German keeps the English trade words Reveal, Screen, Operator, Equipment, Downbeat, Clicktrack and Timeline in running text, and French keeps "spec"; now listed as kept in `_docs/GLOSSARY.md` §4. | Kept |
+| D120 | **Academy form.** The owner's "language" field is sent as `academy_lang` (`en`/`pt`), because `lang` already means the page's language and picks the redirect. The form also sends the hidden plumbing every form sends (`form_type`, `lang`, `source_page`, the empty honeypot); what the person gives is only email, language and consent. Acceptable? | Yes, as built |
+| D121 | **Academy form.** The brief said MailerLite runs the double opt-in, but the newsletter moved to Brevo in v1.62 and `INTAKE.md` and Legal name Brevo. Academy sign-ups are assumed to go to Brevo too, into their own list. Brevo, or MailerLite (which would mean Legal names it again)? | Brevo, own list |
+| D122 | **Academy form.** The language radio comes pre-selected with the page's language (English on the English page, Portuguese on the Portuguese one). Keep, or start with neither chosen? | Pre-selected |
+| D123 | **Academy form.** After signing up, people land on the existing "check your inbox" page, whose eyebrow says "Newsletter". Reuse it, or make an Academy version (five languages)? | Reused |
+| D124 | **Academy form.** offers.md §10 (neither present training as available nor deny it): the card keeps its "Coming soon" label and its present-tense line "Courses and workshops on pre-visualisation, show automation, and event branding". Leave, or reword (e.g. drop "Coming soon" now that the form says applications will open)? | Left |
+| D125 | **Academy form.** Consent wording (`INTAKE.md`): "Email me when Academy applications open. Unsubscribe at any time. See our Privacy Policy." / "Enviem-me um email quando abrirem as candidaturas à Academia. Pode cancelar a subscrição a qualquer momento. Consulte a nossa Política de Privacidade." Approve, or should it also allow occasional Academy news? | As written |
+| D126 | **Academy form.** The Legal sentences (EN, PT: what is collected, why, consent as the basis, and n8n, Notion and Brevo lines extended). Approve as proposed? | As written |
+| D127 | **Academy form.** academy.lumenandpixel.com answered on 5 Dec 2026 with a page headed "Lumen and Pixel", so the card links it as "where applications will open". DE/FR/ES say the Academy is in Portuguese and English. Keep both? | Kept |
