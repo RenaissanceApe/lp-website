@@ -413,6 +413,27 @@ nav .nav-cta:active {
   background: linear-gradient(var(--accent),var(--accent)) bottom / 100% 2px no-repeat;
 }
 
+/* ── No-form notice (D19) ─────────────────────────────────────────────
+   The German, French and Spanish pages carry no form: where the English
+   page has the contact or newsletter form, they have this block instead,
+   with the form's id (so every #anchor still lands) and a link to the
+   English form. Only its words are translated. */
+.no-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 560px;
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.newsletter .no-form {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* ── Skip link, focus, screen-reader utilities ───────────────────────── */
 .skip-link {
   position: absolute;
@@ -459,6 +480,20 @@ nav :focus-visible,.mobile-menu :focus-visible {
   .nav-hamburger { display: flex; }
   .mobile-menu { display: block; }
   .mobile-lang-switch { display: flex; align-items: center; }
+}
+/* Five languages in the switcher (v1.65): just above the mobile breakpoint
+   the bar runs out of room, so the links close up and the switcher drops its
+   slashes. The current language keeps its weight and underline. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav-links { gap: var(--space-lg); }
+  .lang-switch { gap: var(--space-sm); }
+  .lang-switch span[aria-hidden="true"] { display: none; }
+}
+/* The confirmation pages' short nav: on a phone the logo (a home link) and
+   the five languages fill the bar, and the card below has its own "Back to
+   home" button, so the text link steps aside. */
+@media (max-width: 600px) {
+  .nav-aside .nav-home { display: none; }
 }
 
 /* ── Footer (DESIGN.md "footer") ─────────────────────────────────────── */

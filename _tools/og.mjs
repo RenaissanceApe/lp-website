@@ -21,6 +21,9 @@ const IMAGES = [
   { file: 'images/og-image.jpg', title: 'The creative is ready.<br>Is the system?' },
   { file: 'images/og/portugal-events-en.jpg', title: 'The stage is not eligible.<br>The poster is.' },
   { file: 'images/og/portugal-events-pt.jpg', title: 'O palco não é elegível.<br>O cartaz é.' },
+  { file: 'images/og/portugal-events-de.jpg', title: 'Die Bühne ist nicht<br>förderfähig.<br>Das Plakat schon.' },
+  { file: 'images/og/portugal-events-fr.jpg', title: 'La scène n’est pas<br>éligible.<br>L’affiche, si.' },
+  { file: 'images/og/portugal-events-es.jpg', title: 'El escenario no es<br>subvencionable.<br>El cartel, sí.' },
 ];
 
 const b64 = f => fs.readFileSync(path.join(ROOT, f)).toString('base64');
@@ -30,7 +33,7 @@ const face = (file, range) => `@font-face{font-family:'Space Mono';font-weight:7
 /* Mark: 70 px (14 px per cell). Wordmark: three lines that together are as tall as the mark;
    gap = 0.26 × mark width (DESIGN.md, "Brand Assets"). */
 const html = title => `<!doctype html><meta charset="utf-8"><style>
-${face('fonts/space-mono-700-normal-latin.woff2', 'U+0000-00FF')}
+${face('fonts/space-mono-700-normal-latin.woff2', 'U+0000-00FF,U+2019')}
 ${face('fonts/space-mono-700-normal-latin-ext.woff2', 'U+0100-02FF')}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1200px;height:630px;position:relative;overflow:hidden;color:#f0f1f3;

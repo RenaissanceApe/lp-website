@@ -10,6 +10,7 @@ still to run.
 
 Built: BR1–BR7 (brand refresh, v1.56); DS1–DS3 (discovery run 1, v1.57); UP0–UP4 (Upkeep 2,
 v1.58); CE1–CE3 (Contact and enquiry path, v1.59; CE4 and CE5 not built, D52 and D53); CR1–CR6
-(copy review, v1.64; Working with us not folded in, D57–D61 not given). To run: none written yet.
-The next sets (Proof of work, Languages, then the Previz quadrant) get their prompts when the
-Dispatcher plans them.
+(copy review, v1.64; Working with us not folded in, D57–D61 not given); TR1–TR5 (Languages,
+v1.65; the Dispatcher carried the prompts, none were written here). To run: none written yet.
+The next sets (the Previz quadrant, then Proof of work) get their prompts when the Dispatcher
+plans them.

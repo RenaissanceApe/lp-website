@@ -13,6 +13,31 @@ release. Section 3: decisions, each with the answer assumed until the owner give
 
 ## 2. To try by hand
 
+### v1.65 Languages: German, French and Spanish
+
+- [ ] On a phone, open the menu on Home and tap each of EN, PT, DE, FR, ES: each lands on Home in
+      that language with that language underlined. Repeat on Services and on the Field Note.
+- [ ] On a DE, FR or ES page, "Get started" lands on the About page's notice, and its button opens
+      the English contact form; the notice at the bottom of Home opens the English newsletter
+      sign-up.
+- [ ] On the English Privacy page the switcher shows only EN and PT; in a German, French or
+      Spanish footer, "Privacy" opens the English legal page.
+- [ ] On a laptop window about 950 px wide, the top bar shows every link without overlap in each
+      language.
+- [ ] German: read `/de/` Home top to bottom: it should read like a German studio wrote it. On
+      `/de/quiz.html`, answer the four questions: the result names a service and a mode in German,
+      and "Gespräch beginnen" lands on the German About page's notice.
+- [ ] French: on the French home page, open the menu, tap "Trouvez votre service", answer the four
+      questions: "Prendre contact" lands on the About notice.
+- [ ] Spanish: take the quiz ("Descubra su servicio") to a result and tap "Ver el servicio en
+      detalle".
+- [ ] In each of DE, FR, ES, Field Notes: tap the case-study filter: the "nothing in this category
+      yet" line appears in that language; tap the first filter: the article comes back.
+- [ ] Share the Field Note's German, French and Spanish address in a chat app: the preview shows
+      the line in that language (the old English card may stay cached for a while).
+- [ ] If you know a native speaker of German, French or Spanish (Spain), ask them to read Home,
+      Services and the Field Note once (D18: bot readers only so far).
+
 ### v1.64 Copy review
 
 - [ ] Read `_docs/VOICE.md` §1 ("Meaning stays fixed") and say whether the frozen list is right;
@@ -168,7 +193,8 @@ out of the brand refresh (v1.56) and D48–D69 out of discovery run 1 (v1.57,
 Upkeep 2 (v1.58). D71–D76 came out of the Contact and enquiry path (v1.59): each is built as
 assumed, and stays that way unless the owner says otherwise. D89–D107 came out of the copy review (v1.64), built
 as assumed in the same way; they start at D89 because D77–D81 came out of v1.60 and v1.62
-and D82–D88 are held by the open PR #83 (form front door).
+and D82–D88 are held by the open PR #83 (form front door). D17–D20 were decided on 5 Dec 2026
+(lp-ops #148, D-1205-W6 to W8). D108–D119 came out of Languages (v1.65), built as assumed.
 
 | # | Question | Assumed until answered |
 |---|---|---|
@@ -188,10 +214,10 @@ and D82–D88 are held by the open PR #83 (form front door).
 | D14 | Previz quadrant: where does it live? (a) In this repo at a path such as `/tools/previz-maturity/`, possible since the forms posture was decided in v1.54. (b) `tools.lumenandpixel.com` as issue #13 planned (needs one DNS record from you and a second host). | (a) |
 | D15 | Previz quadrant: the tool's repository (`MarurityQuadrant`, issue #13) is not attached to the Dispatcher's session. Grant access so PQ1 can copy it in? | Needed before PQ1 |
 | D16 | Previz quadrant: does it ask for an email (optional report, newsletter)? If yes it needs a form, a `form_type` in `INTAKE.md`, and n8n and the legal pages change with it. The result itself stays reachable without an email. | No email in the first version |
-| D17 | Languages: which variants? German for Germany, French for France, Spanish for Spain. URL folders `/de/`, `/fr/`, `/es/`; English stays at the root. | As listed |
-| D18 | Languages: who checks the translations? (a) A second bot reader per language only. (b) A native speaker you name reads at least home, services and the contact form before each language goes live. | (b) for legal and the contact form, (a) elsewhere |
-| D19 | Languages: forms would send `lang` = `de`, `fr`, `es`. n8n and MailerLite must handle them (reply language, sequences), and you answer enquiries in those languages. Ready for that, or should the new languages' forms say replies come in English? | Needs your answer before TR1 |
-| D20 | Languages: are Field Notes articles and the legal pages translated too, or only the main pages? | Everything except legal, which waits for #28 and a human check |
+| D17 | Languages: which variants? German for Germany, French for France, Spanish for Spain. URL folders `/de/`, `/fr/`, `/es/`; English stays at the root. | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W6 to W8): de-DE, fr-FR, es-ES in `/de/`, `/fr/`, `/es/`, English at the root. Built in v1.65 |
+| D18 | Languages: who checks the translations? (a) A second bot reader per language only. (b) A native speaker you name reads at least home, services and the contact form before each language goes live. | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W6 to W8): a second bot reader per language (TR5, v1.65). DE/FR/ES have no legal page and no form, so the native-speaker read applies only when those come |
+| D19 | Languages: forms would send `lang` = `de`, `fr`, `es`. n8n and MailerLite must handle them (reply language, sequences), and you answer enquiries in those languages. Ready for that, or should the new languages' forms say replies come in English? | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W6 to W8): no forms in DE/FR/ES: a `.no-form` block says the studio replies in English or Portuguese and links to the English form. No new `lang` value; `INTAKE.md` and n8n unchanged |
+| D20 | Languages: are Field Notes articles and the legal pages translated too, or only the main pages? | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W6 to W8): everything translated, Field Notes included, except the legal pages, which stay EN and PT (footers link to the English legal page) |
 | D21 | Discovery: who are the comparable studios to look at, and which markets matter most? Any ideas that are off the table from the start? | **Used, as assumed** (discovery run 1, v1.57): nine studios in PT, ES, FR, DE and the UK. Answer it before the next run if the list should change |
 | D22 | **#35.** The nav's "Get started" is filled green on every page, so any page with its own green button shows two, against "one filled green button per viewport". Make the nav button outlined, or count the nav as outside the rule? (On Resources the Academy button became outlined, so page content keeps to one.) | The nav button is chrome, outside the rule, and stays green |
 | D23 | Home hero buttons: "Find your fit" is now the filled green button and "Explore services" the outlined one (before, both were outlined). Swap them if services should lead? | "Find your fit" leads |
@@ -272,3 +298,15 @@ and D82–D88 are held by the open PR #83 (form front door).
 | D105 | **CR6.** `pt/legal.html` nav still says "Qual é o meu serviço?": legal pages were outside this set (#28; PR #83 also edits them). The next PR that touches `pt/legal.html` changes those two lines (#94)? | Yes |
 | D106 | **CR6.** About shows "Within 1 business day" (a label) beside "within one business day" (a sentence). Both are allowed by VOICE.md (numerals for measured things; the label is a data line). Numerals in both, or keep? | Kept |
 | D107 | **CR6.** The English grep line in `_docs/VOICE.md` §3c misses "spectacular" and "magic". Add `spectacular\|magic` when VOICE.md next changes? | Not edited yet (shared doc) |
+| D108 | **TR1.** A visitor who takes the quiz in German, French or Spanish reaches the About notice, then the English form, without the quiz result pre-selected (`?service=` stays on the DE/FR/ES page). Accept; carry the query string onto the English link with a line of page JavaScript; or give DE/FR/ES real forms later (`lang` values, `INTAKE.md`, n8n)? | Accepted for v1.65 |
+| D109 | **TR1.** Thank-you and check-your-inbox exist in DE/FR/ES for parity, though no DE/FR/ES form leads to them (`noindex`). Keep, or drop them from parity? | Kept |
+| D110 | **TR1.** `de/404.html`, `fr/404.html`, `es/404.html` exist for parity, but GitHub Pages serves only the root `/404.html` for a missing page. | Kept (harmless, `noindex`) |
+| D111 | **TR1.** The confirmation pages' "Back to home" nav link is hidden below 600 px in every language (the logo and the card's button remain). | Fine |
+| D112 | **TR2–TR4.** The client's quote on About ("We've never had a load-in this clean.") is frozen as a quotation by VOICE.md, but DE, FR and ES show it translated, as PT does. Keep translated, or show the English original? | Translated |
+| D113 | **TR2–TR4.** D91 (technical director or lighting designer, About) now applies to five languages: each translated the English as it stands. The German meta description calls Ricardo „technischer Leiter“ (masculine, for one named person). | As written until D91 is answered |
+| D114 | **TR2–TR4.** Gendered words the glossary would make neutral: DE „Veranstalter“ (promoter, trade form), FR « directeur de production », ES «Nuestro operador es nuevo» (a customer's own words). | Kept |
+| D115 | **TR2, TR3.** The Field Note's date label in capitals ("23. AUG. 2026", "23 AOÛT 2026"), following EN and PT (D104), though German and French write "23. Aug. 2026", "23 août 2026". | Kept (data style, as D104) |
+| D116 | **TR2.** Services, "Design-led value engineering" in German says „… pro eingesetztem Euro“ ("per euro spent" for "per unit of cost"; no new number). Acceptable? | Yes |
+| D117 | **TR4.** The Spanish Field Note writes "500 000 €" and "25 %" (GLOSSARY) where English writes "500.000 €" (D102). Format only. | Kept |
+| D118 | **TR5.** Lines the second readers left but flagged: ES 404 "Volvamos a entrar a tiempo." ("Let's get you back on cue."); ES Home "Para suscribirse solo necesita su dirección de correo electrónico." above a notice that sends readers to the English page; FR Services « Régie technique » for "Technical producer" (« régie » is also the control booth; « Production technique » possible); FR Field Note « contractés au Portugal » (« commandés » possible). Change any? | Left as they are |
+| D119 | **TR5.** German keeps the English trade words Reveal, Screen, Operator, Equipment, Downbeat, Clicktrack and Timeline in running text, and French keeps "spec"; now listed as kept in `_docs/GLOSSARY.md` §4. | Kept |
