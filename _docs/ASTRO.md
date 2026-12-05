@@ -171,6 +171,63 @@ page already converted arrives as a conflict ("modified on main, deleted on astr
 change into the `.astro` file (or into `src/i18n/` for nav and footer text), delete the `.html`
 again, and run the compare against `origin/main` until it says *identical*.
 
+## Adding a Field Note
+
+Field Notes articles are a content collection (`src/content.config.mjs`, collection
+`fieldNotes`): **one Markdown file per article per language**, nothing else. The page, the hub
+card, the `og:type article` tags and the Article JSON-LD all come from it.
+
+```
+src/content/field-notes/en/<slug>.md   → field-notes/<slug>.html
+src/content/field-notes/pt/<slug>.md   → pt/field-notes/<slug>.html   (and de/, fr/, es/)
+```
+
+1. **Write the five files at once**, same `<slug>` in each language. One missing language breaks
+   the `parity` check and leaves the language switcher pointing at a page that does not exist.
+   Copy `src/content/field-notes/<lang>/portugal-events.md` as the starting point.
+2. **Frontmatter** (the schema in `src/content.config.mjs` rejects a typo at build time):
+
+   | Field | Required | What it is |
+   |---|---|---|
+   | `title` | yes | the headline: `<title>` (with the language's " — Field Notes · Lumen and Pixel"), `og:title`, the hub card, JSON-LD |
+   | `heading` | no | the `<h1>` as HTML when it differs from `title`, usually a `<br>` |
+   | `description` | yes | meta description, `og:description`, JSON-LD (150–160 characters) |
+   | `lede` | yes | the paragraph under the `<h1>` |
+   | `excerpt` | no | the hub card's text; default `lede` |
+   | `published` | yes | `YYYY-MM-DD`; sets the header date, the hub month, `article:published_time` and the hub order (newest first) |
+   | `readMinutes` | yes | a whole number |
+   | `category` | no | `article` (default) or `case-study`; the hub filter and tag |
+   | `ogImage`, `ogImageAlt` | no | a path from the site root (`images/og/<slug>-<lang>.jpg`); default the site image and its alt |
+   | `ctaLabel`, `ctaHref` | no | the one green button after the body; an `https:` link opens in a new tab |
+   | `author` | no | `article:author`; default Ricardo Bedulho |
+
+3. **The body** is the article text only. Write it as HTML blocks, as `portugal-events.md` does,
+   to use the article classes (`<h2 class="display-md">`, `<div class="article-pull">`,
+   `<hr class="article-rule" />`, `<aside class="article-disclaimer">`, `<div class="article-table">`;
+   the full list is in the comment in `src/pages/field-notes/article-template.astro`). Plain
+   Markdown also works (`## Heading`, `**bold**`), but its headings get no `display-md` class.
+   Leave a blank line between HTML blocks, and never indent a line by four spaces outside an HTML
+   block: Markdown turns it into a code block.
+4. The date labels, read time, tags, eyebrow and back links come from the `as4` section of
+   `src/i18n/<lang>.json`; nothing to set per article.
+5. **Outside the collection**, as before: one `sitemap.xml` entry per language (in `public/`), the
+   OG images in `public/images/og/` (`_tools/og.mjs`), and a CHANGELOG entry.
+6. `npm run build`, the checks, and the browser check on the new pages and the hub.
+
+How it is built: `src/pages/field-notes/[slug].astro` (EN) and
+`src/pages/[lang]/field-notes/[slug].astro` (PT, DE, FR, ES) make one page per entry through
+`src/layouts/FieldNote.astro`; the hub (`src/pages/<lang>/field-notes/index.astro`) lists the
+entries with `src/components/field-notes/HubList.astro`. The article and hub `<style>` and the
+hub filter script are shared components in `src/components/field-notes/`. The article
+`og:type` needs no layout prop: `FieldNote.astro` passes `ogType={null}` and writes the
+`og:type`/`article:*` tags in the `meta` slot and the JSON-LD in the `head` slot.
+
+Layout props added for Field Notes (defaults leave every other page unchanged): `canonical` (the
+canonical and `og:url` when they are not the page's own URL), `hreflang={false}` (no hreflang
+links), both used only by the article template, and the `end` slot (after the footer: the hub's
+filter script). `compare-build.mjs` treats a page with no `public/` copy as converted, so pages
+made by a dynamic route are compared too.
+
 ## Cutover (AS5, after the January launch)
 
 On the `astro` branch, when every page says *identical*:
