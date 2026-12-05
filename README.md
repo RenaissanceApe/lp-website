@@ -195,7 +195,8 @@ node og.mjs         # Open Graph images in images/ (run grain.mjs first; needs C
 
 These still need a human, and are worth doing after any visual change:
 
-- the page at 375px wide with the mobile menu open
+- the page at 375px and 1440px wide with the mobile menu open, in each of its languages
+  (EN, PT, DE, FR, ES; legal in EN and PT)
 - the page with JavaScript disabled — content must still be reachable
 - a form submitted with a malformed email, and with the network offline
 - whether the result actually looks right
