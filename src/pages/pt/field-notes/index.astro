@@ -1,0 +1,31 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import HubStyle from '../../../components/field-notes/HubStyle.astro';
+import HubScript from '../../../components/field-notes/HubScript.astro';
+import HubList from '../../../components/field-notes/HubList.astro';
+---
+<Layout lang="pt" page="field-notes/index.html" title="Notas de Campo — Lumen and Pixel" description="Artigos sobre produção de eventos ao vivo: controlo de cena, arquitetura de sistemas e direção técnica." active="fieldNotes">
+<Fragment slot="style"><HubStyle /></Fragment>
+<Fragment slot="end"><HubScript /></Fragment>
+<main id="main-content">
+  <div class="fn-hero page-hero patch-tone grain">
+    <div class="fn-hero-inner page-hero-inner reveal">
+      <p class="eyebrow">Notas de Campo</p>
+      <h1 class="display-xl">Do palco.<br>Para a <em>página.</em></h1>
+      <p class="lead fn-hero-sub">Artigos sobre produção de eventos ao vivo: controlo de cena, arquitetura de sistemas e direção técnica.</p>
+    </div>
+  </div>
+  <div class="fn-list">
+    <div class="fn-filters reveal">
+      <button class="fn-filter label active" data-filter="all" aria-pressed="true">Todos</button>
+      <button class="fn-filter label" data-filter="article" aria-pressed="false">Artigos</button>
+      <button class="fn-filter label" data-filter="case-study" aria-pressed="false">Casos de estudo</button>
+    </div>
+    <div class="fn-article-list reveal" id="articleList" aria-live="polite">
+      <!-- Mirror of EN list — same slugs, links to PT article pages -->
+<HubList lang="pt" />
+      <div class="fn-empty" id="emptyState" style="display:none">Ainda não há nada nesta categoria.</div>
+    </div>
+  </div>
+</main>
+</Layout>

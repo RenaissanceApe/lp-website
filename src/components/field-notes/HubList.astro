@@ -1,0 +1,24 @@
+---
+/* The hub's article list: one card per entry of the fieldNotes collection in this language,
+ * newest first. A new article appears here as soon as its .md file exists. */
+import { STRINGS } from '../../lib/site.mjs';
+import { notesIn, monthLabel } from '../../lib/field-notes.mjs';
+
+const { lang } = Astro.props;
+const a = STRINGS[lang].as4;
+const tag = { article: a.article, 'case-study': a.caseStudy };
+const notes = await notesIn(lang);
+---
+{notes.map(({ slug, data }) => (
+      <a href={`${slug}.html`} class="fn-article-item card" data-category={data.category}>
+        <div>
+          <div class="fn-item-meta">
+            <span class="tag">{tag[data.category]}</span>
+            <span class="fn-item-date data">{monthLabel(lang, data.published)}</span>
+          </div>
+          <h2 class="fn-item-title heading">{data.title}</h2>
+          <div class="fn-item-excerpt">{data.excerpt ?? data.lede}</div>
+        </div>
+        <svg class="fn-item-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+))}
