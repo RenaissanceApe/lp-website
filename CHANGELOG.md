@@ -6,6 +6,68 @@ Format: version → date → what changed and why.
 
 ---
 
+## v1.7x — (cutover date) — Astro
+
+> **Draft: number and date set at cutover.** This section ships with the PR `astro` → `main`;
+> the Dispatcher gives it the next free version and the day of the merge.
+
+### The site is now built with Astro
+
+What a visitor sees: nothing changes. Every page, in all five languages, has the same address,
+the same text, the same look, the same forms and the same behaviour as before; a comparison of
+every page against the old site found no difference a browser would show. The site still makes
+no request to any other website when a page loads.
+
+What changes is how the site is made. Until now every page was a complete hand-written file, so
+the top of the page, the menu and the footer were copied into more than sixty files and had to be
+changed in all of them at once. Now a tool called Astro assembles the pages: the menu, footer and
+page header are written once, with their text in one file per language, and each page holds only
+what is its own. Astro turns this into plain web pages (the folder `dist/`), which is what goes
+live. It adds no software to the pages themselves.
+
+#### Changed
+
+- **How the site goes live.** A merge into `main` now runs an automatic job
+  (`.github/workflows/deploy.yml`) that builds the pages and publishes them to GitHub Pages,
+  within a few minutes, as before. The owner switched GitHub Pages' source to "GitHub Actions"
+  for this, at the moment of the merge. The old static files are kept on the branch `pre-astro`
+  for a fast rollback (`_docs/ASTRO.md`, "Rollback").
+- **Where pages live.** Pages are in `src/pages/` (`about.astro`, `pt/about.astro` …); the shared
+  menu, footer and page header in `src/layouts/Layout.astro`, with their words in
+  `src/i18n/<lang>.json`. Stylesheets, scripts, fonts, images and the sitemap are in `public/`,
+  unchanged.
+- **Field Notes articles** are now one Markdown file per article per language
+  (`src/content/field-notes/`): the article page, its card on the hub, its share tags and its
+  search-engine data all come from that one file. How to add one: `_docs/ASTRO.md`,
+  "Adding a Field Note".
+- **The checks** run on the built pages, so they judge exactly what visitors get. CI also builds
+  the site, compares every page with `main`, and runs the Previz tool's own tests when it can
+  read the tool's repository.
+- **`CLAUDE.md` and `README.md`** describe the Astro project: where things live, the commands,
+  and the same rules as before. One rule is added: Cloudflare must not inject scripts into the
+  pages (#112).
+- **No longer published:** `CLAUDE.md`, `CHANGELOG.md`, `DESIGN.md`, `INTAKE.md` and `README.md`
+  were readable on the website because GitHub Pages published every file in the repository; they
+  are not part of the built site. The `_tools/` and `_docs/` folders stay unpublished, now
+  because they are not in the build rather than because of a GitHub Pages default.
+
+#### Added
+
+- `_docs/ASTRO.md`: how the build works, converting and adding pages, adding a Field Note,
+  keeping the branch in step with `main`, the cutover runbook, the later move to Cloudflare
+  (#5), and the questions settled at the cutover ("Decide at cutover").
+- `_tools/compare-build.mjs`: compares every built page with the page at any git version and
+  lists each difference; it proved this migration changed nothing.
+- Astro (one package, a build tool only: none of its code reaches the browser). Builds need
+  Node 22.23 or later. Astro's usage reporting is switched off in every build.
+
+#### Not changed
+
+- `INTAKE.md`, every form, its fields, honeypot and address; the legal pages' text; the `?v=` on
+  the shared files (no shared file changed).
+
+---
+
 ## v1.67 — December 2026
 
 ### Docs upkeep: the repository's name and the newsletter service
