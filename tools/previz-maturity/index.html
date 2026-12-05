@@ -131,6 +131,13 @@
     .pq-dim { grid-template-columns: 1fr 3rem; }
     .pq-dim .pq-bar { grid-column: 1 / -1; grid-row: 2; }
     .pq-level-num { font-size: 48px; }
+    /* Narrow screens: the plot is cropped to the square (the name is already the heading)
+       and its labels drawn larger, so they stay readable once scaled down. */
+    .pq-plot .pq-leader,.pq-plot .pq-name { display: none; }
+    .pq-plot .pq-qname { font-size: 20px; }
+    .pq-plot .pq-qscore { font-size: 18px; }
+    .pq-plot .pq-axis { font-size: 19px; }
+    .pq-plot .pq-tick { font-size: 17px; }
     .pq-actions .btn-primary { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { .pq-screen { animation: none; } }
@@ -588,6 +595,8 @@ window.PQEngine = (function () {
   }
   window.addEventListener('hashchange', onNavigate);
   window.addEventListener('popstate', onNavigate);
+  /* The plot is drawn for the width it is shown at; redraw when that crosses 600 px. */
+  window.matchMedia('(max-width: 600px)').addEventListener('change', function () { if (phase() === 'result') update(); });
 
   /* ── Small DOM helpers ── */
   function el(tag, attrs, children) {
@@ -754,7 +763,8 @@ window.PQEngine = (function () {
     { id: 'Q3', x: MID_X, y: MID_Y, anchor: 'end', labelX: RIGHT - 16, nameY: BOTTOM - 34 }
   ];
   function plot(result, archetype) {
-    var s = svg('svg', { viewBox: '0 0 ' + VIEW.w + ' ' + VIEW.h, 'class': 'pq-plot', role: 'img',
+    var narrow = window.matchMedia('(max-width: 600px)').matches;
+    var s = svg('svg', { viewBox: narrow ? '0 0 ' + (RIGHT + 10) + ' ' + VIEW.h : '0 0 ' + VIEW.w + ' ' + VIEW.h, 'class': 'pq-plot', role: 'img',
       'aria-label': L(archetype.name) + '. ' + L(archetype.line) });
     CELLS.forEach(function (c) {
       s.appendChild(svg('rect', { x: c.x, y: c.y, width: PLOT.size / 2, height: PLOT.size / 2,
@@ -945,7 +955,7 @@ window.PQEngine = (function () {
         ctx.fillText(t(key), left, y - 10);
         ctx.strokeStyle = C.line; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + width, y); ctx.stroke();
-        ctx.strokeStyle = key === result.gap ? C.mark : C.ink;
+        ctx.strokeStyle = C.ink;
         ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + run, y);
         ctx.moveTo(left, y - 5); ctx.lineTo(left, y + 5); ctx.moveTo(left + run, y - 5); ctx.lineTo(left + run, y + 5); ctx.stroke();
         ctx.fillStyle = C.ink; ctx.font = '400 20px ' + DISPLAY; ctx.textAlign = 'right';
