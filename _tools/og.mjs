@@ -24,6 +24,11 @@ const IMAGES = [
   { file: 'images/og/portugal-events-de.jpg', title: 'Die Bühne ist nicht<br>förderfähig.<br>Das Plakat schon.' },
   { file: 'images/og/portugal-events-fr.jpg', title: 'La scène n’est pas<br>éligible.<br>L’affiche, si.' },
   { file: 'images/og/portugal-events-es.jpg', title: 'El escenario no es<br>subvencionable.<br>El cartel, sí.' },
+  { file: 'images/og/previz-maturity-en.jpg', title: 'Pre-visualisation<br>maturity assessment' },
+  { file: 'images/og/previz-maturity-pt.jpg', title: 'Diagnóstico de<br>maturidade em<br>pré-visualização' },
+  { file: 'images/og/previz-maturity-de.jpg', title: 'Reifegrad-Check für<br>Previsualisierung' },
+  { file: 'images/og/previz-maturity-fr.jpg', title: 'Diagnostic de<br>maturité en<br>prévisualisation' },
+  { file: 'images/og/previz-maturity-es.jpg', title: 'Diagnóstico de<br>madurez en<br>previsualización' },
 ];
 
 const b64 = f => fs.readFileSync(path.join(ROOT, f)).toString('base64');

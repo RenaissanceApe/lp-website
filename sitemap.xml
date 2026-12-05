@@ -283,4 +283,49 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/portugal-events.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
   </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/pt/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
 </urlset>
