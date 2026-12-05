@@ -14,8 +14,8 @@ four cases; #77 (a Legal sentence that Cloudflare makes untrue) is open. Nothing
 `test`.
 
 **State on 2026-12-04.** v1.62 moved the newsletter to Brevo (a solo PR). The copy review
-(CR1–CR6) is on `test` as v1.64, without Working with us (D57–D61 not given). v1.63 is held for
-the open PR #83 (the form front door). PW1 is still a draft (#76).
+(CR1–CR6) is on `test` as v1.64, without Working with us (D57–D61 not given). The form front door (open PR
+#83) ships as v1.66 (v1.65 is the Languages release). PW1 is still a draft (#76).
 
 ## Next
 
@@ -139,6 +139,7 @@ before Languages.
 
 | Version | What | How it works |
 |---|---|---|
+| v1.66 | Form front door: the forms post to a Cloudflare Worker route (`/intake`) that stores each submission in D1 (EU), redirects the visitor and forwards to n8n with retries, one Telegram alert after 10 minutes waiting, copies deleted 7 days after n8n confirmed. Deploy job, Worker tests in CI, Legal wording (waits for the owner's yes). Solo PR, for the move of n8n off n8n Cloud (lp-ops #141) | [FORM_FRONT_DOOR.md](FORM_FRONT_DOOR.md), `_intake/`, `INTAKE.md` |
 | v1.64 | Copy review (CR1–CR6): every page except legal, EN and PT, rewritten to one voice guide (plainer sentences, sentence case, British English, European Portuguese, EN and PT saying the same); the PT nav label is "Descubra o seu serviço". Working with us not folded in (D57–D61 not given). Closed #38, #41 | [VOICE.md](VOICE.md), [COPY_REVIEW.md](COPY_REVIEW.md) |
 | v1.62 | Newsletter to Brevo (lp-ops #65): Legal page (EN and PT) and `INTAKE.md` name Brevo instead of MailerLite; an unpublished n8n v2-01 version sends consented sign-ups to Brevo double opt-in. Ships together with the owner publishing that version. Solo PR | `legal.html`, `pt/legal.html`, `INTAKE.md`, n8n v2-01 |
 | v1.60 | Legal page lists all nine outside services (Cloudflare, Notion, MailerLite, Gmail and Telegram added) and says every page passes through Cloudflare and GitHub Pages (T1, #78). Solo PR | `legal.html`, `pt/legal.html` |
