@@ -1,0 +1,51 @@
+---
+/* The article template: what a Field Notes article looked like before the content collection,
+ * kept at its URL as a noindex reference. New articles are entries in src/content/field-notes/
+ * (_docs/ASTRO.md, "Adding a Field Note"), not copies of this page. */
+import Layout from '../../../layouts/Layout.astro';
+import ArticleStyle from '../../../components/field-notes/ArticleStyle.astro';
+---
+<Layout lang="pt" page="field-notes/article-template.html" title="TÍTULO DO ARTIGO — Notas de Campo · Lumen and Pixel" description="DESCRIÇÃO META DO ARTIGO (150-160 carateres)" ogTitle="TÍTULO DO ARTIGO — Lumen and Pixel" ogType={null} robots="noindex, nofollow" canonical="https://www.lumenandpixel.com/pt/field-notes/SLUG.html" hreflang={false} active="fieldNotes">
+<Fragment slot="meta">
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="YYYY-MM-DD" />
+<meta property="article:author" content="Ricardo Bedulho" />
+</Fragment>
+<Fragment slot="style"><ArticleStyle /></Fragment>
+<main id="main-content">
+  <div class="article-hero grain">
+  <div class="article-header">
+    <a href="index.html" class="fn-back label"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10 7H2M5 3L1 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Notas de Campo</a>
+    <div class="article-meta">
+      <span class="tag">Artigo</span>
+      <!-- ou: <span class="tag">Caso de estudo</span> -->
+      <span class="article-date data">MÊS ANO</span>
+      <span class="article-read-time data">X min de leitura</span>
+    </div>
+    <h1 class="display-lg">TÍTULO DO ARTIGO</h1>
+    <p class="lead article-lede">LEDE DO ARTIGO — uma ou duas frases que capturam a ideia central.</p>
+  </div>
+  </div>
+  <hr class="article-divider" />
+  <div class="article-body">
+    <!-- A receita. Copiar o que o artigo precisa, apagar o resto:
+         <h2 class="display-md">Secção</h2>   <h3 class="heading">Subsecção</h3>
+         <p>Texto do corpo.</p>   listas: <ul> / <ol>
+         <div class="article-pull"><p>A única citação em destaque.</p></div>   ou <blockquote><p>Uma citação.</p></blockquote>
+         <hr class="article-rule" />   uma separação de secção
+         <div class="article-note"><p>Uma chamada de atenção.</p></div>
+         <div class="article-table"><table class="data-table">
+           <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+           <tbody><tr><td>Texto</td><td class="data">1.000 €</td></tr></tbody>
+         </table></div>   números, datas e códigos levam class="data"
+         <aside class="article-disclaimer"><p><strong>Nota.</strong> Uma nota final.</p></aside>
+         No máximo um botão verde preenchido, depois do corpo:
+         <div class="fn-cta"><a class="btn-primary" href="…">Texto</a></div> -->
+    <p>O corpo do artigo começa aqui.</p>
+  </div>
+  <div class="article-footer">
+    <a href="index.html" class="article-footer-back label"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M10 7H2M5 3L1 7l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar às Notas de Campo</a>
+    <p class="article-footer-cta">A trabalhar numa produção? <a class="btn-text" href="../about.html#contact-form">Fale connosco.</a></p>
+  </div>
+</main>
+</Layout>

@@ -165,8 +165,10 @@ function main() {
   })(DIST);
   const distSet = new Set(distFiles);
 
-  /* A page is converted when src/pages has an .astro file for it. */
-  const converted = p => fs.existsSync(path.join(REPO, 'src/pages', p.replace(/\.html$/, '.astro')));
+  /* A page is converted when src/pages has an .astro file for it, or when public/ no longer
+     has it (pages from a dynamic route or a content collection, e.g. Field Notes articles). */
+  const converted = p => fs.existsSync(path.join(REPO, 'src/pages', p.replace(/\.html$/, '.astro'))) ||
+    !fs.existsSync(path.join(REPO, 'public', p));
 
   const results = [];
   for (const page of refPages) {

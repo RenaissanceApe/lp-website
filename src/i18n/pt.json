@@ -1,4 +1,43 @@
 {
+  "as4": {
+    "eyebrow": "Nota de Campo",
+    "back": "Voltar às Notas de Campo",
+    "readTime": "{n} min de leitura",
+    "date": "{d} {m} {y}",
+    "monthsShort": [
+      "JAN",
+      "FEV",
+      "MAR",
+      "ABR",
+      "MAI",
+      "JUN",
+      "JUL",
+      "AGO",
+      "SET",
+      "OUT",
+      "NOV",
+      "DEZ"
+    ],
+    "month": "{m} de {y}",
+    "months": [
+      "janeiro",
+      "fevereiro",
+      "março",
+      "abril",
+      "maio",
+      "junho",
+      "julho",
+      "agosto",
+      "setembro",
+      "outubro",
+      "novembro",
+      "dezembro"
+    ],
+    "article": "Artigo",
+    "caseStudy": "Caso de estudo",
+    "title": "{title} — Notas de Campo · Lumen and Pixel",
+    "ogTitle": "{title} — Lumen and Pixel"
+  },
   "htmlLang": "pt",
   "ogLocale": "pt_PT",
   "name": "Português",

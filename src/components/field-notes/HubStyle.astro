@@ -1,0 +1,40 @@
+---
+/* The Field Notes hub <style>, the same in all five languages. */
+---
+<style is:inline>
+  /* Field Notes hub. Tokens and shared classes come from base.css; this block
+     holds only what is particular to this page. */
+
+  /* ── Hero: Patch (tone on dark) + sand grain ── */
+  /* shared .page-hero; the text keeps the 712 px column of the list below */
+  .fn-hero{border-bottom:1px solid var(--border);}
+  .fn-hero-inner{max-width:712px;}
+  .fn-hero .eyebrow{margin-bottom:var(--space-lg);}
+  .fn-hero h1{color:var(--text);margin-bottom:var(--space-lg);}
+  .fn-hero-sub{color:var(--text-muted);max-width:560px;}
+
+  /* ── Filter: label type; the active filter carries a pixel, not only a colour ── */
+  .fn-list{max-width:760px;margin:0 auto;padding:var(--space-2xl) var(--space-lg) var(--space-4xl);}
+  .fn-filters{display:flex;gap:var(--space-xs);margin-bottom:var(--space-xl);flex-wrap:wrap;}
+  .fn-filter{display:inline-flex;align-items:center;gap:var(--space-xs);min-height:44px;padding:0 var(--space-md);color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:border-color var(--dur-micro) var(--ease-fade),color var(--dur-micro) var(--ease-fade);}
+  .fn-filter:hover{border-color:var(--blue-300);color:var(--text);}
+  .fn-filter.active{border-color:var(--accent);color:var(--text);}
+  .fn-filter.active::before{content:'';width:6px;height:6px;background:var(--accent);flex-shrink:0;}
+
+  /* ── Article list: each entry is a shared .card ── */
+  .fn-article-list{display:flex;flex-direction:column;gap:var(--space-md);}
+  .fn-article-item{display:grid;grid-template-columns:1fr auto;align-items:start;gap:var(--space-md);}
+  a.fn-article-item.card{display:grid;}
+  .fn-item-meta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);}
+  .fn-item-date{color:var(--text-muted);}
+  .fn-item-title{color:var(--text);margin-bottom:var(--space-xs);}
+  .fn-item-excerpt{font-size:14px;line-height:1.55;color:var(--text-muted);max-width:580px;}
+  .fn-item-arrow{color:var(--text-muted);align-self:center;flex-shrink:0;transition:color var(--dur-micro) var(--ease-fade),transform var(--dur-micro) var(--ease-move);}
+  .fn-article-item:hover .fn-item-arrow{color:var(--accent);transform:translateX(4px);}
+  .fn-empty{padding:var(--space-3xl) 0;text-align:center;color:var(--text-muted);font-size:14px;line-height:1.55;}
+
+  @media(max-width:600px){
+    .fn-article-item,a.fn-article-item.card{grid-template-columns:1fr;}
+    .fn-item-arrow{display:none;}
+  }
+</style>

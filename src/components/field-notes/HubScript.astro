@@ -1,0 +1,23 @@
+---
+/* The hub filter: shows the entries of one category (data-category) and the empty state when none match. Same in all five languages. */
+---
+<script is:inline>
+
+document.querySelectorAll('.fn-filter').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var f=this.dataset.filter;
+    document.querySelectorAll('.fn-filter').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+    this.classList.add('active');
+    this.setAttribute('aria-pressed','true');
+    var items=document.querySelectorAll('.fn-article-item');
+    var v=0;
+    items.forEach(function(i){
+      if(f==='all'||i.dataset.category===f){i.style.display='';v++;}
+      else{i.style.display='none';}
+    });
+    document.getElementById('emptyState').style.display=v===0?'':'none';
+  });
+});
+
+
+</script>

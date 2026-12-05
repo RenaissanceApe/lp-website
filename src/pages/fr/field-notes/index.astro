@@ -1,0 +1,43 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import HubStyle from '../../../components/field-notes/HubStyle.astro';
+import HubScript from '../../../components/field-notes/HubScript.astro';
+import HubList from '../../../components/field-notes/HubList.astro';
+---
+<Layout lang="fr" page="field-notes/index.html" title="Field Notes — Lumen and Pixel" description="Des textes de fond sur la production d’événements live : contrôle de spectacle, architecture des systèmes et direction technique." active="fieldNotes">
+<Fragment slot="style"><HubStyle /></Fragment>
+<Fragment slot="end"><HubScript /></Fragment>
+<main id="main-content">
+  <div class="fn-hero page-hero patch-tone grain">
+    <div class="fn-hero-inner page-hero-inner reveal">
+      <p class="eyebrow">Field Notes</p>
+      <h1 class="display-xl">Du rig.<br>À la <em>page.</em></h1>
+      <p class="lead fn-hero-sub">Des textes de fond sur la production d’événements live : contrôle de spectacle, architecture des systèmes et direction technique.</p>
+    </div>
+  </div>
+  <div class="fn-list">
+    <div class="fn-filters reveal">
+      <button class="fn-filter label active" data-filter="all" aria-pressed="true">Tout</button>
+      <button class="fn-filter label" data-filter="article" aria-pressed="false">Articles</button>
+      <button class="fn-filter label" data-filter="case-study" aria-pressed="false">Études de cas</button>
+    </div>
+    <div class="fn-article-list reveal" id="articleList" aria-live="polite">
+      <!-- Add entries here as articles are published. Example:
+      <a href="../../field-notes/systems-thinking-live-events.html" class="fn-article-item card" data-category="article">
+        <div>
+          <div class="fn-item-meta">
+            <span class="tag">Article</span>
+            <span class="fn-item-date data">September 2026</span>
+          </div>
+          <h2 class="fn-item-title heading">Systems Thinking in Live Event Production</h2>
+          <div class="fn-item-excerpt">How applying systems thinking changes the way you approach show design, infrastructure, and coordination.</div>
+        </div>
+        <svg class="fn-item-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      -->
+<HubList lang="fr" />
+      <div class="fn-empty" id="emptyState" style="display:none">Rien dans cette catégorie pour l’instant.</div>
+    </div>
+  </div>
+</main>
+</Layout>

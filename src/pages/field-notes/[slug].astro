@@ -1,0 +1,13 @@
+---
+/* English Field Notes articles: one page per entry in src/content/field-notes/en/. */
+import { render } from 'astro:content';
+import FieldNote from '../../layouts/FieldNote.astro';
+import { notesIn } from '../../lib/field-notes.mjs';
+
+export async function getStaticPaths() {
+  return (await notesIn('en')).map(({ slug, data, entry }) => ({ params: { slug }, props: { data, entry } }));
+}
+const { data, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<FieldNote lang="en" slug={Astro.params.slug} data={data}><Content /></FieldNote>

@@ -39,6 +39,10 @@ interface Props {
   quizLabel?: string;
   /** AS3: true ends the file with a newline after </html>, as the Previz tool pages do. */
   endNewline?: boolean;
+  /** The canonical and og:url, when not the page's own URL (the Field Notes article template). */
+  canonical?: string;
+  /** false leaves out the hreflang links (the Field Notes article template). */
+  hreflang?: boolean;
 }
 
 const {
@@ -54,6 +58,7 @@ const {
   navStyle = 'full',
   rootRelative = false,
   endNewline = false,
+  hreflang = true,
 } = Astro.props;
 
 const t = STRINGS[lang];
@@ -73,6 +78,7 @@ const nav = {
 const page_ = (key) => (key === active ? 'page' : undefined);
 const here = (key, cls = '') => [cls, key === active ? 'active' : ''].filter(Boolean).join(' ') || undefined;const switcher = langs.map((l) => ({ l, href: to(fileOf(l, page)), name: STRINGS[l].name }));
 const v = `?v=${VERSION}`;
+const canonical = Astro.props.canonical ?? urlOf(file);
 ---
 <!DOCTYPE html>
 <html lang={t.htmlLang}>
@@ -86,16 +92,16 @@ const v = `?v=${VERSION}`;
 <link rel="apple-touch-icon" sizes="180x180" href={to('images/apple-touch-icon.png')} />
 <link rel="manifest" href={to('site.webmanifest')} />
 <meta name="theme-color" content="#021829" />
-<link rel="canonical" href={urlOf(file)} />
-{langs.map((l) => <link rel="alternate" hreflang={l} href={urlOf(fileOf(l, page))} />)}
-<link rel="alternate" hreflang="x-default" href={urlOf(fileOf('en', page))} />
+<link rel="canonical" href={canonical} />
+{hreflang && langs.map((l) => <link rel="alternate" hreflang={l} href={urlOf(fileOf(l, page))} />)}
+{hreflang && <link rel="alternate" hreflang="x-default" href={urlOf(fileOf('en', page))} />}
 {robots && <meta name="robots" content={robots} />}
 <meta name="description" content={description} />
 {ogType && <meta property="og:type" content={ogType} />}
 <meta property="og:site_name" content="Lumen and Pixel" />
 <meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={ogDescription} />
-<meta property="og:url" content={urlOf(file)} />
+<meta property="og:url" content={canonical} />
 <meta property="og:locale" content={t.ogLocale} />
 {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={STRINGS[l].ogLocale} />)}
 <meta property="og:image" content={ogImage} />
