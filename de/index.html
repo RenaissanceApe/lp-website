@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Lumen and Pixel</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta name="theme-color" content="#021829" />
+  <link rel="canonical" href="https://www.lumenandpixel.com/de/" />
+<link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/" />
+<link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/" />
+<link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/" />
+<link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/" />
+<link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/" />
+<link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex" /><!-- placeholder: remove this line when the page is translated -->
+  <meta name="description" content="Lumen and Pixel — live event production studio based in Portugal. Show Design, Show Control & Automation, System Architecture, and Technical Direction." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lumen and Pixel" />
+<meta property="og:title" content="Lumen and Pixel" />
+<meta property="og:description" content="Lumen and Pixel — a live event production studio based in Portugal. Show Design, Show Control &amp; Automation, System Architecture, and Technical Direction." />
+<meta property="og:url" content="https://www.lumenandpixel.com/de/" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:locale:alternate" content="en_GB" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The Lumen and Pixel logo and the line “The creative is ready. Is the system?” on dark blue" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lumen and Pixel" />
+<meta name="twitter:description" content="Lumen and Pixel — a live event production studio based in Portugal. Show Design, Show Control &amp; Automation, System Architecture, and Technical Direction." />
+<meta name="twitter:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+<link rel="stylesheet" href="/fonts.css?v=1.65" />
+<link rel="stylesheet" href="/base.css?v=1.65" />
+<style>
+body{display:flex;flex-direction:column;}
+  /* ── HERO: Signal Glow (green-500 radial at 42% over blue-700) under sand grain ── */
+  .hero{min-height:max(640px,100vh);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(68px + var(--space-3xl)) 0 var(--space-4xl);overflow:hidden;background:var(--bg);}
+  .hero::after{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 55% at 72% 28%,var(--green-500),transparent 70%);opacity:0.42;pointer-events:none;}
+  .hero-content{position:relative;text-align:center;max-width:800px;padding:0 var(--space-lg);animation:heroFadeUp var(--dur-hero) var(--ease-enter) var(--dur-micro) both;}
+  @keyframes heroFadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .hero-content h1{margin-bottom:var(--space-lg);}
+  .hero-scope{color:var(--text-muted);margin-bottom:var(--space-xl);}
+  .hero-scope em{font-style:normal;color:var(--accent);}
+  .hero-actions{display:flex;gap:var(--space-md);align-items:center;justify-content:center;flex-wrap:wrap;}
+  /* ── MARQUEE ── */
+  .marquee-strip{background:var(--accent);padding:var(--space-sm) 0;overflow:hidden;white-space:nowrap;}
+  .marquee-inner{display:inline-flex;animation:marquee 22s linear infinite;}
+  .marquee-inner span{font-family:var(--font-display);font-size:11px;font-weight:700;line-height:1.3;letter-spacing:0.24em;text-transform:uppercase;color:var(--on-accent);padding:0 var(--space-xl);}
+  .marquee-inner span::after{content:'◆';margin-left:var(--space-xl);opacity:0.5;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  /* ── SERVICES SECTION ── */
+  .services{background:var(--surface);padding:var(--space-4xl) var(--space-2xl);}
+  .services-header{max-width:1200px;margin:0 auto var(--space-3xl);}
+  .services-header h2{max-width:500px;}
+  .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;max-width:1200px;margin:0 auto;}
+  .service-card{position:relative;padding:var(--space-2xl);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;}
+  /* The gradient, its grain (.grain) and a navy veil that keeps the text readable */
+  .service-card>*{position:relative;z-index:2;}
+  .service-card>.service-card-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;}
+  .service-card::after{content:'';position:absolute;inset:0;z-index:1;background:var(--bg);opacity:0.55;transition:opacity var(--dur-control) var(--ease-fade);}
+  .service-card:hover::after{opacity:0.35;}
+  .service-card-icon{width:64px;height:64px;margin-bottom:var(--space-xl);filter:invert(1);}
+  .service-card h3{margin-bottom:var(--space-md);}
+  .subtitle{font-size:16px;line-height:1.6;color:var(--text-muted);max-width:420px;}
+  .service-card .btn-text{margin-top:var(--space-lg);justify-self:start;}
+  /* ── CLIENTS ── */
+  .clients{padding:var(--space-3xl) var(--space-2xl);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .clients-inner{max-width:1200px;margin:0 auto;}
+  .clients-label{color:var(--text-muted);text-align:center;margin-bottom:var(--space-xl);}
+  .clients-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;}
+  .client-item{display:flex;align-items:center;justify-content:center;padding:14px 28px;opacity:0.42;transition:opacity var(--dur-control) var(--ease-fade);}
+  .client-item:hover{opacity:0.72;}
+  .client-item+.client-item{border-left:1px solid var(--border);}
+  .client-item img.logo-invert{height:36px;width:auto;display:block;object-fit:contain;max-width:140px;filter:invert(1);}
+  .client-item img.logo-white{height:36px;width:auto;display:block;object-fit:contain;max-width:140px;filter:brightness(100);}
+  /* Randstad is stacked (mark+text) — give it more height */
+  .client-item img.logo-white.logo-stacked{height:52px;max-width:80px;}
+  /* RCV wordmark is very wide — cap width, let height scale */
+  .client-item img.logo-invert.logo-wide{height:auto;max-width:160px;min-height:20px;}
+  @media(max-width:1100px){.client-item{padding:12px 20px;}.client-item img.logo-invert,.client-item img.logo-white{height:30px;max-width:110px;}.client-item img.logo-white.logo-stacked{height:44px;max-width:66px;}.client-item img.logo-invert.logo-wide{max-width:130px;}}
+  @media(max-width:700px){.clients{padding:var(--space-xl) var(--space-lg);}.clients-grid{flex-direction:column;align-items:stretch;}.client-item{justify-content:center;padding:14px 0;}.client-item+.client-item{border-left:none;border-top:1px solid var(--border);}}
+  /* ── CTA BANNER ── */
+  .cta-banner{background:var(--surface-raised);padding:var(--space-4xl) var(--space-2xl);text-align:center;}
+  .cta-banner h2{max-width:700px;margin:0 auto;}
+  .cta-banner .btn-secondary{margin-top:var(--space-xl);}
+  /* ── NEWSLETTER ── */
+  .newsletter{padding:var(--space-4xl) var(--space-2xl);text-align:center;}
+  .newsletter h2{margin-bottom:var(--space-sm);}
+  .newsletter>p:not(.eyebrow){color:var(--text-muted);}
+  /* Newsletter — first-party form posting to n8n. No third-party embed,
+     so nothing here reaches out to another origin. */
+  .newsletter-form{max-width:520px;margin:var(--space-xl) auto 0;text-align:left;}
+  .newsletter-row{display:flex;gap:var(--space-xs);flex-wrap:wrap;}
+  /* The field and the consent line are the shared form styles in base.css */
+  .newsletter-row input[type="email"]{flex:1 1 240px;}
+  .newsletter-row button:disabled{opacity:0.55;cursor:default;background:var(--accent);}
+  .newsletter-consent{gap:var(--space-xs);margin-top:var(--space-md);}
+  .newsletter-status{margin-top:var(--space-sm);font-size:14px;min-height:1.2em;}
+  @media(max-width:900px){
+    .services,.cta-banner,.newsletter{padding:var(--space-3xl) var(--space-lg);}
+    .services-header{margin-bottom:var(--space-2xl);}
+    .service-grid{grid-template-columns:1fr;}
+    .service-card{padding:var(--space-xl) var(--space-lg);}
+  }
+</style>
+<link rel="stylesheet" href="/site.css?v=1.65" />
+<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
+<script>window.__lpRevealFailsafe=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("visible");});},4000);</script>
+<script src="/site.js?v=1.65" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Lumen and Pixel",
+    "url": "https://www.lumenandpixel.com",
+    "logo": "https://www.lumenandpixel.com/images/logo-mark.svg",
+    "description": "Live event production studio based in Portugal. Show Design, Show Control & Automation, System Architecture, and Technical Direction.",
+    "foundingDate": "2024",
+    "founder": {
+      "@type": "Person",
+      "name": "Ricardo Bedulho"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "PT"
+    },
+    "email": "info@lumenandpixel.com",
+    "sameAs": [
+      "https://www.instagram.com/lumenandpixel",
+      "https://www.linkedin.com/company/lumen-and-pixel"
+    ]
+  }
+  </script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<nav aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="Lumen and Pixel — home">
+    <img class="nav-logo-mark" src="../images/logo-mark.svg" alt="Lumen and Pixel" width="236" height="236" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="field-notes/index.html">Field Notes</a></li>
+    <li><a href="quiz.html" class="nav-quiz-link">Find your fit</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="about.html#contact-form" class="nav-cta">Get started</a>
+    <div class="lang-switch" role="group" aria-label="Sprachauswahl">
+      <a href="../index.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../pt/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="index.html" hreflang="de" lang="de" class="active" aria-current="true">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../fr/index.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../es/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+    </div>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-modal="true">
+  <ul>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="field-notes/index.html">Field Notes</a></li>
+    <li><a href="quiz.html">Find your fit</a></li>
+  </ul>
+  <a href="about.html#contact-form" class="mobile-cta">Get started</a>
+  <div class="mobile-lang-switch" role="group" aria-label="Sprachauswahl">
+    <a href="../index.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../pt/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="index.html" hreflang="de" lang="de" class="active" aria-current="true">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../fr/index.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../es/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+  </div>
+</div>
+
+<main id="main-content">
+<section class="hero grain">
+  <div class="hero-content">
+    <h1 class="display-xl">The creative is ready.<br>Is the <em>system?</em></h1>
+    <p class="hero-scope data"><em>Corporate conferences</em> &nbsp;·&nbsp; <em>Music festivals</em> &nbsp;·&nbsp; <em>Touring productions</em> &nbsp;·&nbsp; <em>Brand activations</em><br>Based in <em>Portugal</em> &nbsp;·&nbsp; Working <em>worldwide</em> &nbsp;·&nbsp; Pre-production through <em>show day</em></p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-secondary">
+        Explore services
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="quiz.html" class="btn-primary">
+        Find your fit
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Show Design</span><span>Show Control</span><span>System Architecture</span><span>Technical Direction</span><span>Live Production</span><span>Visual Systems</span>
+    <span>Show Design</span><span>Show Control</span><span>System Architecture</span><span>Technical Direction</span><span>Live Production</span><span>Visual Systems</span>
+  </div>
+</div>
+
+<div class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="eyebrow">What we do</p>
+      <h2 class="display-lg">System-level thinking.<br>Show-level <em>results.</em></h2>
+    </div>
+  </div>
+  <div class="service-grid">
+    <div class="service-card reveal">
+      <div class="service-card-bg grain" style="background-image:url('../images/gradients/show-design.svg')"></div>
+      <img class="service-card-icon" src="../images/icons/show-design.png" alt="" aria-hidden="true" width="397" height="368" loading="lazy" decoding="async" />
+      <div><h3 class="heading">Show Design</h3><p class="subtitle">We turn creative ideas into technical systems that can be built, programmed and delivered.</p></div>
+      <a href="services.html#show-design" class="btn-text" aria-label="Read more about Show Design">Read more</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-card-bg grain" style="background-image:url('../images/gradients/show-control.svg')"></div>
+      <img class="service-card-icon" src="../images/icons/show-control.png" alt="" aria-hidden="true" width="239" height="434" loading="lazy" decoding="async" />
+      <div><h3 class="heading">Show Control &amp; Automation</h3><p class="subtitle">We synchronise lighting, video and effects into one system and control every cue from it.</p></div>
+      <a href="services.html#show-control" class="btn-text" aria-label="Read more about Show Control &amp; Automation">Read more</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.15s">
+      <div class="service-card-bg grain" style="background-image:url('../images/gradients/system-architecture.svg')"></div>
+      <img class="service-card-icon" src="../images/icons/system-architecture.png" alt="" aria-hidden="true" width="349" height="385" loading="lazy" decoding="async" />
+      <div><h3 class="heading">System Architecture</h3><p class="subtitle">We define your event&#8217;s technical backbone: signal flow, equipment topology and integration logic, built to perform under any condition.</p></div>
+      <a href="services.html#system-architecture" class="btn-text" aria-label="Read more about System Architecture">Read more</a>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-card-bg grain" style="background-image:url('../images/gradients/technical-direction.svg')"></div>
+      <img class="service-card-icon" src="../images/icons/technical-direction.png" alt="" aria-hidden="true" width="358" height="418" loading="lazy" decoding="async" />
+      <div><h3 class="heading">Technical Direction</h3><p class="subtitle">We are the single point of technical authority on your event. We connect creative intent to the crew&#8217;s work, so every element lands as designed.</p></div>
+      <a href="services.html#technical-direction" class="btn-text" aria-label="Read more about Technical Direction">Read more</a>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENTS -->
+<div class="clients reveal">
+  <div class="clients-inner">
+    <p class="clients-label label">Trusted by</p>
+    <div class="clients-grid">
+
+      <div class="client-item">
+        <img src="../images/logos/sap.png" alt="SAP" class="logo-invert" width="478" height="210" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="client-item">
+        <img src="../images/logos/randstad.svg" alt="Randstad" class="logo-white logo-stacked" width="38" height="27" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="client-item">
+        <img src="../images/logos/verisure.svg" alt="Verisure" class="logo-white" width="8" height="27" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="client-item">
+        <img src="../images/logos/cgd.svg" alt="Caixa Geral de Depósitos" class="logo-white" width="2500" height="2500" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="client-item">
+        <img src="../images/logos/yeatman.png" alt="The Yeatman" class="logo-invert" width="405" height="203" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="client-item">
+        <img src="../images/logos/rcv.png" alt="Real Companhia Velha" class="logo-invert logo-wide" width="803" height="35" loading="lazy" decoding="async" />
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="cta-banner grain reveal" id="about">
+  <h2 class="display-lg">One partner for every system on your show.</h2>
+  <a href="about.html#contact-form" class="btn-secondary">Start a conversation
+    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+
+<div class="newsletter reveal" id="contact">
+  <p class="eyebrow">Newsletter</p>
+  <h2 class="display-md">Occasional emails from the studio.</h2>
+  <p>Leave your email address to subscribe.</p>
+  <div class="no-form" id="newsletter-form">
+    <p>The newsletter is written in English. Subscribe on our English page.</p>
+    <a class="btn-secondary" href="../index.html#newsletter-form" hreflang="en">Go to the sign-up</a>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Lumen and Pixel</span>
+    <div class="footer-nav" role="navigation" aria-label="Footer">
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="field-notes/index.html">Field Notes</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html#contact-form">Contact</a></li>
+      </ul>
+    </div>
+    <ul class="footer-social">
+      <li><a href="https://www.instagram.com/lumenandpixel" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-and-pixel" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="../legal.html#privacy">Privacy</a></li>
+      <li><a href="../legal.html#terms">Terms</a></li>
+      <li><a href="../legal.html#cookies">Cookies</a></li>
+    </ul>
+    <span class="footer-copy" data-copyright-year>© Lumen and Pixel 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
