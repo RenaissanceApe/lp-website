@@ -6,6 +6,30 @@ Format: version → date → what changed and why.
 
 ---
 
+## v1.67 — December 2026
+
+### Docs upkeep: the repository's name and the newsletter service
+
+Nothing a visitor sees changes; no page, stylesheet or script is touched, so the `?v=` stays at
+1.65.
+
+#### Changed
+
+- **The repository's name (#86).** The repository was renamed from `RenaissanceApe/RenaissanceApe`
+  to `RenaissanceApe/lp-website` on 18 Nov. Git still follows the old name, but the GitHub API
+  refuses writes on it, so a worker started on it could push but not open its PR. The Dispatcher's
+  steps in `_docs/PARALLEL.md` now name `https://github.com/RenaissanceApe/lp-website` as the source
+  for every worker session. No other file in the repo still used the old name.
+- **Brevo, not MailerLite.** The newsletter moved to Brevo in v1.62 (`INTAKE.md` and the Legal page
+  already say so). `CLAUDE.md`, `README.md`, `_docs/PARALLEL.md` and the PR template now say Brevo
+  handles email (double opt-in, unsubscribe, sequences) downstream of n8n. Older entries in this
+  changelog, `_docs/PENDING.md`'s history and the dated discovery notes keep MailerLite where it was
+  true at the time.
+
+Held PRs #83 and #106 take the next free version numbers when they merge.
+
+---
+
 ## v1.66 — December 2026
 
 ### Previz quadrant: the pre-visualisation maturity assessment (PQ1–PQ3)

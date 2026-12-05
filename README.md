@@ -106,7 +106,7 @@ does no screening of its own; n8n discards submissions where the honeypot is
 filled. Do not read the zero-off-origin-requests property above as implying
 the endpoint is protected. It says nothing about it.
 
-Email — double opt-in, unsubscribe, sequences — is handled by **MailerLite**,
+Email — double opt-in, unsubscribe, sequences — is handled by **Brevo**,
 downstream of n8n. The site never implements email logic.
 
 ## Host dependencies

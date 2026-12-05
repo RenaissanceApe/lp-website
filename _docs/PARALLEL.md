@@ -83,7 +83,7 @@ the worker messages the Dispatcher at once, and the Dispatcher tells the owner a
 
 **4. The Dispatcher's summary** sits at the top of the `test` → `main` PR, in this order:
 
-1. **Needs your action before merging:** decisions, anything n8n, MailerLite or the legal pages
+1. **Needs your action before merging:** decisions, anything n8n, Brevo or the legal pages
    must change with, anything urgent
 2. **Needs your decision:** from all workers, each with what the worker assumed meanwhile
 3. **What changed:** one line per step, linking to its PR
@@ -123,8 +123,10 @@ the worker messages the Dispatcher at once, and the Dispatcher tells the owner a
    `_docs/PENDING.md` section 3. Gather every open question and ask the owner in one message,
    together with the steps that will run at the same time. Wait for the answers, and record them
    in the tracking issue.
-4. **Dispatch.** Start one worker session per step that can run now (no more than 4). The first
-   message is:
+4. **Dispatch.** Start one worker session per step that can run now (no more than 4), with
+   `https://github.com/RenaissanceApe/lp-website` as its source. Never the old name
+   `RenaissanceApe/RenaissanceApe`: git still redirects it, but the GitHub API refuses writes on it,
+   so a worker started on it cannot open its PR or file issues (#86). The first message is:
 
    ```
    You are a worker in the feature set "<set>", started by the Dispatcher (session <id>).
