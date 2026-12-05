@@ -26,15 +26,21 @@ async function runCheck(mod, root) {
   return await m.run();
 }
 
-const PAGE = (body, style = '', head = '') => `<!DOCTYPE html>
+/* Every page declares hreflang for the five languages (EN at the root, the
+   others in pt/, de/, fr/, es/); `langs` narrows that for an EN/PT-only page. */
+const LANGS = ['en', 'pt', 'de', 'fr', 'es'];
+const ALTERNATES = (name, langs = LANGS) => langs.map(l =>
+  `<link rel="alternate" hreflang="${l}" href="https://www.lumenandpixel.com/${l === 'en' ? '' : l + '/'}${name}" />`)
+  .join('\n');
+const PAGE = (body, style = '', head = '', name = 'a.html', langs = LANGS) => `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><title>t</title>
-<link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/a.html" />
-<link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/a.html" />
+${ALTERNATES(name, langs)}
 ${head}<style>body{background:#021829;color:#fff;}${style}</style></head>
 <body>${body}</body></html>`;
 
-const PT_PAGE = PAGE('<p>ok</p>').replace('lang="en"', 'lang="pt"');
+const inLang = (page, lang) => page.replace('lang="en"', `lang="${lang}"`);
+const PT_PAGE = inLang(PAGE('<p>ok</p>'), 'pt');
 
 function fixture(files) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lp-selftest-'));
@@ -46,7 +52,31 @@ function fixture(files) {
   return dir;
 }
 
-const BASE = { 'a.html': PAGE('<p>ok</p>'), 'pt/a.html': PT_PAGE };
+const BASE = {
+  'a.html': PAGE('<p>ok</p>'), 'pt/a.html': PT_PAGE,
+  'de/a.html': inLang(PAGE('<p>ok</p>'), 'de'),
+  'fr/a.html': inLang(PAGE('<p>ok</p>'), 'fr'),
+  'es/a.html': inLang(PAGE('<p>ok</p>'), 'es'),
+};
+
+/* The parity check's five-language site: a page with a form, whose DE/FR/ES
+   copies carry the .no-form block in its place (D19), and legal.html in EN
+   and PT only (D20). */
+const FORM = '<form id="f" method="POST"><input name="email" /></form>';
+const NO_FORM = '<div class="no-form" id="f"><p>English only.</p></div>';
+const LEGAL = PAGE('<p>ok</p>', '', '', 'legal.html', ['en', 'pt']);
+const FIVE = {
+  'a.html': PAGE(FORM), 'pt/a.html': inLang(PAGE(FORM), 'pt'),
+  'de/a.html': inLang(PAGE(NO_FORM), 'de'),
+  'fr/a.html': inLang(PAGE(NO_FORM), 'fr'),
+  'es/a.html': inLang(PAGE(NO_FORM), 'es'),
+  'legal.html': LEGAL, 'pt/legal.html': inLang(LEGAL, 'pt'),
+};
+const parityCase = (defect, bad, drop = []) => {
+  const site = { ...FIVE, ...bad };
+  for (const f of drop) delete site[f];
+  return { check: 'parity', defect, clean: FIVE, bad: site };
+};
 
 /* ── The brand check's own clean site ────────────────────────────────────
    Everything the check must stay quiet on: the scales and the two typeface
@@ -143,6 +173,22 @@ const CASES = [
         'hreflang="pt" href="https://www.lumenandpixel.com/pt/wrong.html"'),
     },
   },
+  parityCase('a French page missing', {}, ['fr/a.html']),
+  parityCase('an English page with no Spanish hreflang',
+    { 'a.html': PAGE(FORM).replace(/\n<link rel="alternate" hreflang="es"[^\n]*/, '') }),
+  parityCase('a German hreflang pointing at the wrong page', {
+    'es/a.html': inLang(PAGE(NO_FORM), 'es').replace('/de/a.html', '/de/wrong.html') }),
+  parityCase('a form on a German page (D19)', { 'de/a.html': inLang(PAGE(FORM), 'de') }),
+  parityCase('a Spanish page with no .no-form block where English has a form',
+    { 'es/a.html': inLang(PAGE('<p>ok</p>'), 'es') }),
+  parityCase('legal.html translated into French (EN and PT only, D20)',
+    { 'fr/legal.html': inLang(LEGAL, 'fr') }),
+  parityCase('legal.html declaring a German page that does not exist',
+    { 'legal.html': PAGE('<p>ok</p>', '', '', 'legal.html', ['en', 'pt', 'de']) }),
+  parityCase('a CSS rule that differs on the French page',
+    { 'fr/a.html': inLang(PAGE(NO_FORM, 'p{margin:0;}'), 'fr') }),
+  parityCase('JavaScript that differs on the German page',
+    { 'de/a.html': inLang(PAGE(NO_FORM), 'de').replace('</body>', '<script>var x=1;</script></body>') }),
   {
     check: 'shared-logic',
     defect: 'IntersectionObserver pasted into a page',
