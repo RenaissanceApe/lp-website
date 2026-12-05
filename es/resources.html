@@ -57,8 +57,16 @@
   .resource-card-cta { align-self: flex-start; }
   .resource-card-cta svg { width: 13px; height: 13px; flex-shrink: 0; }
 
-  /* Academy card: not open yet, so its button is outlined and inert */
-  .resource-card.coming-soon .resource-card-cta { color: var(--text-muted); border-color: var(--border); cursor: default; pointer-events: none; }
+  /* Academy card: an interest form (EN and PT) or the .no-form link (DE, FR, ES).
+     Its button is outlined: the store card holds the one filled green button. */
+  .academy-signup { display: flex; flex-direction: column; gap: var(--space-md); }
+  .academy-signup .no-form { margin-top: 0; }
+  .academy-form { display: flex; flex-direction: column; gap: var(--space-md); }
+  .academy-lang { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .academy-lang legend { padding: 0; margin-bottom: var(--space-xs); font-size: 14px; color: var(--text-muted); }
+  .academy-lang-options { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+  .academy-lang label { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; font-size: 14px; color: var(--text); cursor: pointer; }
+  .academy-lang input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 
   @media (max-width: 900px) {
     .resources-grid { grid-template-columns: 1fr; padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
@@ -146,7 +154,7 @@
     </div>
 
     <!-- ACADEMY CARD -->
-    <div class="resource-card card card-hover coming-soon reveal">
+    <div class="resource-card card card-hover reveal">
       <div>
         <!-- Mortarboard / diploma icon -->
         <svg class="resource-card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -164,9 +172,13 @@
           <span class="tag">Control de espectáculo</span>
         </div>
       </div>
-      <span class="resource-card-cta btn-secondary">
-        La Academia abre pronto
-      </span>
+      <div class="academy-signup">
+        <p>Las candidaturas se abrirán en <a href="https://academy.lumenandpixel.com" target="_blank" rel="noopener">academy.lumenandpixel.com</a>.</p>
+        <div class="no-form" id="academy-form">
+          <p>La Academia se imparte en portugués y en inglés. Deje su correo en nuestra página en inglés para saber cuándo se abren las candidaturas.</p>
+          <a class="btn-secondary" href="../resources.html#academy-form" hreflang="en">Ir al formulario</a>
+        </div>
+      </div>
     </div>
 
   </div>
