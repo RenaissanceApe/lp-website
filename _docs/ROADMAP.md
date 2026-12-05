@@ -13,28 +13,13 @@ redirects). Since v1.59: **v1.60** shipped the Legal page's full list of outside
 four cases; #77 (a Legal sentence that Cloudflare makes untrue) is open. Nothing is running on
 `test`.
 
+**State on 2026-12-04.** v1.62 moved the newsletter to Brevo (a solo PR). The copy review
+(CR1–CR6) is on `test` as v1.64, without Working with us (D57–D61 not given). v1.63 is held for
+the open PR #83 (the form front door). PW1 is still a draft (#76).
+
 ## Next
 
-### 1. Copy review: every word, humanised
-
-All visitor-facing text on the site, EN and PT: pages, Field Notes articles, form labels and
-messages, meta titles and descriptions, alt text, OG text. Removes AI telltales and makes it read
-as written by the people who run the studio, to the voice rules in Brand Book §10. Comes after the
-brand refresh (built, v1.56) because both touch every page.
-
-| Step | What | Needs | Owns |
-|---|---|---|---|
-| **CR1** | The yardstick: a telltale list and voice guide (`_docs/VOICE.md`) from Brand Book §10, plus an inventory of every piece of copy with its problems marked | — | `_docs/VOICE.md`, `_docs/COPY_REVIEW.md` |
-| **CR2** | Rewrite: home, legal (wording only, not legal meaning), 404, thank-you, check-your-inbox | CR1 | those pages, EN + PT |
-| **CR3** | Rewrite: services, about | CR1 | those pages, EN + PT |
-| **CR4** | Rewrite: quiz, resources | CR1 | those pages, EN + PT |
-| **CR5** | Rewrite: Field Notes hub, template, articles | CR1 | `field-notes/`, `pt/field-notes/` |
-| **CR6** | Read-through of the whole site in each language for consistency of terms and tone; a second reader that only hunts telltales | CR2–CR5 | leftovers only |
-
-Runs: CR1 alone → CR2, CR3, CR4, CR5 together → CR6 alone. Every rewrite PR carries a
-before/after table per page so the owner approves text, not diffs (D12, D13).
-
-### 2. Previz maturity quadrant: the 3D previsualization assessment, live on the site
+### 1. Previz maturity quadrant: the 3D previsualization assessment, live on the site
 
 The assessment is built in its own repository (issue #13). This set brings it onto the site as a
 tool visitors use, linked from Resources, in the site's brand and languages.
@@ -47,10 +32,11 @@ tool visitors use, linked from Resources, in the site's brand and languages.
 
 Runs: PQ1 → PQ2 → PQ3, one at a time.
 
-### 3. Languages: DE, FR and ES beside EN and PT
+### 2. Languages: DE, FR and ES beside EN and PT
 
-The whole site in five languages. Runs after the copy review (translate the final text, once) and
-after the quadrant tool (so it is translated with the rest). Strongly better after **Markup**
+The whole site in five languages. Runs after the copy review (built, v1.64: translate the final
+text, once). Planned before the quadrant tool, which is then built in five languages from the
+start; if the quadrant goes first, it is translated with the rest. Strongly better after **Markup**
 (#12): five languages multiply the repeated nav and footer markup by five.
 
 | Step | What | Needs | Owns |
@@ -63,7 +49,7 @@ after the quadrant tool (so it is translated with the rest). Strongly better aft
 
 Runs: TR1 alone → TR2, TR3, TR4 together → TR5 alone.
 
-### 4. Proof of work
+### 3. Proof of work
 
 **Proposed by discovery run 1 (v1.57); picked by the owner (D48, 2026-11-11). Started early on
 2026-11-17, when the owner said four case studies are ready to write (PW1, PR #76).** The gap every
@@ -81,16 +67,15 @@ photograph of a show, and a founder-led studio that hides its founder. DISCOVERY
 | **PW6** | Optional: sample deliverables on Services (a redacted plot, patch sheet, previz still) | D64 | `services.html`, EN + PT |
 
 Runs: PW1 alone → PW2, PW4, PW5 together → PW3 alone (owns Home after PW5, and every page for
-the nav entry) → PW6 if wanted. Build after CR3 (which owns About and Services) and CR2 (Home);
-start collecting the owner's material during the copy review, because it takes longest.
+the nav entry) → PW6 if wanted. The copy review it waited for is built (v1.64);
+what remains is the owner's material, which takes longest.
 Owner first: 3–4 projects with facts and photos, and which clients may be named (D54); publish the
 founder (D32) and the photo and bio facts (D55); 3–4 figures (D56); cleared documents (D64). A
 showreel (D63) and a studio PDF (D62) come after this set, from its content.
 
-### 5. Working with us
+### 4. Working with us
 
-**Proposed by discovery run 1 (v1.57); picked by the owner (D48, 2026-11-11) and folded into the
-copy review as meaning changes the owner approves (D67).** A few short blocks
+**Proposed by discovery run 1 (v1.57); picked by the owner (D48, 2026-11-11).** A few short blocks
 that answer an agency's first questions: how a quote is built, what the studio supplies, how early
 to book, where it is and how far it travels, who wrote the article. DISCOVERY.md items 7, 4, 8.
 Mostly the owner's facts.
@@ -101,11 +86,12 @@ Mostly the owner's facts.
 | **WW2** | City, travel terms and working languages on About and Home; the titles and descriptions of those pages name the city; `addressLocality` in the Organisation data | D61 | `about.html`, `index.html`, EN + PT |
 | **WW3** | An author-and-studio block at the end of the article template and the article, linking to Services and the form | PW4 (the name), D43 | `field-notes/article-template.html`, `field-notes/portugal-events.html`, EN + PT |
 
-Runs: WW1 and WW2 together → WW3 once PW4 has shipped. Owns the same pages as CR2, CR3 and CR5,
-so it is folded into CR3 and CR5 as owner-approved meaning changes (D67); WW3 still needs PW4's
-name, so it waits for PW4 if CR5 runs first (D76). Owner first: pricing shape public or not (D57), supplier or
-independent (D58), lead time (D59), insurance (D60), city, travel and languages (D61), the article
-ending (D43).
+Runs: WW1 and WW2 together → WW3 once PW4 has shipped. **Not folded into the copy review after
+all:** the copy review (v1.64) shipped without these blocks because the owner's facts (D57–D61)
+were not given (decision D-1204-W1 on lp-ops #148), so WW1–WW3 are still to do, as their own set
+or inside a later pass over the same pages. Owner first: pricing shape public or not (D57),
+supplier or independent (D58), lead time (D59), insurance (D60), city, travel and languages (D61),
+the article ending (D43).
 
 ### Standing: discovery (challenger) jobs
 
@@ -135,15 +121,15 @@ Proof of work ships, so the scouts judge the site with its proof in place.
 
 ### Suggested order
 
-1. **Proof of work, PW1 (PR #76)**: finish it as soon as the owner's four cases are in. It owns
-   only new pages (`work/`, `pt/work/`) and `sitemap.xml`, so it can run beside anything below.
-2. **Copy review**, with **Working with us** folded in as owner-approved meaning changes (D67):
-   one pass over Services, About and the article instead of two. Can start now; it doesn't touch
-   `work/`. PW3–PW6 (nav, Home, Services, About) wait until CR3 is merged, since they own the
-   same pages.
-3. **Previz quadrant**: brings the studio's own tool on site, after the copy it links from is
-   final.
-4. **Languages**: translate the final text once, the quadrant included.
+1. **Proof of work**: finish PW1 (draft PR #76) as soon as the owner's four cases are in (D54);
+   it owns only new pages (`work/`, `pt/work/`) and `sitemap.xml`, so it can run beside anything
+   below. PW2–PW6 follow with the owner's material (D54–D56); the copy review they waited for is
+   built (v1.64). It waits for the owner, not for another set.
+2. **Languages** (TR1–TR5) can start now that the copy is final: translate the final text once.
+   Answer D17–D20 before TR1.
+3. **Previz quadrant**, after Languages (or before it, if the quadrant should be translated with
+   the rest).
+4. **Working with us** (WW1–WW3), whenever the owner's facts (D57–D61) are in.
 5. **Layout, Icons and motion**: visual sets that wait on D3 and `ICONS.md`.
 
 **Markup** and **Legal** (Later sets) slot in whenever the owner decides them; both are best done
@@ -153,6 +139,7 @@ before Languages.
 
 | Version | What | How it works |
 |---|---|---|
+| v1.64 | Copy review (CR1–CR6): every page except legal, EN and PT, rewritten to one voice guide (plainer sentences, sentence case, British English, European Portuguese, EN and PT saying the same); the PT nav label is "Descubra o seu serviço". Working with us not folded in (D57–D61 not given). Closed #38, #41 | [VOICE.md](VOICE.md), [COPY_REVIEW.md](COPY_REVIEW.md) |
 | v1.62 | Newsletter to Brevo (lp-ops #65): Legal page (EN and PT) and `INTAKE.md` name Brevo instead of MailerLite; an unpublished n8n v2-01 version sends consented sign-ups to Brevo double opt-in. Ships together with the owner publishing that version. Solo PR | `legal.html`, `pt/legal.html`, `INTAKE.md`, n8n v2-01 |
 | v1.60 | Legal page lists all nine outside services (Cloudflare, Notion, MailerLite, Gmail and Telegram added) and says every page passes through Cloudflare and GitHub Pages (T1, #78). Solo PR | `legal.html`, `pt/legal.html` |
 | v1.59 | Contact and enquiry path (CE1–CE3): a contact link at the end of each service and on Home (`?service=` pre-fill), phone arrivals at `#contact-form` land on the reply promise above the form, required fields marked, and a footer page-link row on every page. CE4 and CE5 not built (D52, D53) | [CONTACT.md](CONTACT.md) |
