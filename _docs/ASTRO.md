@@ -107,9 +107,13 @@ adds (JSON-LD). Then the skip link, nav, mobile menu, the page's `<main>`, and t
 | `langs` | all five | the languages the page exists in; legal: `['en', 'pt']` |
 | `active` | none | the nav entry to mark: `services`, `about`, `fieldNotes`, `quiz` |
 | `ctaHref` | `about.html#contact-form` in the page's language | About points at its own `#contact-form` |
+| `navStyle` | `'full'` | `'reduced'`: logo, "back to home" (`as3.backHome`) and the switcher only, no menu (thank-you, check-your-inbox) |
+| `rootRelative` | `false` | `true` writes every layout link from `/` so the page works at any depth (404) |
+| `quizLabel` | the language's `quiz` string | `pt/legal.html` keeps "Qual é o meu serviço?" |
+| `endNewline` | `false` | `true` ends the file with a newline after `</html>`, as the Previz tool pages did |
 
 Slots: `meta` (after `twitter:image`), `style` (the page's `<style>`), `head` (after `site.js`),
-and the default slot (`<main>`). Every link the layout writes is relative, computed from `page`
+the default slot (`<main>`), and `end` (after `</footer>`: the quiz's and the Previz tool's scripts). Every link the layout writes is relative, computed from `page`
 and `lang`, exactly as the static pages wrote them. The strings come from `src/i18n/<lang>.json`;
 `legalPage` is where that language's footer legal links point (`legal.html` for EN, DE, FR and
 ES, `pt/legal.html` for PT).

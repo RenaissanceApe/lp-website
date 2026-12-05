@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout lang="pt" page="legal.html" title={"Legal — Lumen and Pixel"} description="Política de privacidade, termos de uso, cookies e aviso legal da Lumen and Pixel." langs={["en","pt"]} quizLabel="Qual é o meu serviço?">
+<Fragment slot="style"><style is:inline>
+  /* ── LEGAL PAGE ── */
+  /* Hero: shared .page-hero padding; here the text is centred in a 900 px box */
+  .page-hero{max-width:900px;margin:0 auto;text-align:center;}
+  .page-hero .eyebrow{margin-bottom:var(--space-md);}
+  .page-hero h1{margin-bottom:var(--space-md);overflow-wrap:break-word;}
+  .page-hero .lead{color:var(--text-muted);max-width:640px;margin:0 auto;}
+  /* Sticky internal tabs (DESIGN.md "service-tab-nav": 52 px bar on surface, Space Mono labels) */
+  .legal-tabs{position:sticky;top:68px;z-index:80;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  /* The tab bar is a <nav> landmark: undo the site bar's "nav" rules from base.css. */
+  nav.legal-tabs{left:auto;right:auto;display:block;height:auto;padding:0;color:inherit;}
+  nav.legal-tabs :focus-visible{outline-color:var(--accent);}
+  .legal-tabs-inner{max-width:1200px;margin:0 auto;padding:0 var(--space-2xl);display:flex;gap:var(--space-xxs);overflow-x:auto;}
+  .tab-link{flex:0 0 auto;display:inline-flex;align-items:center;height:52px;padding:0 var(--space-md);color:var(--text-muted);border-bottom:2px solid transparent;white-space:nowrap;transition:color var(--dur-micro) var(--ease-fade),border-color var(--dur-micro) var(--ease-fade);}
+  .tab-link:hover{color:var(--accent);}
+  .tab-link.active{color:var(--accent);border-bottom-color:var(--accent);}
+  /* Content */
+  .legal-wrap{max-width:860px;margin:0 auto;padding:var(--space-3xl) var(--space-2xl) var(--space-4xl);}
+  .legal-section{scroll-margin-top:140px;padding:var(--space-xl) 0 var(--space-2xl);border-bottom:1px solid var(--border);}
+  .legal-section:last-child{border-bottom:none;}
+  .legal-section h2{margin-bottom:var(--space-md);overflow-wrap:break-word;}
+  .legal-section h3{margin:var(--space-lg) 0 var(--space-xs);}
+  .legal-section p{color:var(--text-muted);margin-bottom:var(--space-sm);}
+  .legal-section ul{margin:var(--space-xs) 0 var(--space-md) 20px;display:flex;flex-direction:column;gap:var(--space-xs);color:var(--text-muted);}
+  .legal-section li strong{color:var(--text);}
+  .legal-section a{color:var(--blue-300);text-decoration:underline;}
+  @media(max-width:900px){
+    .legal-tabs-inner{padding:0 var(--space-lg);}.legal-wrap{padding:var(--space-2xl) var(--space-lg) var(--space-3xl);}
+  }
+</style>
+</Fragment>
+
+
+<header class="page-hero" id="main-content">
+  <p class="eyebrow">Legal</p>
+  <h1 class="display-lg">Termos claros. Mínima fricção. Transparência total.</h1>
+  <p class="lead">Tudo o que é relevante sobre privacidade, uso do website, cookies e avisos legais — num único lugar.</p>
+</header>
+
+<nav class="legal-tabs" aria-label="Secções legais" data-scrollspy data-scrollspy-threshold="0.05">
+  <div class="legal-tabs-inner">
+    <a href="#privacy" class="tab-link label active">Política de Privacidade</a>
+    <a href="#terms" class="tab-link label">Termos de Uso</a>
+    <a href="#cookies" class="tab-link label">Cookies</a>
+    <a href="#disclaimer" class="tab-link label">Aviso Legal</a>
+  </div>
+</nav>
+
+<main class="legal-wrap">
+
+  <section class="legal-section" id="privacy">
+    <h2 class="display-md">Política de Privacidade</h2>
+    <p>Esta secção explica que dados recolhemos através do website, por que razão os recolhemos, quais os serviços terceiros envolvidos e como os tratamos.</p>
+    <h3 class="heading">Quem somos</h3>
+    <p>A Lumen and Pixel é um estúdio de produção de eventos ao vivo baseado em Portugal. Este website é utilizado para apresentar os nossos serviços, recolher pedidos de orçamento e permitir que os visitantes subscrevam a nossa newsletter.</p>
+    <h3 class="heading">O que recolhemos</h3>
+    <ul>
+      <li>Submissões do formulário de contacto, incluindo nome, empresa ou organização, endereço de email, serviço selecionado e mensagem do projeto.</li>
+      <li>Subscrições de newsletter: o seu endereço de email, a data e hora da subscrição e o texto exato do consentimento que aceitou.</li>
+      <li>Informação técnica básica necessária para a entrega do website, como o endereço IP registado nos registos de servidor do nosso alojamento.</li>
+    </ul>
+    <h3 class="heading">Por que razão utilizamos os dados</h3>
+    <ul>
+      <li>Para responder a pedidos de projeto e outras mensagens enviadas através do website.</li>
+      <li>Para enviar atualizações da newsletter a utilizadores que subscreveram explicitamente.</li>
+      <li>Para entregar recursos ou redirecionar visitantes para páginas de compra externas quando relevante.</li>
+    </ul>
+    <h3 class="heading">Bases legais</h3>
+    <ul>
+      <li>Os pedidos de projeto são tratados com base no interesse legítimo, para que possamos responder aos pedidos recebidos.</li>
+      <li>As subscrições de newsletter são tratadas com base no consentimento.</li>
+      <li>Quando as compras são realizadas através do Gumroad, os dados de pagamento e checkout são geridos pelo Gumroad ao abrigo dos seus próprios termos e práticas de privacidade.</li>
+    </ul>
+    <h3 class="heading">Serviços terceiros utilizados neste website</h3>
+    <p>Nenhum código de terceiros é executado no seu navegador neste website. As fontes são servidas a partir deste domínio e não existe qualquer script de analítica, publicidade, rastreio ou marketing incorporado em nenhuma página. Todas as páginas que carrega passam pela Cloudflare e pelo GitHub Pages, que entregam este website. Para além disso, o seu navegador só contacta o n8n Cloud quando submete um formulário, e o cal.com ou o Gumroad apenas se seguir uma ligação para eles. O Notion, o Brevo, a Google e o Telegram nunca recebem nada do seu navegador: é o n8n que lhes encaminha os dados dos formulários.</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> — aloja este website. Os pedidos, incluindo endereços IP, são tratados pelo GitHub para entregar as páginas.</li>
+      <li><strong>Cloudflare</strong> — está à frente deste website e trata cada visita antes de esta chegar ao GitHub Pages. Trata os seus pedidos, incluindo o endereço IP, para entregar e proteger o site.</li>
+      <li><strong>n8n Cloud</strong> — recebe as submissões do formulário de contacto e as subscrições de newsletter no momento em que as envia, encaminhando-as para nós.</li>
+      <li><strong>Notion</strong> — guarda os pedidos do formulário de contacto para que possamos responder e dar seguimento, e regista o seu consentimento para a newsletter: o texto que aceitou e quando.</li>
+      <li><strong>Brevo</strong> — recebe as subscrições de newsletter e envia a newsletter. Envia o email de confirmação que tem de aceitar antes de a subscrição ficar ativa, e regista quando a confirmou.</li>
+      <li><strong>Google (Gmail)</strong> — envia-nos por email cada novo pedido, para que lhe possamos responder.</li>
+      <li><strong>Telegram</strong> — envia-nos um alerta por cada novo pedido, para que o vejamos depressa.</li>
+      <li><strong>cal.com</strong> — apenas se optar por agendar uma chamada. O agendamento decorre no site deles, ao abrigo dos seus próprios termos.</li>
+      <li><strong>Gumroad</strong> — apenas se seguir uma ligação para a nossa loja. As compras e os dados de pagamento e checkout são tratados inteiramente pelo Gumroad, ao abrigo dos seus próprios termos.</li>
+    </ul>
+    <h3 class="heading">Quanto tempo guardamos os dados</h3>
+    <p>Guardamos os dados de pedidos e newsletter apenas pelo tempo razoavelmente necessário para comunicação, acompanhamento operacional ou fins legais e administrativos.</p>
+    <h3 class="heading">Os seus direitos</h3>
+    <p>Pode solicitar o acesso, correção ou eliminação dos seus dados pessoais, ou opor-se a certos tipos de tratamento, conforme aplicável ao abrigo da legislação relevante. Os emails da newsletter incluem também uma opção de cancelamento de subscrição.</p>
+    <h3 class="heading">Como nos contactar</h3>
+    <p>Para pedidos relacionados com privacidade, utilize o formulário de contacto na <a href="about.html#contact-form">página Sobre</a>.</p>
+  </section>
+
+  <section class="legal-section" id="terms">
+    <h2 class="display-md">Termos de Uso</h2>
+    <p>Estes termos regem o uso deste website e o conteúdo nele publicado.</p>
+    <ul>
+      <li><strong>Finalidade do website.</strong> Este website destina-se a apresentar a Lumen and Pixel, descrever os serviços e fornecer acesso a contacto, newsletter e links de recursos externos.</li>
+      <li><strong>Propriedade do conteúdo.</strong> Salvo indicação em contrário, os textos, estrutura, ativos visuais e marca deste website pertencem à Lumen and Pixel e não podem ser reproduzidos ou reutilizados sem autorização.</li>
+      <li><strong>Natureza informativa.</strong> O conteúdo do website é fornecido para fins informativos gerais e pode ser atualizado, refinado ou removido sem aviso prévio.</li>
+      <li><strong>Sem garantias de exatidão.</strong> Fazemos esforços razoáveis para manter as informações atualizadas, mas não garantimos que todo o conteúdo seja sempre completo ou isento de erros.</li>
+      <li><strong>Links externos.</strong> Este website pode ligar a serviços de terceiros como o Gumroad ou o cal.com. Não somos responsáveis pelo conteúdo, políticas ou disponibilidade técnica desses serviços.</li>
+      <li><strong>Limitação de responsabilidade.</strong> Na medida permitida pela lei aplicável, a Lumen and Pixel não é responsável por quaisquer danos decorrentes do uso deste website ou da confiança no seu conteúdo.</li>
+      <li><strong>Nenhum acordo de serviço criado automaticamente.</strong> O envio de uma mensagem através do website ou a subscrição da newsletter não cria por si só um acordo comercial.</li>
+    </ul>
+  </section>
+
+  <section class="legal-section" id="cookies">
+    <h2 class="display-md">Cookies</h2>
+    <p>Este website não define quaisquer cookies próprios e não carrega código de terceiros no seu navegador.</p>
+    <ul>
+      <li><strong>Não é utilizada qualquer analítica, publicidade ou rastreio neste website.</strong></li>
+      <li><strong>Não definimos quaisquer cookies</strong> e não é necessário um aviso de consentimento, porque não há nada a consentir.</li>
+      <li>As fontes são servidas a partir deste domínio e não de um serviço externo, pelo que carregar uma página não revela o seu endereço IP a terceiros.</li>
+      <li>O nosso alojamento regista informação padrão de servidor para poder entregar o site. Submeter um formulário ou seguir uma ligação externa contacta o serviço correspondente indicado na Política de Privacidade acima.</li>
+      <li>Se alguma vez for adicionado rastreio não essencial, esta secção será atualizada e o consentimento será pedido antes do seu carregamento.</li>
+    </ul>
+  </section>
+
+  <section class="legal-section" id="disclaimer">
+    <h2 class="display-md">Aviso Legal</h2>
+    <p>Este aviso define as expectativas em relação ao website e às informações nele publicadas.</p>
+    <ul>
+      <li>O conteúdo do website é fornecido &#8220;tal como está&#8221; para fins informativos.</li>
+      <li>Fazemos esforços razoáveis para manter as informações precisas e atualizadas, mas não garantimos que todo o conteúdo seja sempre completo, isento de erros ou atual.</li>
+      <li>A disponibilidade de projetos, prazos, entregáveis e condições comerciais estão sempre sujeitos a discussão direta e acordo formal.</li>
+      <li>Qualquer confiança no conteúdo do website é da responsabilidade do visitante.</li>
+    </ul>
+  </section>
+
+</main>
+
+</Layout>

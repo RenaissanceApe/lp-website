@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout lang="en" page="check-your-inbox.html" title={"Check your inbox — Lumen and Pixel"} description="Almost there. Check your inbox and confirm your subscription." robots="noindex, nofollow" navStyle="reduced">
+<Fragment slot="style"><style is:inline>
+body{min-height:100vh;display:flex;flex-direction:column;}
+  /* MAIN: Pixel Field ground (.pixel-field) under sand grain (.grain) */
+  main{flex:1;display:grid;place-items:center;padding:calc(68px + var(--space-3xl)) var(--space-lg) var(--space-3xl);}
+  main .card{width:min(720px,100%);padding:var(--space-2xl);}
+  h1{margin-bottom:var(--space-md);overflow-wrap:break-word;}
+  main p{color:var(--text-muted);}
+  .actions{display:flex;gap:var(--space-md);flex-wrap:wrap;margin-top:var(--space-xl);}
+  @media(max-width:700px){main .card{padding:var(--space-xl) var(--space-lg);}.actions{flex-direction:column;}}
+</style>
+</Fragment>
+
+<main id="main-content" class="pixel-field grain">
+  <section class="card" aria-labelledby="ty-title">
+    <p class="eyebrow">Newsletter</p>
+    <h1 id="ty-title" class="display-lg">Almost there &#8212; check your inbox and confirm your subscription.</h1>
+    <p>We&#8217;ve just sent you an email.<br>Open it and click the confirmation link to finish subscribing. Until you do, you won&#8217;t receive anything from us.</p>
+    <p style="margin-top:12px;">If you don&#8217;t see the email, check your spam or promotions folder.</p>
+    <div class="actions">
+      <a class="btn-primary" href="index.html">Back to home</a>
+      <a class="btn-secondary" href="services.html">Explore services</a>
+    </div>
+  </section>
+</main>
+</Layout>

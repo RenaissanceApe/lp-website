@@ -29,6 +29,16 @@ interface Props {
   active?: string;
   /** Where "Get started" points; the About page points at its own #contact-form. */
   ctaHref?: string;
+  /** AS3: 'reduced' writes the logo, a "back to home" link and the switcher, without the
+   *  menu links, CTA, hamburger or mobile menu (thank-you, check-your-inbox). */
+  navStyle?: 'full' | 'reduced';
+  /** AS3: true writes every layout link root-relative ('/images/…', '/pt/about.html'), so the
+   *  page works at any depth (404). */
+  rootRelative?: boolean;
+  /** AS3: overrides the "Find your fit" nav label (pt/legal.html says "Qual é o meu serviço?"). */
+  quizLabel?: string;
+  /** AS3: true ends the file with a newline after </html>, as the Previz tool pages do. */
+  endNewline?: boolean;
 }
 
 const {
@@ -41,11 +51,15 @@ const {
   robots = 'index, follow',
   langs = LANGS,
   active,
+  navStyle = 'full',
+  rootRelative = false,
+  endNewline = false,
 } = Astro.props;
 
 const t = STRINGS[lang];
+const quizLabel = Astro.props.quizLabel ?? t.quiz;
 const file = fileOf(lang, page);
-const to = (target) => rel(file, target);           // target: a path from the site root
+const to = (target) => (rootRelative ? `/${target}` : rel(file, target)); // target: a path from the site root
 const inLang = (p) => to(fileOf(lang, p));           // p: a path inside this language
 const ctaHref = Astro.props.ctaHref ?? inLang('about.html#contact-form');
 
@@ -108,11 +122,16 @@ const v = `?v=${VERSION}`;
   <a href={inLang('index.html')} class="nav-logo" aria-label={t.logoLabel}>
     <img class="nav-logo-mark" src={to('images/logo-mark.svg')} alt="Lumen and Pixel" width="236" height="236" />
   </a>
-  <ul class="nav-links">
+  {navStyle === 'reduced' ? (<div class="nav-aside">
+    <a href={inLang('index.html')} class="nav-home">{t.as3.backHome}</a>
+    <div class="lang-switch" role="group" aria-label={t.langSelector}>
+      {switcher.map(({ l, href, name }, i) => <Fragment>{i > 0 && <span aria-hidden="true">/</span>}<a href={href} hreflang={l} lang={l} class={l === lang ? 'active' : undefined} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}<span class="sr-only"> {name}</span></a></Fragment>)}
+    </div>
+  </div>) : (<Fragment><ul class="nav-links">
     <li><a href={nav.services} class={here('services')} aria-current={page_('services')}>{t.services}</a></li>
     <li><a href={nav.about} class={here('about')} aria-current={page_('about')}>{t.about}</a></li>
     <li><a href={nav.fieldNotes} class={here('fieldNotes')} aria-current={page_('fieldNotes')}>{t.fieldNotes}</a></li>
-    <li><a href={nav.quiz} class={here('quiz', 'nav-quiz-link')} aria-current={page_('quiz')}>{t.quiz}</a></li>
+    <li><a href={nav.quiz} class={here('quiz', 'nav-quiz-link')} aria-current={page_('quiz')}>{quizLabel}</a></li>
   </ul>
   <div class="nav-actions">
     <a href={ctaHref} class="nav-cta">{t.cta}</a>
@@ -122,20 +141,20 @@ const v = `?v=${VERSION}`;
   </div>
   <button class="nav-hamburger" id="hamburger" aria-label={t.menuOpen} data-label-close={t.menuClose} aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
-  </button>
+  </button></Fragment>)}
 </nav>
-<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label={t.menuLabel} aria-modal="true">
+{navStyle !== 'reduced' && (<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label={t.menuLabel} aria-modal="true">
   <ul>
     <li><a href={nav.services} aria-current={page_('services')}>{t.services}</a></li>
     <li><a href={nav.about} aria-current={page_('about')}>{t.about}</a></li>
     <li><a href={nav.fieldNotes} aria-current={page_('fieldNotes')}>{t.fieldNotes}</a></li>
-    <li><a href={nav.quiz} aria-current={page_('quiz')}>{t.quiz}</a></li>
+    <li><a href={nav.quiz} aria-current={page_('quiz')}>{quizLabel}</a></li>
   </ul>
   <a href={ctaHref} class="mobile-cta">{t.cta}</a>
   <div class="mobile-lang-switch" role="group" aria-label={t.langSelector}>
     {switcher.map(({ l, href, name }, i) => <Fragment>{i > 0 && <span aria-hidden="true">/</span>}<a href={href} hreflang={l} lang={l} class={l === lang ? 'active' : undefined} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}<span class="sr-only"> {name}</span></a></Fragment>)}
   </div>
-</div>
+</div>)}
 
 <slot />
 
@@ -164,4 +183,4 @@ const v = `?v=${VERSION}`;
 <slot name="end" />
 
 </body>
-</html>
+</html>{endNewline && '\n'}
