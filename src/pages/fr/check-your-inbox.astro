@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout lang="fr" page="check-your-inbox.html" title={"Vérifiez votre boîte de réception — Lumen and Pixel"} description="Presque terminé. Ouvrez votre boîte de réception et confirmez votre inscription." robots="noindex, nofollow" navStyle="reduced">
+<Fragment slot="style"><style is:inline>
+body{min-height:100vh;display:flex;flex-direction:column;}
+  /* MAIN: Pixel Field ground (.pixel-field) under sand grain (.grain) */
+  main{flex:1;display:grid;place-items:center;padding:calc(68px + var(--space-3xl)) var(--space-lg) var(--space-3xl);}
+  main .card{width:min(720px,100%);padding:var(--space-2xl);}
+  h1{margin-bottom:var(--space-md);overflow-wrap:break-word;}
+  main p{color:var(--text-muted);}
+  .actions{display:flex;gap:var(--space-md);flex-wrap:wrap;margin-top:var(--space-xl);}
+  @media(max-width:700px){main .card{padding:var(--space-xl) var(--space-lg);}.actions{flex-direction:column;}}
+</style>
+</Fragment>
+
+<main id="main-content" class="pixel-field grain">
+  <section class="card" aria-labelledby="ty-title">
+    <p class="eyebrow">Newsletter</p>
+    <h1 id="ty-title" class="display-lg">Presque terminé : ouvrez votre boîte de réception et confirmez votre inscription.</h1>
+    <p>Nous venons de vous envoyer un e-mail.<br>Ouvrez-le et cliquez sur le lien de confirmation pour terminer l’inscription. D’ici là, vous ne recevrez rien de notre part.</p>
+    <p style="margin-top:12px;">Vous ne voyez pas l’e-mail ? Regardez dans vos courriers indésirables ou l’onglet Promotions.</p>
+    <div class="actions">
+      <a class="btn-primary" href="index.html">Retour à l’accueil</a>
+      <a class="btn-secondary" href="services.html">Découvrir les services</a>
+    </div>
+  </section>
+</main>
+</Layout>

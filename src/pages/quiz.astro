@@ -1,0 +1,600 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout lang="en" page="quiz.html" title={"Find your fit — Lumen and Pixel"} description="Four questions to find the Lumen and Pixel service that fits your event." robots="noindex, nofollow" active="quiz">
+<Fragment slot="style"><style is:inline>
+  /* Kept identical in quiz.html and pt/quiz.html: change both together. */
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ── QUIZ SHELL ── the whole quiz is one view: Patch (tone on dark) + grain */
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 108px var(--space-lg) var(--space-4xl); }
+  .quiz-wrap { width: 100%; max-width: 700px; }
+
+  /* Progress: four square-cornered segments. Done is filled green, the
+     current one is blue and taller, so the state is not colour alone. */
+  .progress-bar { display: flex; align-items: flex-end; gap: var(--space-xxs); height: 8px; margin-bottom: var(--space-2xl); }
+  .progress-segment { height: 4px; flex: 1; background: var(--border); transition: background var(--dur-transition) var(--ease-fade); }
+  .progress-segment.done { background: var(--accent); }
+  .progress-segment.active { height: 8px; background: var(--blue-300); }
+
+  /* Question screens: hidden by default, only .active shows */
+  .q-screen { display: none; }
+  .q-screen.active { display: block; animation: fadeUp var(--dur-transition) var(--ease-enter) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .q-label { margin-bottom: var(--space-md); }
+  .q-text { margin-bottom: var(--space-sm); }
+  .q-sub { font-size: 16px; font-weight: 300; color: var(--text-muted); line-height: 1.6; margin-bottom: var(--space-xl); max-width: 520px; }
+
+  /* Options are choices, not calls to action: outlined, never filled green.
+     Selected = green border + filled letter + a square marker on the right. */
+  .options { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .option-btn { display: flex; align-items: flex-start; gap: var(--space-md); width: 100%; background: var(--surface); border: 1px solid var(--border); padding: var(--space-md) var(--space-lg); cursor: pointer; text-align: left; color: var(--text); font-family: var(--font-body); transition: border-color var(--dur-micro) var(--ease-fade); }
+  .option-btn:hover { border-color: var(--blue-300); }
+  .option-btn.selected { border-color: var(--accent); }
+  .option-btn::after { content: ''; flex-shrink: 0; align-self: center; width: 12px; height: 12px; border: 1px solid var(--border); }
+  .option-btn.selected::after { border-color: var(--accent); background: var(--accent); }
+  .option-letter { font-family: var(--font-display); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; color: var(--accent); border: 1px solid var(--border); flex-shrink: 0; width: 22px; height: 22px; }
+  .option-btn.selected .option-letter { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .option-content { flex: 1; }
+  .option-title { font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: var(--space-xxs); display: block; }
+  .option-desc { font-size: 14px; font-weight: 400; color: var(--text-muted); line-height: 1.55; display: block; }
+
+  /* Back / Next. Next is the shared .btn-primary; Back is the shared
+     .btn-text .btn-text-back (leading arrow), kept quiet here: muted. */
+  .q-actions { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-lg); gap: var(--space-md); }
+  .btn-back { color: var(--text-muted); }
+  .btn-back:hover { color: var(--text); }
+  .btn-back:disabled { opacity: 0; pointer-events: none; }
+  .btn-next:disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+
+  /* Result screen */
+  #result-screen { display: none; }
+  #result-screen.active { display: block; animation: fadeUp var(--dur-transition) var(--ease-enter) both; }
+  .result-badge { margin-bottom: var(--space-lg); }
+  .result-service { margin-bottom: var(--space-sm); }
+  .result-service em { font-style: normal; color: var(--accent); }
+  .result-mode { font-family: var(--font-display); font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--blue-300); }
+  .result-divider { width: 40px; height: 1px; background: var(--border); margin: var(--space-xl) 0; }
+  .result-why { color: var(--text-muted); max-width: 580px; margin-bottom: var(--space-lg); }
+  .result-mode-desc { font-size: 14px; font-weight: 400; color: var(--text-muted); line-height: 1.55; max-width: 560px; border-left: 2px solid var(--accent); padding-left: var(--space-md); margin-bottom: var(--space-2xl); }
+  .result-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xl); }
+  .result-restart { font-family: var(--font-body); font-size: 14px; font-weight: 600; line-height: 1; color: var(--text-muted); background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0; transition: color var(--dur-micro) var(--ease-fade); display: block; }
+  .result-restart:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .q-actions { flex-direction: column-reverse; align-items: stretch; }
+    .btn-back { justify-content: center; }
+    .result-actions { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</Fragment>
+
+
+<main id="main-content" class="patch-tone grain">
+  <div class="quiz-wrap">
+
+    <div class="progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4" id="progress-bar">
+      <div class="progress-segment active" id="seg-0"></div>
+      <div class="progress-segment" id="seg-1"></div>
+      <div class="progress-segment" id="seg-2"></div>
+      <div class="progress-segment" id="seg-3"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-screen active" id="q0">
+      <p class="q-label eyebrow">Question 1 of 4</p>
+      <h1 class="q-text display-md">What&#8217;s the biggest gap in your show right now?</h1>
+      <p class="q-sub">Think about what&#8217;s keeping the project from moving forward with confidence.</p>
+      <div class="options" role="group" aria-label="Select one option">
+        <button class="option-btn" data-scores='{"SD":4,"SC":1,"SA":1,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":1}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">The concept exists but nobody can see it yet</span>
+            <span class="option-desc">We have a creative direction but no visual proof &#8212; clients haven&#8217;t signed off and the team doesn&#8217;t share the same picture.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":4,"SA":1,"TD":1}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">The systems don&#8217;t talk to each other</span>
+            <span class="option-desc">Lighting, video, and audio are running separately &#8212; there&#8217;s no show control layer tying them to a common timeline.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":4,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">Nobody has defined the technical infrastructure</span>
+            <span class="option-desc">Signal paths, equipment spec, and integration logic haven&#8217;t been designed &#8212; we&#8217;re building on assumptions instead of a documented system.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":1,"TD":4}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">There&#8217;s no single technical authority on-site</span>
+            <span class="option-desc">Creative, crew, and venue are operating independently &#8212; things are falling through the gaps and nobody owns the technical outcome.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" disabled aria-label="Go back">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-0">
+          Next
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-screen" id="q1">
+      <p class="q-label eyebrow">Question 2 of 4</p>
+      <h1 class="q-text display-md">Where are you in the production timeline?</h1>
+      <p class="q-sub">This determines which version of the service fits your situation best.</p>
+      <div class="options" role="group" aria-label="Select one option">
+        <button class="option-btn" data-scores='{"SD":2,"SC":2,"SA":2,"TD":1}' data-engage='{"earlyStage":2,"wantsLead":1}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">Early planning &#8212; concept stage</span>
+            <span class="option-desc">The show is being shaped. Decisions made now determine everything that follows.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":2,"SC":2,"SA":2,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":1}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">Pre-production &#8212; 6 to 12 weeks out</span>
+            <span class="option-desc">Direction is set, suppliers are being briefed, production is building momentum.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":2,"SA":1,"TD":2}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">Close in &#8212; under 4 weeks to show</span>
+            <span class="option-desc">The show is locked. What&#8217;s needed now is execution and risk containment.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":0,"SC":1,"SA":0,"TD":3}' data-engage='{"earlyStage":0,"wantsLead":2}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">Already in production or on-site</span>
+            <span class="option-desc">Things are moving now. We need a decision-maker in the room, not a planner.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" aria-label="Go back">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-1">
+          Next
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-screen" id="q2">
+      <p class="q-label eyebrow">Question 3 of 4</p>
+      <h1 class="q-text display-md">Who else is handling the technical decisions?</h1>
+      <p class="q-sub">This tells us whether you need a partner to lead or a specialist to support what&#8217;s already in motion.</p>
+      <div class="options" role="group" aria-label="Select one option">
+        <button class="option-btn" data-scores='{"SD":2,"SC":1,"SA":2,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":2}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">Nobody &#8212; that gap is why we&#8217;re here</span>
+            <span class="option-desc">There&#8217;s no technical lead on this project. We need someone to own that role from the start.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":2,"SA":1,"TD":2}' data-engage='{"earlyStage":0,"wantsLead":2}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">A production or event manager, but not a technical specialist</span>
+            <span class="option-desc">Someone is managing logistics, but nobody has deep AV or show systems expertise in the room.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":2,"SA":2,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">We have a team but need a specialist for one area</span>
+            <span class="option-desc">The production is staffed &#8212; we need an expert to own a specific piece, not the whole technical picture.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":1,"TD":3}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">A full production team &#8212; we need senior technical oversight</span>
+            <span class="option-desc">Crew and suppliers are in place. What&#8217;s missing is a technical director who can align them and make the final calls.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" aria-label="Go back">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-2">
+          Next
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-screen" id="q3">
+      <p class="q-label eyebrow">Question 4 of 4</p>
+      <h1 class="q-text display-md">What does success look like for this project?</h1>
+      <p class="q-sub">The outcome you&#8217;re aiming for confirms which service fits your project.</p>
+      <div class="options" role="group" aria-label="Select one option">
+        <button class="option-btn" data-scores='{"SD":3,"SC":1,"SA":1,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">Everyone shares the same vision of what the show will be</span>
+            <span class="option-desc">Client sign-off is fast, the crew has a shared reference, and the design is executable from day one of load-in.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":3,"SA":1,"TD":1}' data-engage='{"earlyStage":0,"wantsLead":0}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">Every cue lands exactly where it should, every time</span>
+            <span class="option-desc">The show runs with precision &#8212; lighting, video, and effects in perfect sync, regardless of how many times it plays.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":3,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">The technical system is documented and nothing is a mystery</span>
+            <span class="option-desc">Any technician can pick up the system, understand it, and troubleshoot it &#8212; because it was designed, not improvised.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":1,"TD":3}' data-engage='{"earlyStage":0,"wantsLead":2}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">The show delivers exactly as designed and nothing breaks visibly</span>
+            <span class="option-desc">A senior technical person was in the room, made every system decision, and could fix anything that moved.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" aria-label="Go back">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-3">
+          See my result
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div id="result-screen">
+      <div class="result-badge tag">Your match</div>
+      <h1 class="result-service display-xl" id="result-service-name"></h1>
+      <p class="result-mode" id="result-mode-name"></p>
+      <div class="result-divider"></div>
+      <p class="result-why lead" id="result-why"></p>
+      <p class="result-mode-desc" id="result-mode-desc"></p>
+      <div class="result-actions">
+        <a class="result-primary btn-primary" id="result-link-service" href="services.html">
+          See full service detail
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="result-secondary btn-secondary" id="result-link-contact" href="about.html#contact-form">
+          Start a conversation
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1.5 9.5l8-8M9.5 1.5H3M9.5 1.5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <button class="result-restart" id="restart-btn">Start over</button>
+    </div>
+
+    <noscript>
+      <div class="result-divider"></div>
+      <p class="q-sub">&#8220;Find your fit&#8221; needs JavaScript.</p>
+      <div class="result-actions">
+        <a class="result-primary btn-primary" href="services.html">Read the four services <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="result-secondary btn-secondary" href="about.html#contact-form">Tell us about your project <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1.5 9.5l8-8M9.5 1.5H3M9.5 1.5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+      </div>
+    </noscript>
+
+  </div>
+</main>
+
+<Fragment slot="end">
+
+<script is:inline>
+// ─── SERVICE DATA ─────────────────────────────────────────────────────────────
+var SERVICES = {
+  SD: {
+    nameHTML: 'Show <br><em>Design</em>',
+    anchor: '#show-design',
+    why: "Your answers point to a gap between the creative vision and the technical reality. Show Design closes that gap: we build the visual system that links what you imagine to what can be built and programmed on stage.",
+    modes: {
+      lead: { name: 'Design Lead', desc: "Based on your timeline and team, you need someone to own the design process from concept through to handover, not only contribute to it. We take the brief and drive it to a production-ready outcome." },
+      support: { name: 'Design Support', desc: "You have a team in place and need a specialist to own a specific piece: pre-visualisation, the visual system, or the technical documentation. We slot in where you need us, scoped to what the project requires." }
+    }
+  },
+  SC: {
+    nameHTML: 'Show Control <br><em>&amp; Automation</em>',
+    anchor: '#show-control',
+    why: "Your answers point to a synchronisation problem: several systems need to fire together, and today they don't. Show Control & Automation gives the show a single clock that everything runs from. That removes the manual decisions and timing risks that compound on show day.",
+    modes: {
+      lead: { name: 'On-Site Programming & Operation', desc: "Given where you are in production, you need someone who can program in the venue, adapt to last-minute changes, and operate through the show." },
+      support: { name: 'Pre-Production Programming', desc: "Your timeline lets us program the full show file before you enter the venue. The show is ready on day one of load-in: cues, timecode maps, contingency states, and an operator briefing, all handed over in advance." }
+    }
+  },
+  SA: {
+    nameHTML: 'System <br><em>Architecture</em>',
+    anchor: '#system-architecture',
+    why: "Your answers point to an infrastructure problem: the technical backbone of the show hasn't been properly designed. System Architecture defines every signal path, control network, and equipment interface before a cable is run, so the show is built on documented fact rather than assumption.",
+    modes: {
+      lead: { name: 'Full Architecture', desc: "You're at a stage where the system can still be designed correctly from scratch. We map the complete infrastructure: signal flow, control networks, equipment specification, and documentation. You get it as a production-ready brief for your suppliers and crew." },
+      support: { name: 'Audit & Review', desc: "A system exists or is being specified. We review it against your show's real requirements, identify the risks hiding in the gaps, and produce a clear recommendations document. It's the fastest way to find problems before they become show-day emergencies." }
+    }
+  },
+  TD: {
+    nameHTML: 'Technical <br><em>Direction</em>',
+    anchor: '#technical-direction',
+    why: "Your answers point to an accountability gap: no single person understands both the creative intent and the technical infrastructure and has the authority to align them. Technical Direction fills that role. We connect crew, creative team, and venue so every element of the show lands as designed.",
+    modes: {
+      lead: { name: 'Full Production Cycle', desc: "Your project needs technical leadership from the planning stage through to the post-show wrap. We come in early and own the technical rider, site visits, supplier briefs, and rehearsal schedule, so the show arrives at load-in already aligned." },
+      support: { name: 'Show-Day Direction', desc: "Pre-production is handled. You need an experienced technical authority in the room for load-in, rehearsal, and the live show: someone who can make decisions fast and keep everything running to the design." }
+    }
+  }
+};
+
+var TOTAL_Q = 4;
+var SCORE_KEYS = ['SD', 'SC', 'SA', 'TD'];
+var RESULT_STEP = TOTAL_Q;          // the step index that means "show the result"
+var currentQ = 0;
+var answers = new Array(TOTAL_Q).fill(null);
+
+var prefersReducedMotion = window.matchMedia
+  && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var screens = document.querySelectorAll('.q-screen');
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+}
+
+/* Option metadata is carried in data-attributes. A malformed or missing one
+   would otherwise throw inside the click handler and silently kill the quiz,
+   so parse defensively and fall back to a zero-weight answer. */
+function parseData(btn, attr) {
+  try {
+    return JSON.parse(btn.getAttribute(attr)) || {};
+  } catch (err) {
+    return {};
+  }
+}
+
+function updateProgress(step) {
+  for (var i = 0; i < TOTAL_Q; i++) {
+    var seg = document.getElementById('seg-' + i);
+    if (step >= RESULT_STEP || i < step) seg.className = 'progress-segment done';
+    else if (i === step) seg.className = 'progress-segment active';
+    else seg.className = 'progress-segment';
+  }
+  document.getElementById('progress-bar')
+    .setAttribute('aria-valuenow', Math.min(step + 1, TOTAL_Q));
+}
+
+/* Record an answer. Shared by the click handler and by state restored from
+   the URL, so both paths produce identical state. */
+function applyAnswer(qIndex, optIndex) {
+  var screen = screens[qIndex];
+  if (!screen) return false;
+  var options = screen.querySelectorAll('.option-btn');
+  var btn = options[optIndex];
+  if (!btn) return false;
+
+  options.forEach(function(b) {
+    b.classList.remove('selected');
+    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+  });
+  btn.classList.add('selected');
+
+  answers[qIndex] = {
+    scores: parseData(btn, 'data-scores'),
+    engage: parseData(btn, 'data-engage'),
+    index: optIndex
+  };
+
+  var nb = document.getElementById('next-' + qIndex);
+  if (nb) nb.disabled = false;
+  return true;
+}
+
+function showScreen(index) {
+  screens.forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('result-screen').classList.remove('active');
+  var screen = document.getElementById('q' + index);
+  if (!screen) return;
+  screen.classList.add('active');
+  currentQ = index;
+  updateProgress(index);
+  scrollToTop();
+
+  /* The control that triggered this transition is now display:none, so focus
+     would fall back to <body> and a keyboard user would have to tab from the
+     top of the document on every question. Move it to the new heading. */
+  var heading = screen.querySelector('h1, h2, .q-title');
+  if (heading) {
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function showResult() {
+  screens.forEach(function(s) { s.classList.remove('active'); });
+  var rs = document.getElementById('result-screen');
+  rs.classList.add('active');
+  updateProgress(RESULT_STEP);
+  renderResult();
+  scrollToTop();
+
+  var heading = document.getElementById('result-service-name');
+  if (heading) {
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function render(step) {
+  if (step >= RESULT_STEP) showResult();
+  else showScreen(step);
+}
+
+/* \u2500\u2500 URL state \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+   Without this the browser Back button leaves the page entirely \u2014 the most
+   natural "previous question" gesture destroys every answer \u2014 and a result
+   can be neither refreshed nor shared. The step and the chosen option index
+   per question are small enough to live in the hash.                        */
+
+function encodeState(step) {
+  var digits = answers.map(function(a) {
+    return a ? String(a.index) : '-';
+  }).join('');
+  return '#s=' + step + '&a=' + digits;
+}
+
+function readState() {
+  var m = /^#s=(\d+)&a=([\d-]*)$/.exec(window.location.hash || '');
+  if (!m) return null;
+  var step = parseInt(m[1], 10);
+  if (!(step >= 0 && step <= RESULT_STEP)) return null;
+  return { step: step, digits: m[2] };
+}
+
+function restoreAnswers(digits) {
+  var restored = 0;
+  for (var i = 0; i < TOTAL_Q; i++) {
+    var ch = digits.charAt(i);
+    if (ch && ch !== '-' && applyAnswer(i, parseInt(ch, 10))) restored++;
+  }
+  return restored;
+}
+
+function navigate(step) {
+  render(step);
+  if (window.history && history.pushState) {
+    history.pushState({ lpStep: step }, '', encodeState(step));
+  }
+}
+
+function replaceState(step) {
+  if (window.history && history.replaceState) {
+    history.replaceState({ lpStep: step }, '', encodeState(step));
+  }
+}
+
+window.addEventListener('popstate', function(e) {
+  var step = e.state && typeof e.state.lpStep === 'number'
+    ? e.state.lpStep
+    : (readState() || { step: 0 }).step;
+  render(step);
+});
+
+// Attach option click handlers
+screens.forEach(function(screen, qIndex) {
+  screen.querySelectorAll('.option-btn').forEach(function(btn, optIndex) {
+    // Selection was previously conveyed by class alone, which assistive tech
+    // cannot see. Establish the state up front so it's consistent from load.
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function() {
+      applyAnswer(qIndex, optIndex);
+      // Keep the URL in step with the answer without adding a history entry \u2014
+      // choosing an option isn't a navigation.
+      replaceState(currentQ);
+    });
+  });
+});
+
+// Next / Back buttons
+for (var qi = 0; qi < TOTAL_Q; qi++) {
+  (function(idx) {
+    var nb = document.getElementById('next-' + idx);
+    if (nb) {
+      nb.addEventListener('click', function() { navigate(idx + 1); });
+    }
+  })(qi);
+}
+
+/* Delegate to the browser so the in-page Back button and the browser's own
+   Back button can't disagree about where "back" is. */
+document.querySelectorAll('.btn-back').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    if (window.history && history.length > 1) history.back();
+    else if (currentQ > 0) navigate(currentQ - 1);
+  });
+});
+
+function computeResult() {
+  var totals = { SD: 0, SC: 0, SA: 0, TD: 0 };
+  var engage = { earlyStage: 0, wantsLead: 0 };
+  answers.forEach(function(a) {
+    if (!a) return;
+    SCORE_KEYS.forEach(function(k) { totals[k] += (a.scores[k] || 0); });
+    Object.keys(engage).forEach(function(k) { engage[k] += (a.engage[k] || 0); });
+  });
+  /* Ties resolve to the earliest key in SCORE_KEYS order (SD \u2192 SC \u2192 SA \u2192 TD).
+     A perfectly balanced answer set therefore always returns Show Design;
+     that is intentional and stable, not a coin flip. */
+  var win = SCORE_KEYS.reduce(function(a, b) { return totals[a] >= totals[b] ? a : b; });
+  var isEarly = engage.earlyStage >= 3;
+  var isLead  = engage.wantsLead  >= 4;
+  var modeKey;
+  if (win === 'SD') modeKey = isLead ? 'lead' : 'support';
+  else if (win === 'SC') modeKey = isEarly ? 'support' : 'lead';
+  else if (win === 'SA') modeKey = isEarly ? 'lead' : 'support';
+  else modeKey = (isEarly || isLead) ? 'lead' : 'support';
+  return { win: win, modeKey: modeKey };
+}
+
+function renderResult() {
+  var r = computeResult();
+  var svc = SERVICES[r.win];
+  var mode = svc.modes[r.modeKey];
+  document.getElementById('result-service-name').innerHTML = svc.nameHTML;
+  document.getElementById('result-mode-name').textContent = '\u2192 ' + mode.name;
+  document.getElementById('result-why').textContent = svc.why;
+  document.getElementById('result-mode-desc').textContent = mode.desc;
+  document.getElementById('result-link-service').href = 'services.html' + svc.anchor;
+  document.getElementById('result-link-contact').href = 'about.html?service=' + encodeURIComponent(r.win) + '#contact-form';
+}
+
+document.getElementById('restart-btn').addEventListener('click', function() {
+  answers.fill(null);
+  document.querySelectorAll('.option-btn').forEach(function(b) {
+    b.classList.remove('selected');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  for (var i = 0; i < TOTAL_Q; i++) {
+    var nb = document.getElementById('next-' + i);
+    if (nb) nb.disabled = true;
+  }
+  navigate(0);
+});
+
+/* Boot: resume from the URL if it describes a valid state, otherwise start
+   clean. A result step with no answers behind it falls back to question 1. */
+(function() {
+  var state = readState();
+  if (state) {
+    var restored = restoreAnswers(state.digits);
+    var step = (state.step === RESULT_STEP && restored === 0) ? 0 : state.step;
+    render(step);
+    replaceState(step);
+  } else {
+    render(0);
+    replaceState(0);
+  }
+})();
+
+
+</script>
+</Fragment>
+</Layout>

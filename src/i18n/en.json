@@ -61,5 +61,8 @@
   "cookies": "Cookies",
   "legalPage": "legal.html",
   "ogImageAlt": "The Lumen and Pixel logo and the line “The creative is ready. Is the system?” on dark blue",
-  "code": "en"
+  "code": "en",
+  "as3": {
+    "backHome": "Back to home"
+  }
 }

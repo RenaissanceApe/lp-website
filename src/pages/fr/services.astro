@@ -1,0 +1,492 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout
+  lang="fr"
+  page="services.html"
+  title={"Services — Lumen and Pixel"}
+  description={"Les services de Lumen and Pixel pour l’événementiel live : Conception de spectacle, Contrôle de spectacle & automatisation, Architecture des systèmes et Direction technique."}
+  active="services"
+>
+<Fragment slot="style"><style is:inline>
+  /* Page styles only. Tokens, type classes (.display-*, .heading, .lead),
+     .eyebrow, .label, .card, .btn-*, .page-hero, .data-table, .grain and
+     .patch-tone come from base.css. */
+
+  /* ── HERO: shared .page-hero on the Patch, tone on dark, plus grain ── */
+  .services-hero h1 { max-width: 860px; }
+  .services-hero .lead { margin-top: var(--space-lg); color: var(--text-muted); max-width: 560px; }
+
+  /* ── STICKY TABS (DESIGN.md "service-tab-nav") ── */
+  .service-tabs { position: sticky; top: 68px; z-index: 80; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+  .service-tabs-inner { display: flex; max-width: 1200px; margin: 0 auto; padding: 0 var(--space-2xl); }
+  .tab-link { display: flex; align-items: center; height: 52px; color: var(--text-muted); padding: 0 var(--space-md); white-space: nowrap; border-bottom: 2px solid transparent; transition: color var(--dur-micro) var(--ease-fade), border-color var(--dur-micro) var(--ease-fade); }
+  .tab-link:first-child { padding-left: 0; }
+  .tab-link:hover { color: var(--text); }
+  .tab-link.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-link:focus-visible { outline-offset: -3px; }
+
+  /* ── SERVICE SECTION ── */
+  .service-section { max-width: 1200px; margin: 0 auto; padding: var(--space-4xl) var(--space-2xl); border-bottom: 1px solid var(--border); scroll-margin-top: 136px; }
+  .service-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .service-header-text h2 { margin-bottom: var(--space-lg); }
+  .service-header-text .lead { color: var(--text-muted); }
+  .service-panel { width: 100%; aspect-ratio: 4/3; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+  .service-panel-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .service-panel-icon { position: relative; z-index: 1; width: 120px; height: 120px; filter: invert(1); opacity: 0.85; }
+
+  /* ── ALWAYS-VISIBLE INTRO ── */
+  .service-intro { margin-top: var(--space-2xl); padding-top: var(--space-2xl); border-top: 1px solid var(--border); }
+  .service-intro h3 { margin-bottom: var(--space-md); }
+  .service-intro p { font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 720px; margin-bottom: var(--space-md); }
+
+  /* ── ACCORDION ROWS ── */
+  .service-accordions { margin-top: var(--space-xs); }
+  details.sub-accordion { border-top: 1px solid var(--border); }
+  details.sub-accordion:last-of-type { border-bottom: 1px solid var(--border); }
+  details.sub-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding: var(--space-lg) 0; cursor: pointer; list-style: none; user-select: none; }
+  details.sub-accordion summary::-webkit-details-marker { display: none; }
+  details.sub-accordion summary::marker { display: none; }
+  .sub-accordion-label { color: var(--text-muted); transition: color var(--dur-micro) var(--ease-fade); }
+  .sub-accordion-icon { width: 28px; height: 28px; flex-shrink: 0; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; transition: border-color var(--dur-micro) var(--ease-fade); position: relative; }
+  .sub-accordion-icon::before, .sub-accordion-icon::after { content: ''; position: absolute; background: var(--text-muted); transition: transform var(--dur-control) var(--ease-enter), background var(--dur-micro) var(--ease-fade), opacity var(--dur-control) var(--ease-fade); }
+  .sub-accordion-icon::before { width: 10px; height: 2px; }
+  .sub-accordion-icon::after { width: 2px; height: 10px; }
+  details.sub-accordion:hover summary .sub-accordion-label { color: var(--text); }
+  details.sub-accordion:hover .sub-accordion-icon { border-color: var(--blue-300); }
+  details.sub-accordion[open] summary .sub-accordion-label { color: var(--accent); }
+  details.sub-accordion[open] .sub-accordion-icon { border-color: var(--accent); }
+  details.sub-accordion[open] .sub-accordion-icon::before { background: var(--accent); }
+  details.sub-accordion[open] .sub-accordion-icon::after { background: var(--accent); transform: rotate(90deg) scaleY(0); opacity: 0; }
+  .sub-accordion-body { padding-bottom: var(--space-lg); }
+  .sub-accordion-body p:not(.eyebrow) { font-size: 16px; line-height: 1.6; color: var(--text-muted); margin-bottom: var(--space-md); max-width: 720px; }
+
+  /* ── ALWAYS-VISIBLE ENGAGE ── */
+  .service-engage { margin-top: var(--space-xl); padding-top: var(--space-2xl); border-top: 1px solid var(--border); }
+  .service-engage h3 { margin-bottom: var(--space-lg); }
+  .engage-box { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  .service-ask { margin-top: var(--space-lg); }
+  .engage-option h4 { color: var(--accent); margin-bottom: var(--space-sm); }
+
+  /* ── CARDS INSIDE THE ACCORDIONS (shared .card + page layout) ── */
+  .quadrant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  .maturity-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+  .quadrant-card h4, .maturity-card h4 { margin-bottom: var(--space-sm); }
+  .quadrant-card .eyebrow, .maturity-card .eyebrow { margin-bottom: var(--space-sm); }
+  .engage-option p, .quadrant-card p:not(.eyebrow), .maturity-card p:not(.eyebrow) { font-size: 14px; line-height: 1.55; color: var(--text-muted); margin: 0; max-width: none; }
+
+  /* ── TABLE: shared .data-table; here, the first column names the row,
+     and under 900 px each row becomes a card ── */
+  .data-table { margin: 0 0 var(--space-xs); }
+  .data-table td:first-child { font-weight: 500; color: var(--text); white-space: nowrap; }
+  .data-table td em { font-style: italic; color: var(--text-muted); }
+
+  /* ── CTA ── */
+  .services-cta { background: var(--surface); padding: var(--space-4xl) var(--space-2xl); text-align: center; }
+  .services-cta h2 { margin-bottom: var(--space-md); overflow-wrap: break-word; }
+  .services-cta-actions { display: flex; gap: var(--space-md); align-items: center; justify-content: center; flex-wrap: wrap; }
+  .services-cta-copy { max-width: 560px; margin: 0 auto var(--space-xl); font-size: 16px; line-height: 1.6; color: var(--text-muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .maturity-row { grid-template-columns: repeat(2, 1fr); }
+    .engage-box { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 900px) {
+    .service-tabs-inner { padding: 0 var(--space-lg); }
+    .service-section { padding: var(--space-3xl) var(--space-lg); }
+    .service-header { grid-template-columns: 1fr; gap: var(--space-xl); }
+    .quadrant-grid { grid-template-columns: 1fr; }
+    .maturity-row { grid-template-columns: 1fr; }
+    .services-cta { padding: var(--space-3xl) var(--space-lg); }
+
+    .data-table, .data-table thead, .data-table tbody, .data-table tr, .data-table th, .data-table td { display: block; width: 100%; }
+    .data-table thead { display: none; }
+    .data-table tbody tr { background: var(--surface); border: 1px solid var(--border); padding: var(--space-md); margin-bottom: var(--space-xs); }
+    .data-table td { padding: 0; border-bottom: none; }
+    .data-table td:first-child { font-family: var(--font-display); font-size: 11px; font-weight: 700; line-height: 1.3; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); white-space: normal; margin-bottom: var(--space-xs); }
+    .data-table td:nth-child(2) { color: var(--text); margin-bottom: var(--space-xs); }
+    .data-table td:nth-child(3) { padding-top: var(--space-xs); border-top: 1px solid var(--border); margin-top: var(--space-xxs); }
+  }
+</style></Fragment>
+
+<main id="main-content">
+<div class="services-hero page-hero patch-tone grain">
+<div class="services-hero-inner page-hero-inner reveal">
+  <p class="eyebrow">Services</p>
+  <h1 class="display-xl">Nous concevons et pilotons le <em>comportement</em> des systèmes visuels dans les événements live.</h1>
+  <p class="lead">Du premier concept au dernier top, nous relions l’intention créative à l’exécution technique, pour que chaque système fonctionne comme prévu.</p>
+</div>
+</div>
+
+<div class="service-tabs">
+  <div class="service-tabs-inner" data-scrollspy data-scrollspy-margin="-30% 0px -60% 0px">
+    <a href="#show-design" class="tab-link label active">Conception</a>
+    <a href="#show-control" class="tab-link label">Contrôle</a>
+    <a href="#system-architecture" class="tab-link label">Architecture</a>
+    <a href="#technical-direction" class="tab-link label">Direction technique</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SERVICE 1: SHOW DESIGN
+══════════════════════════════════════════ -->
+<div class="service-section" id="show-design">
+  <div class="service-header">
+    <div class="service-header-text reveal">
+      <p class="eyebrow">Service 01</p>
+      <h2 class="display-lg">Conception<br><em>de spectacle</em></h2>
+      <p class="lead">Nous transformons l’ambition créative en systèmes techniques réalisables, avec un chemin clair de chaque idée jusqu’à la scène.</p>
+    </div>
+    <div class="service-panel reveal" style="transition-delay:0.1s">
+      <div class="service-panel-bg grain" style="background-image:url('../images/gradients/show-design.svg')"></div>
+      <img class="service-panel-icon" src="../images/icons/show-design.png" alt="" aria-hidden="true" width="397" height="368" loading="lazy" decoding="async" />
+    </div>
+  </div>
+
+  <div class="service-intro">
+    <h3 class="heading">Quand le projet rencontre le réel</h3>
+    <p>La plupart des spectacles échouent avant même de commencer, et rarement à cause d’une création faible. La création n’a jamais été confrontée à ce que la technique permet. La conception de spectacle comble cet écart. Nous éprouvons votre concept face à la physique du lieu, aux limites du matériel et aux contraintes du planning. Le résultat est un projet aussi réalisable que beau : l’équipe technique peut le monter et le système peut le faire tourner.</p>
+    <p>La prévisualisation fait partie de ce travail : nous modélisons l’espace en 3D, programmons les états lumière, mappons les surfaces LED et testons le langage visuel avant toute construction. Le client valide exactement ce qu’il verra, et l’équipe travaille à partir d’une référence commune sans ambiguïté : le spectacle est monté juste du premier coup.</p>
+  </div>
+
+  <div class="service-accordions">
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Quand nous intervenons</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Situation</th><th>Ce que l’on nous dit</th><th>Ce que nous faisons</th></tr></thead>
+          <tbody>
+            <tr><td>Du concept au brief</td><td><em>« Nous avons une idée du spectacle, mais aucun brief technique. »</em></td><td>Nous traduisons la vision créative en un document de conception structuré : surfaces, systèmes, interactions et intentions.</td></tr>
+            <tr><td>Validation client</td><td><em>« Mon client ne sait pas lire un plan technique. Comment obtenir sa validation ? »</em></td><td>Des rendus 3D photoréalistes et des survols interactifs transforment le langage technique en images que le client peut voir et valider.</td></tr>
+            <tr><td>Intégration au lieu</td><td><em>« La salle ne correspond pas à ce que le lieu nous a annoncé. »</em></td><td>Nous relevons la salle telle qu’elle est et adaptons le projet à la réalité, pas au plan.</td></tr>
+            <tr><td>Contrainte budgétaire</td><td><em>« Nous devons réduire le matériel sans perdre le rendu. »</em></td><td>Une optimisation guidée par la conception : nous cherchons ce qui produit le plus d’impact visuel à coût égal.</td></tr>
+            <tr><td>Cohérence de marque</td><td><em>« L’identité visuelle et la scénographie ne semblent pas appartenir au même événement. »</em></td><td>Nous construisons le langage visuel de chaque surface, des murs LED à la lumière, du graphisme au décor, comme un seul système cohérent.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Phases de conception</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="maturity-row">
+          <div class="maturity-card card"><p class="eyebrow">Phase 1</p><h4 class="heading">Conception initiale</h4><p>Direction créative, langage visuel, cartographie des surfaces et premier modèle 3D. Pose le cadre esthétique du spectacle.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Phase 2</p><h4 class="heading">Conception technique</h4><p>Choix du matériel, stratégie d’accroche, analyse des lignes de visibilité et programmation en prévisu. La création devient un cahier des charges.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Phase 3</p><h4 class="heading">Conception de production</h4><p>Dossier technique complet : plans, plannings, briefs prestataires et structure du fichier de show. Prêt à monter.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Phase 4</p><h4 class="heading">Appui à la conception</h4><p>Une présence continue pendant la production pour adapter les choix de conception à mesure que le spectacle évolue sur place.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Ce qui est inclus</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="quadrant-grid">
+          <div class="quadrant-card card"><p class="eyebrow">Visualisation</p><h4 class="heading">Prévisualisation 3D</h4><p>Une maquette numérique du lieu, entièrement navigable, avec la lumière programmée, les surfaces vidéo mappées et les angles caméra validés avant le montage.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Identité visuelle</p><h4 class="heading">Système visuel de l’événement</h4><p>Un langage graphique et animé cohérent qui régit chaque écran, chaque état lumière et chaque contenu du spectacle.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Documentation</p><h4 class="heading">Dossier de conception</h4><p>Plans CAO, plans d’accroche, pixel maps, spécifications des contenus et une bible visuelle pour l’équipe de production.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Validation</p><h4 class="heading">Présentation client</h4><p>Images de rendu, parcours animés et options comparées : ce dont un client a besoin pour décider en confiance.</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="service-engage">
+    <h3 class="heading">Deux façons de travailler avec nous</h3>
+    <div class="engage-box">
+      <div class="engage-option card"><h4 class="heading">Conception complète</h4><p>Nous menons la conception visuelle et technique de votre spectacle, du concept à la passation. Vous apportez l’ambition créative. Nous la traduisons en un système que l’on peut monter, programmer et exploiter.</p></div>
+      <div class="engage-option card"><h4 class="heading">Appui à la conception</h4><p>Vous avez déjà une équipe de production. Nous intervenons en spécialistes, responsables de la prévisu, du système visuel ou de la documentation technique, sur le périmètre dont vous avez besoin plutôt que sur l’ensemble du service.</p></div>
+    </div>
+    <a href="about.html?service=SD#contact-form" class="btn-text service-ask">Parler de Conception de spectacle</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SERVICE 2: SHOW CONTROL & AUTOMATION
+══════════════════════════════════════════ -->
+<div class="service-section" id="show-control">
+  <div class="service-header">
+    <div class="service-header-text reveal">
+      <p class="eyebrow">Service 02</p>
+      <h2 class="display-lg">Contrôle de spectacle<br><em>&amp; automatisation</em></h2>
+      <p class="lead">Nous synchronisons lumière, vidéo et effets dans un seul système, pour que le spectacle se déroule avec précision.</p>
+    </div>
+    <div class="service-panel reveal" style="transition-delay:0.1s">
+      <div class="service-panel-bg grain" style="background-image:url('../images/gradients/show-control.svg')"></div>
+      <img class="service-panel-icon" src="../images/icons/show-control.png" alt="" aria-hidden="true" width="239" height="434" loading="lazy" decoding="async" />
+    </div>
+  </div>
+
+  <div class="service-intro">
+    <h3 class="heading">Des systèmes synchronisés</h3>
+    <p>Les grands moments d’un événement live naissent de plusieurs systèmes techniques qui se déclenchent avec une coordination précise. Un changement d’état lumière qui tombe pile sur le temps fort. Une révélation vidéo qui part à la même milliseconde que l’effet physique. Une séquence de tops qui se rejoue à l’identique sur cinq représentations. Le contrôle de spectacle et l’automatisation rendent cela possible.</p>
+    <p>Nous programmons les systèmes, définissons la logique et construisons le fichier de show, pour que la technique reste invisible au public. Sur les productions complexes, l’automatisation supprime aussi le point de défaillance humain unique : quand un top doit partir, il part, quoi qu’il se passe dans la salle.</p>
+  </div>
+
+  <div class="service-accordions">
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Quand nous intervenons</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Situation</th><th>Ce que l’on nous dit</th><th>Ce que nous faisons</th></tr></thead>
+          <tbody>
+            <tr><td>Synchro multisystème</td><td><em>« La lumière, la vidéo et le son doivent tomber sur le même temps. Comment les synchroniser ? »</em></td><td>Nous calons chaque système sur une seule horloge timecode. Un déclenchement, et tout part ensemble.</td></tr>
+            <tr><td>Répétabilité</td><td><em>« Nous jouons cinq soirs de suite. Comment rendre chaque représentation identique ? »</em></td><td>Un fichier de show programmé déclenche chaque top exactement au même moment, à chaque représentation.</td></tr>
+            <tr><td>Risque équipe</td><td><em>« Notre pupitreur est nouveau. Pouvons-nous fiabiliser le spectacle ? »</em></td><td>L’automatisation réduit les décisions manuelles le jour J. Le pupitreur surveille les exceptions, pas l’exécution.</td></tr>
+            <tr><td>Grandes révélations</td><td><em>« Nous voulons une révélation que ce public n’a jamais vue. »</em></td><td>Une chorégraphie entre systèmes précise à l’image près : le genre de moment que seule l’automatisation permet.</td></tr>
+            <tr><td>Préproduction</td><td><em>« Nous n’avons que quatre heures dans le lieu. Pouvons-nous préparer en amont ? »</em></td><td>Nous programmons et testons les fichiers de show en prévisu avant que quiconque n’entre dans le lieu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Niveaux de complexité</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="quadrant-grid">
+          <div class="quadrant-card card"><p class="eyebrow">Un système / manuel</p><h4 class="heading">Fichier de show</h4><p>Un seul système, lumière ou vidéo, avec une pile de tops structurée et un envoi au bouton GO. Fiable et constant : un vrai progrès par rapport au travail improvisé.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Multisystème / manuel</p><h4 class="heading">Systèmes liés</h4><p>Lumière et vidéo déclenchées depuis une seule liste maîtresse, lancée à la main par un pupitreur. Un seul point de contrôle, plusieurs systèmes qui bougent ensemble.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Un système / timecode</p><h4 class="heading">Spectacle en timecode</h4><p>Un seul système calé sur le timecode. Chaque top part automatiquement sur la musique ou une piste de clic, sans déclenchement manuel pendant la lecture.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Multisystème / timecode</p><h4 class="heading">Contrôle de spectacle complet</h4><p>Lumière, vidéo, son et machinerie, tous calés sur une seule horloge. Le spectacle se déroule seul ; l’équipe technique gère ce qui change.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Systèmes que nous programmons</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="maturity-row">
+          <div class="maturity-card card"><p class="eyebrow">Lumière</p><h4 class="heading">Consoles</h4><p>grandMA2, grandMA3, gamme ETC Eos et Avolites.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Vidéo</p><h4 class="heading">Serveurs média</h4><p>Resolume Arena &amp; Avenue, Disguise (d3) et QLab.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Contrôle de spectacle</p><h4 class="heading">Protocoles</h4><p>Timecode SMPTE, MIDI, OSC et contrôle sur Ethernet.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Son</p><h4 class="heading">Lecture</h4><p>Audio QLab, pistes de clic et distribution du timecode.</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="service-engage">
+    <h3 class="heading">Deux façons de travailler avec nous</h3>
+    <div class="engage-box">
+      <div class="engage-option card"><h4 class="heading">Programmation en préproduction</h4><p>Nous programmons le fichier de show complet (tops, cartes de timecode, états de secours et documentation pupitreur) et vous le remettons avant votre arrivée dans le lieu. Le spectacle est prêt dès le premier jour de montage.</p></div>
+      <div class="engage-option card"><h4 class="heading">Programmation &amp; exploitation sur place</h4><p>Nous programmons dans le lieu pendant le montage, nous nous adaptons aux changements de dernière minute et nous exploitons le système pendant tout le spectacle. Le bon choix pour les productions complexes, où la souplesse compte autant que la précision.</p></div>
+    </div>
+    <a href="about.html?service=SC#contact-form" class="btn-text service-ask">Parler de Contrôle de spectacle</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SERVICE 3: SYSTEM ARCHITECTURE
+══════════════════════════════════════════ -->
+<div class="service-section" id="system-architecture">
+  <div class="service-header">
+    <div class="service-header-text reveal">
+      <p class="eyebrow">Service 03</p>
+      <h2 class="display-lg">Architecture<br><em>des systèmes</em></h2>
+      <p class="lead">Nous définissons la colonne vertébrale technique du spectacle, du flux de signal et de la topologie du matériel jusqu’à la logique d’intégration, avant qu’un seul câble ne soit tiré.</p>
+    </div>
+    <div class="service-panel reveal" style="transition-delay:0.1s">
+      <div class="service-panel-bg grain" style="background-image:url('../images/gradients/system-architecture.svg')"></div>
+      <img class="service-panel-icon" src="../images/icons/system-architecture.png" alt="" aria-hidden="true" width="349" height="385" loading="lazy" decoding="async" />
+    </div>
+  </div>
+
+  <div class="service-intro">
+    <h3 class="heading">Une infrastructure pensée dès le départ</h3>
+    <p>Chaque spectacle repose sur une colonne vertébrale technique : les chemins du signal qui amènent la vidéo du serveur à l’écran, les réseaux de données qui relient les consoles aux projecteurs, et la distribution électrique qui détermine ce qui peut fonctionner en même temps. Quand cette architecture est bien conçue, personne ne la voit : le spectacle fonctionne, les problèmes sont rares et la reprise après une panne est rapide. Quand elle n’est pas conçue, les problèmes s’accumulent en silence jusqu’au jour J, où ils deviennent visibles et coûteux.</p>
+    <p>L’architecture des systèmes consiste à concevoir correctement cette colonne vertébrale avant le début du montage. Nous cartographions chaque chemin du signal, définissons chaque point d’interface et spécifions le matériel qui répond aux besoins réels du spectacle. Puis nous documentons l’ensemble du système, pour que tout technicien qualifié puisse le comprendre, le dépanner et le transmettre.</p>
+  </div>
+
+  <div class="service-accordions">
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Quand nous intervenons</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Situation</th><th>Ce que l’on nous dit</th><th>Ce que nous faisons</th></tr></thead>
+          <tbody>
+            <tr><td>Intégrité du signal</td><td><em>« Nous perdons sans cesse le signal entre le serveur et le mur LED, et personne ne sait pourquoi. »</em></td><td>Nous suivons chaque chemin du signal, identifions les points de défaillance et reconcevons la chaîne avec une vraie redondance.</td></tr>
+            <tr><td>Évolutivité</td><td><em>« Nous ajoutons un deuxième écran et plus rien ne communique. »</em></td><td>Nous concevons l’architecture du réseau et de la distribution pour qu’elle s’étende proprement, sans bricolage après coup.</td></tr>
+            <tr><td>Intégration des prestataires</td><td><em>« Notre matériel de tournée et le système fixe du lieu ne parlent pas la même langue. »</em></td><td>Nous concevons la couche d’intégration : conversion de protocoles, stratégie de patch et documentation des interfaces.</td></tr>
+            <tr><td>Fiabilité de la spec</td><td><em>« Je ne sais pas si la liste de matériel qu’on nous a donnée fera vraiment ce que le projet exige. »</em></td><td>Nous auditons la spécification au regard des besoins du spectacle et signalons les manques avant qu’ils ne deviennent des problèmes.</td></tr>
+            <tr><td>Documentation</td><td><em>« L’équipe précédente n’a laissé aucun document et nous héritons d’un spectacle que nous ne comprenons pas. »</em></td><td>Nous relevons le système installé, documentons chaque connexion et produisons un dossier technique complet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Périmètre de l’architecture</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="quadrant-grid">
+          <div class="quadrant-card card"><p class="eyebrow">Flux de signal</p><h4 class="heading">Chemins vidéo &amp; données</h4><p>La cartographie complète de chaque signal vidéo (source, conversion, distribution et affichage), avec de la redondance à chaque point critique.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Réseaux de contrôle</p><h4 class="heading">DMX, Art-Net &amp; sACN</h4><p>Conception du réseau de contrôle lumière : répartition des univers, placement des nœuds et flux de données de la console au projecteur.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Spécification du matériel</p><h4 class="heading">Choix du matériel</h4><p>Un matériel spécifié selon les besoins réels du spectacle, pas tiré d’une liste type.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Documentation</p><h4 class="heading">Dossier technique</h4><p>La documentation complète du système : schémas de racks, feuilles de patch, plans réseau et un document de passation utilisable par chaque membre de l’équipe.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Quand faire appel à nous</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="maturity-row">
+          <div class="maturity-card card"><p class="eyebrow">En amont</p><h4 class="heading">Phase de conception</h4><p>L’idéal. Nous éclairons les choix de matériel, les négociations avec le lieu et les briefs prestataires avant que les coûts ne soient figés.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Préproduction</p><h4 class="heading">Revue de la spec</h4><p>Nous auditons la liste de matériel et le flux de signal au regard du projet, et trouvons les manques tant qu’il reste du temps pour y remédier.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Montage</p><h4 class="heading">Audit sur place</h4><p>Nous vérifions le système installé au regard du projet et corrigeons les écarts avant qu’ils n’affectent le spectacle.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Après le spectacle</p><h4 class="heading">Documentation</h4><p>Nous documentons le système tel que construit, pour les événements récurrents, les futures équipes ou la passation au client.</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="service-engage">
+    <h3 class="heading">Deux façons de travailler avec nous</h3>
+    <div class="engage-box">
+      <div class="engage-option card"><h4 class="heading">Architecture complète</h4><p>Nous concevons le système technique complet à partir de zéro : chemins du signal, réseaux de contrôle, spécification du matériel et dossier de documentation. Livré sous la forme d’un brief technique prêt pour la production, à l’intention de vos prestataires et de votre équipe.</p></div>
+      <div class="engage-option card"><h4 class="heading">Audit &amp; revue</h4><p>Vous avez déjà un système en place. Nous le passons en revue au regard des besoins de votre spectacle, identifions les risques et rédigeons des recommandations claires. Cela fonctionne à tout stade de la production, et c’est souvent le moyen le plus rapide de trouver et corriger les problèmes cachés.</p></div>
+    </div>
+    <a href="about.html?service=SA#contact-form" class="btn-text service-ask">Parler d’Architecture des systèmes</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SERVICE 4: TECHNICAL DIRECTION
+══════════════════════════════════════════ -->
+<div class="service-section" id="technical-direction">
+  <div class="service-header">
+    <div class="service-header-text reveal">
+      <p class="eyebrow">Service 04</p>
+      <h2 class="display-lg">Direction<br><em>technique</em></h2>
+      <p class="lead">Nous sommes l’unique référent technique de votre événement, et nous veillons à ce que le public voie ce qui a été conçu.</p>
+    </div>
+    <div class="service-panel reveal" style="transition-delay:0.1s">
+      <div class="service-panel-bg grain" style="background-image:url('../images/gradients/technical-direction.svg')"></div>
+      <img class="service-panel-icon" src="../images/icons/technical-direction.png" alt="" aria-hidden="true" width="358" height="418" loading="lazy" decoding="async" />
+    </div>
+  </div>
+
+  <div class="service-intro">
+    <h3 class="heading">L’écart entre conception et réalisation</h3>
+    <p>Dans chaque spectacle, il y a un écart entre ce qui a été conçu et ce que voit le public. La direction technique comble cet écart. C’est être la personne qui comprend à la fois l’intention créative et l’infrastructure technique, et qui a l’autorité pour trancher quand les deux divergent. Le jour J, cette clarté maintient la production sur les rails et laisse le public ignorer la machinerie derrière le spectacle.</p>
+    <p>La direction technique n’est pas un simple support audiovisuel sur place. Elle anticipe les problèmes, conçoit en conséquence et les résout avant qu’ils n’apparaissent. Elle gère la relation entre l’équipe créative, l’équipe technique, le lieu et les prestataires avec une seule référence commune : le spectacle tel qu’il a été conçu.</p>
+  </div>
+
+  <div class="service-accordions">
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Quand nous intervenons</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <table class="data-table">
+          <thead><tr><th>Situation</th><th>Ce que l’on nous dit</th><th>Ce que nous faisons</th></tr></thead>
+          <tbody>
+            <tr><td>Responsabilité floue</td><td><em>« Je suis chef de projet événementiel. Ce n’est pas à moi de décider du routage des signaux. »</em></td><td>Nous prenons l’entière responsabilité de la couche technique. Un seul responsable clairement identifié, du début à la fin.</td></tr>
+            <tr><td>Rupture de communication</td><td><em>« L’équipe créative et l’équipe audiovisuelle ne parlent pas la même langue. »</em></td><td>Nous faisons le lien entre intention créative et exécution technique, pour que les deux côtés suivent le même plan.</td></tr>
+            <tr><td>Gestion des répétitions</td><td><em>« Nos répétitions débordent toujours et le spectacle ne semble jamais abouti. »</em></td><td>Nous menons une répétition structurée, avec des points de contrôle en timecode et des consignes claires pour l’équipe, pour que le spectacle soit prêt au bon moment.</td></tr>
+            <tr><td>Imprévus en direct</td><td><em>« Il y a toujours un problème le jour J. J’ai besoin de quelqu’un qui le règle vite et sans que cela se voie. »</em></td><td>Nous prévoyons des chemins de signal redondants, des médias de secours et des plans de repli pour chaque panne probable.</td></tr>
+            <tr><td>Intégration au lieu</td><td><em>« Le lieu a sa propre équipe. Comment intégrer notre système au sien ? »</em></td><td>Nous prenons en charge la fiche technique, les visites techniques et la coordination avec les techniciens du lieu le jour même, pour que vous n’ayez pas à le faire.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Ce que couvre la direction technique</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="maturity-row">
+          <div class="maturity-card card"><p class="eyebrow">Montage</p><h4 class="heading">Installation &amp; vérification</h4><p>Contrôle des systèmes, vérification du signal, mapping des écrans et briefing de l’équipe. Tout est validé au regard du projet avant l’ouverture des portes.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Répétition</p><h4 class="heading">Filage dirigé</h4><p>Une répétition technique structurée, avec des notes en timecode, des points avec chaque équipe et la validation finale de la conduite.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Spectacle</p><h4 class="heading">Exécution en direct</h4><p>Décisions en temps réel, supervision des tops, résolution des problèmes en direct et coordination des équipes pendant tout l’événement.</p></div>
+          <div class="maturity-card card"><p class="eyebrow">Démontage</p><h4 class="heading">Clôture &amp; passation</h4><p>Supervision du démontage, archivage du fichier de show et débriefing technique dans les 48 heures.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="sub-accordion">
+      <summary>
+        <span class="sub-accordion-label label">Périmètre selon l’ampleur</span>
+        <span class="sub-accordion-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="sub-accordion-body">
+        <div class="quadrant-grid">
+          <div class="quadrant-card card"><p class="eyebrow">Petit / peu complexe</p><h4 class="heading">Régie technique</h4><p>Un interlocuteur unique pour la spec audiovisuelle, le lien avec les prestataires et la supervision le jour J. Le bon périmètre pour des productions ciblées et bien définies.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Petit / très complexe</p><h4 class="heading">Show caller</h4><p>Lancement des tops en temps réel et conduite du spectacle en direct, pour les productions techniquement pointues qui exigent une attention dédiée à l’intercom.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Grand / peu complexe</p><h4 class="heading">Renfort de production</h4><p>Une ressource audiovisuelle intégrée à une structure de production plus large, responsable du volet technique de la spec au démontage.</p></div>
+          <div class="quadrant-card card"><p class="eyebrow">Grand / très complexe</p><h4 class="heading">Direction technique complète</h4><p>Un pilotage de bout en bout : gestion des prestataires, visites techniques, briefing de l’équipe, direction des répétitions, lancement des tops en direct et clôture après le spectacle.</p></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="service-engage">
+    <h3 class="heading">Deux façons de travailler avec nous</h3>
+    <div class="engage-box">
+      <div class="engage-option card"><h4 class="heading">Direction le jour J</h4><p>Nous rejoignons l’équipe pour le montage, la répétition et le spectacle, et prenons la responsabilité technique de la journée. Le bon choix quand la préproduction est déjà assurée mais que vous voulez une direction expérimentée dans la salle.</p></div>
+      <div class="engage-option card"><h4 class="heading">Cycle de production complet</h4><p>Nous intervenons dès la planification et restons jusqu’à la clôture après le spectacle. Nous prenons en charge la fiche technique, assistons aux visites techniques, briefons les prestataires et établissons le planning des répétitions. Le service de Direction technique au complet.</p></div>
+    </div>
+    <a href="about.html?service=TD#contact-form" class="btn-text service-ask">Parler de Direction technique</a>
+  </div>
+</div>
+
+
+<!-- CTA -->
+<div class="services-cta grain reveal">
+  <p class="eyebrow">Travailler avec nous</p>
+  <h2 class="display-md">Trouvez le service adapté à votre projet.</h2>
+  <p class="services-cta-copy">Répondez à quatre questions et nous vous orienterons vers le service qui correspond à l’étape où vous en êtes.</p>
+  <div class="services-cta-actions">
+    <a href="quiz.html" class="btn-primary">Trouvez votre service
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    <a href="about.html#contact-form" class="btn-secondary">Prendre contact
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+  </div>
+</div>
+
+</main>
+</Layout>

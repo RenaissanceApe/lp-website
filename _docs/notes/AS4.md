@@ -24,6 +24,7 @@ the dispatcher merges it into `astro`). How to add an article: [`_docs/ASTRO.md`
 #### Changed (shared files, additive)
 - `Layout.astro`: optional props `canonical` and `hreflang` (default: unchanged output) and a
   `end` slot after the footer. Only the article template uses the props; the hub uses the slot.
+  AS3 added a slot with the same name and purpose; the merge keeps one.
 - `src/i18n/*.json`: a new top-level `"as4"` section (eyebrow, back link, read time, month names,
   date patterns, tag names, title suffixes), inserted as the first key so it never touches the
   lines other workers append after.
@@ -38,7 +39,7 @@ the dispatcher merges it into `astro`). How to add an article: [`_docs/ASTRO.md`
 
 ## Compare
 
-`node _tools/compare-build.mjs` against `origin/main`: **20 identical** (the 15 Field Notes pages
+`node _tools/compare-build.mjs` against `origin/main`, after merging `origin/astro` (AS2, AS3): **62 identical** (47 before AS4 + the 15 Field Notes pages), 0 differ, 2 not converted yet, 0 missing, 0 new; 62/62 other files present.
 and the 5 home pages), 0 differ, 44 not converted yet, 0 missing, 0 new; 62/62 other files present.
 
 Checks: `npm run check` 7/7 green (with `CHROMIUM_PATH=/opt/pw-browsers/chromium`); `node

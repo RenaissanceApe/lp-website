@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout lang="es" page="404.html" title={"404 — Lumen and Pixel"} description="Página no encontrada — Lumen and Pixel." ogDescription="Página no encontrada — Lumen and Pixel" robots="noindex, nofollow" rootRelative={true}>
+<Fragment slot="style"><style is:inline>
+body{min-height:100vh;display:flex;flex-direction:column;}
+  /* MAIN: Pixel Field ground (.pixel-field) under sand grain (.grain) */
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(68px + var(--space-2xl)) var(--space-2xl) var(--space-4xl);overflow:hidden;}
+  main .eyebrow{margin-bottom:var(--space-lg);}
+  .error-code{font-family:var(--font-display);font-size:clamp(6rem,18vw,14rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--text-subtle);user-select:none;overflow-wrap:break-word;}
+  /* The middle zero blinks — like a no-signal LED */
+  .error-code .blink{color:var(--accent);animation:blink 2.4s var(--ease-move) infinite;display:inline-block;}
+  @keyframes blink{0%,90%,100%{opacity:1;}92%,98%{opacity:0.15;}}
+  .error-headline{max-width:560px;margin-bottom:var(--space-md);overflow-wrap:break-word;}
+  .error-body{max-width:520px;color:var(--text-muted);margin-bottom:var(--space-xl);}
+  .error-actions{display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;justify-content:center;}
+  @media(max-width:900px){main{padding:calc(68px + var(--space-xl)) var(--space-lg) var(--space-3xl);}}
+  @media(max-width:480px){.error-code{font-size:clamp(5rem,22vw,7rem);}}
+</style>
+</Fragment>
+
+
+<main id="main-content" class="pixel-field grain">
+  <p class="eyebrow">Error 404</p>
+  <div class="error-code" aria-hidden="true">4<span class="blink">0</span>4</div>
+  <h1 class="error-headline display-md">Parece que hay un cable desconectado.</h1>
+  <p class="error-body">La página que busca no está aquí. Puede que se haya movido o que nunca se publicara. Volvamos a entrar a tiempo.</p>
+  <div class="error-actions">
+    <a href="/es/index.html" class="btn-primary">
+      Volver al inicio
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+        <path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <a href="/es/about.html#contact-form" class="btn-secondary">
+      Contactar
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</main>
+
+</Layout>

@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout lang="es" page="check-your-inbox.html" title={"Revise su bandeja de entrada — Lumen and Pixel"} description="Ya casi está. Revise su bandeja de entrada y confirme la suscripción." robots="noindex, nofollow" navStyle="reduced">
+<Fragment slot="style"><style is:inline>
+body{min-height:100vh;display:flex;flex-direction:column;}
+  /* MAIN: Pixel Field ground (.pixel-field) under sand grain (.grain) */
+  main{flex:1;display:grid;place-items:center;padding:calc(68px + var(--space-3xl)) var(--space-lg) var(--space-3xl);}
+  main .card{width:min(720px,100%);padding:var(--space-2xl);}
+  h1{margin-bottom:var(--space-md);overflow-wrap:break-word;}
+  main p{color:var(--text-muted);}
+  .actions{display:flex;gap:var(--space-md);flex-wrap:wrap;margin-top:var(--space-xl);}
+  @media(max-width:700px){main .card{padding:var(--space-xl) var(--space-lg);}.actions{flex-direction:column;}}
+</style>
+</Fragment>
+
+<main id="main-content" class="pixel-field grain">
+  <section class="card" aria-labelledby="ty-title">
+    <p class="eyebrow">Boletín</p>
+    <h1 id="ty-title" class="display-lg">Ya casi está: revise su bandeja de entrada y confirme la suscripción.</h1>
+    <p>Acabamos de enviarle un correo.<br>Ábralo y pulse el enlace de confirmación para completar la suscripción. Hasta entonces, no recibirá nada de nuestra parte.</p>
+    <p style="margin-top:12px;">Si no ve el correo, revise la carpeta de spam o de promociones.</p>
+    <div class="actions">
+      <a class="btn-primary" href="index.html">Volver al inicio</a>
+      <a class="btn-secondary" href="services.html">Ver servicios</a>
+    </div>
+  </section>
+</main>
+</Layout>

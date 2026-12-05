@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AcademyCard from '../../components/AcademyCard.astro';
+---
+<Layout
+  lang="fr"
+  page="resources.html"
+  title={"Ressources — Lumen and Pixel"}
+  description={"Ressources Lumen and Pixel pour les professionnels de l’événementiel live : modèles de production et kits graphiques dans la boutique, formation dans l’Académie."}
+>
+<Fragment slot="style"><style is:inline>
+  /* Kept identical in resources.html and pt/resources.html: change both together. */
+
+  /* ── HERO ── shared .page-hero on the Patch (tone on dark) + grain */
+  .resources-hero { border-bottom: 1px solid var(--border); }
+  .resources-hero h1 { max-width: 760px; }
+  .resources-hero .lead { margin-top: var(--space-lg); color: var(--text-muted); max-width: 520px; }
+
+  /* ── CARDS ── shared .card and .card-hover (they are not links) */
+  .resources-grid { max-width: 1200px; margin: 0 auto; padding: var(--space-3xl) var(--space-2xl) var(--space-4xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  .resource-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2xl); }
+  .resource-card .eyebrow { margin-bottom: 0; }
+  .resource-card-icon { display: block; width: 48px; height: 48px; color: var(--accent); margin-bottom: var(--space-lg); }
+  .resource-card h2 { margin: var(--space-sm) 0 var(--space-md); }
+  .resource-card p:not(.eyebrow) { font-size: 16px; font-weight: 400; color: var(--text-muted); line-height: 1.6; max-width: 420px; }
+  .resource-card-pills { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+  .resource-card-cta { align-self: flex-start; }
+  .resource-card-cta svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* Academy card: not open yet, so its button is outlined and inert */
+  .resource-card.coming-soon .resource-card-cta { color: var(--text-muted); border-color: var(--border); cursor: default; pointer-events: none; }
+
+  @media (max-width: 900px) {
+    .resources-grid { grid-template-columns: 1fr; padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
+  }
+
+  /* Assessment card: on-site and free, so it spans the row above the store and the Academy.
+     Its button is outlined: the store card holds the one filled green button. */
+  .resource-card.resource-card-wide { grid-column: 1 / -1; }
+  .resource-card-wide p:not(.eyebrow) { max-width: 560px; }
+</style></Fragment>
+
+<main id="main-content">
+
+  <header class="resources-hero page-hero patch-tone grain">
+    <div class="resources-hero-inner page-hero-inner reveal">
+      <p class="eyebrow">Ressources</p>
+      <h1 class="display-xl">Modèles et formation pour la <em>production live.</em></h1>
+      <p class="lead">Des outils de production prêts à l’emploi dans la boutique, une formation plus poussée dans l’Académie : tous deux tirés de spectacles réels.</p>
+    </div>
+  </header>
+
+  <div class="resources-grid">
+
+    <!-- ASSESSMENT CARD (PQ3) -->
+    <div class="resource-card resource-card-wide card card-hover reveal">
+      <div>
+        <!-- Quadrant icon: two axes and a plotted point -->
+        <svg class="resource-card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 6v36M6 24h36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="6" y="6" width="36" height="36" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="32" cy="15" r="3" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <p class="eyebrow">Autodiagnostic</p>
+        <h2 class="display-md">Maturité en<br><em>prévisu.</em></h2>
+        <p>Douze questions, environ 3 minutes. Voyez où se situe votre équipe sur les quatre étapes de la prévisualisation, et quelle action vous ferait le plus progresser. Vos réponses restent dans votre navigateur.</p>
+        <div class="resource-card-pills">
+          <span class="tag">12 questions</span>
+          <span class="tag">4 étapes</span>
+          <span class="tag">Sans e-mail</span>
+        </div>
+      </div>
+      <a href="tools/previz-maturity/index.html" class="resource-card-cta btn-secondary">
+        Faire le diagnostic
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- STORE CARD -->
+    <div class="resource-card card card-hover reveal">
+      <div>
+        <!-- Box / package icon -->
+        <svg class="resource-card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="6" y="18" width="36" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6 18l6-12h24l6 12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M16 18v6a2 2 0 004 0v-6M28 18v6a2 2 0 004 0v-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <p class="eyebrow">Modèles &amp; kits</p>
+        <h2 class="display-md">Des fichiers graphiques<br><em>prêts pour la production.</em></h2>
+        <p>Modèles motion design, kits graphiques et outils de production conçus pour l’événementiel live. Ouvrez un fichier, adaptez-le à votre spectacle et livrez dans les délais.</p>
+        <div class="resource-card-pills">
+          <span class="tag">After Effects</span>
+          <span class="tag">Resolume</span>
+          <span class="tag">Keynote</span>
+          <span class="tag">PowerPoint</span>
+          <span class="tag">Figma</span>
+        </div>
+      </div>
+      <a href="https://lumenandpixel.gumroad.com" target="_blank" rel="noopener" class="resource-card-cta btn-primary">
+        Voir la boutique
+        <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 10.5l8-8M10.5 2.5H4M10.5 2.5v6.5"/>
+        </svg>
+      </a>
+    </div>
+
+    <AcademyCard lang="fr" />
+
+  </div>
+
+</main>
+</Layout>
