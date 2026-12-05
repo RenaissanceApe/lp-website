@@ -22,5 +22,8 @@
   "cookies": "Cookies",
   "legalPage": "legal.html",
   "code": "es",
-  "ogImageAlt": "El logotipo de Lumen and Pixel y la frase “The creative is ready. Is the system?” sobre azul oscuro"
+  "ogImageAlt": "El logotipo de Lumen and Pixel y la frase “The creative is ready. Is the system?” sobre azul oscuro",
+  "as3": {
+    "backHome": "Volver al inicio"
+  }
 }
