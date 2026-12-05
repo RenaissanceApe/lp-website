@@ -1,0 +1,102 @@
+---
+/* The Academy card on the Resources page, in every language (AS2).
+ *
+ * Kept as its own component so the held change to this card on main (PR #106) can be
+ * ported here in one place: its markup below, its text in TEXT. The card's styles stay in
+ * the page's <style> (.resource-card, .coming-soon), as on the static page. The space
+ * between the tags keeps the static page's whitespace between inline elements.
+ */
+interface Props {
+  lang: 'en' | 'pt' | 'de' | 'fr' | 'es';
+}
+
+const TEXT = {
+  "en": {
+    "eyebrow": "Coming soon",
+    "title": "Structured",
+    "titleEm": "training.",
+    "text": "Courses and workshops on pre-visualisation, show automation, and event branding, built for working professionals.",
+    "tags": [
+      "Pre-viz",
+      "Automation",
+      "Event branding",
+      "Show Control"
+    ],
+    "cta": "Academy launching soon"
+  },
+  "pt": {
+    "eyebrow": "Em breve",
+    "title": "Formação",
+    "titleEm": "estruturada.",
+    "text": "Cursos e workshops sobre pré-visualização, automação de espetáculos e branding de eventos, pensados para profissionais no ativo.",
+    "tags": [
+      "Pré-viz",
+      "Automação",
+      "Branding de eventos",
+      "Controlo de Cena"
+    ],
+    "cta": "Academia em breve"
+  },
+  "de": {
+    "eyebrow": "Demnächst",
+    "title": "Strukturierte",
+    "titleEm": "Schulungen.",
+    "text": "Kurse und Workshops zu Previsualisierung, Show-Automation und Event-Branding, für Profis aus der Praxis.",
+    "tags": [
+      "Pre-Viz",
+      "Automation",
+      "Event-Branding",
+      "Showsteuerung"
+    ],
+    "cta": "Akademie startet bald"
+  },
+  "fr": {
+    "eyebrow": "Bientôt disponible",
+    "title": "Une formation",
+    "titleEm": "structurée.",
+    "text": "Cours et ateliers de prévisualisation, d’automatisation de spectacle et d’identité visuelle d’événement, pensés pour les professionnels en activité.",
+    "tags": [
+      "Prévisu",
+      "Automatisation",
+      "Identité d’événement",
+      "Contrôle de spectacle"
+    ],
+    "cta": "L’Académie ouvre bientôt"
+  },
+  "es": {
+    "eyebrow": "Próximamente",
+    "title": "Formación",
+    "titleEm": "estructurada.",
+    "text": "Cursos y talleres de previsualización, automatización de espectáculos e imagen de marca para eventos, pensados para profesionales en activo.",
+    "tags": [
+      "Previs",
+      "Automatización",
+      "Imagen de marca",
+      "Control de espectáculo"
+    ],
+    "cta": "La Academia abre pronto"
+  }
+};
+
+const t = TEXT[Astro.props.lang];
+---
+    <!-- ACADEMY CARD -->
+    <div class="resource-card card card-hover coming-soon reveal">
+      <div>
+        <!-- Mortarboard / diploma icon -->
+        <svg class="resource-card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 10L6 19l18 9 18-9-18-9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12 23v10c0 4 5.373 7 12 7s12-3 12-7V23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M42 19v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 class="display-md">{t.title}<br><em>{t.titleEm}</em></h2>
+        <p>{t.text}</p>
+        <div class="resource-card-pills">
+          {t.tags.map((tag, i) => <Fragment>{i > 0 && ' '}<span class="tag">{tag}</span></Fragment>)}
+        </div>
+      </div>
+      <span class="resource-card-cta btn-secondary">
+        {t.cta}
+      </span>
+    </div>

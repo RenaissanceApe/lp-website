@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AcademyCard from '../../components/AcademyCard.astro';
+---
+<Layout
+  lang="de"
+  page="resources.html"
+  title={"Ressourcen – Lumen and Pixel"}
+  description={"Ressourcen von Lumen and Pixel für Profis der Veranstaltungstechnik: Produktionsvorlagen und Design-Kits im Shop, Schulungen in der Akademie."}
+>
+<Fragment slot="style"><style is:inline>
+  /* Kept identical in resources.html and pt/resources.html: change both together. */
+
+  /* ── HERO ── shared .page-hero on the Patch (tone on dark) + grain */
+  .resources-hero { border-bottom: 1px solid var(--border); }
+  .resources-hero h1 { max-width: 760px; }
+  .resources-hero .lead { margin-top: var(--space-lg); color: var(--text-muted); max-width: 520px; }
+
+  /* ── CARDS ── shared .card and .card-hover (they are not links) */
+  .resources-grid { max-width: 1200px; margin: 0 auto; padding: var(--space-3xl) var(--space-2xl) var(--space-4xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  .resource-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2xl); }
+  .resource-card .eyebrow { margin-bottom: 0; }
+  .resource-card-icon { display: block; width: 48px; height: 48px; color: var(--accent); margin-bottom: var(--space-lg); }
+  .resource-card h2 { margin: var(--space-sm) 0 var(--space-md); }
+  .resource-card p:not(.eyebrow) { font-size: 16px; font-weight: 400; color: var(--text-muted); line-height: 1.6; max-width: 420px; }
+  .resource-card-pills { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+  .resource-card-cta { align-self: flex-start; }
+  .resource-card-cta svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* Academy card: not open yet, so its button is outlined and inert */
+  .resource-card.coming-soon .resource-card-cta { color: var(--text-muted); border-color: var(--border); cursor: default; pointer-events: none; }
+
+  @media (max-width: 900px) {
+    .resources-grid { grid-template-columns: 1fr; padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
+  }
+
+  /* Assessment card: on-site and free, so it spans the row above the store and the Academy.
+     Its button is outlined: the store card holds the one filled green button. */
+  .resource-card.resource-card-wide { grid-column: 1 / -1; }
+  .resource-card-wide p:not(.eyebrow) { max-width: 560px; }
+</style></Fragment>
+
+<main id="main-content">
+
+  <header class="resources-hero page-hero patch-tone grain">
+    <div class="resources-hero-inner page-hero-inner reveal">
+      <p class="eyebrow">Ressourcen</p>
+      <h1 class="display-xl">Vorlagen und Schulungen für die <em>Live-Produktion.</em></h1>
+      <p class="lead">Einsatzfertige Produktionsdateien im Shop, vertiefende Schulungen in der Akademie. Beides stammt aus der Praxis echter Shows.</p>
+    </div>
+  </header>
+
+  <div class="resources-grid">
+
+    <!-- ASSESSMENT CARD (PQ3) -->
+    <div class="resource-card resource-card-wide card card-hover reveal">
+      <div>
+        <!-- Quadrant icon: two axes and a plotted point -->
+        <svg class="resource-card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 6v36M6 24h36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="6" y="6" width="36" height="36" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="32" cy="15" r="3" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <p class="eyebrow">Selbsteinschätzung</p>
+        <h2 class="display-md">Reifegrad-Check<br><em>für Pre-Viz.</em></h2>
+        <p>Zwölf Fragen, etwa 3 Minuten. Sehen Sie, wo Ihr Team in den vier Phasen der Previsualisierung steht und welcher nächste Schritt am meisten bringt. Ihre Antworten bleiben in Ihrem Browser.</p>
+        <div class="resource-card-pills">
+          <span class="tag">12 Fragen</span>
+          <span class="tag">4 Phasen</span>
+          <span class="tag">Ohne E-Mail</span>
+        </div>
+      </div>
+      <a href="tools/previz-maturity/index.html" class="resource-card-cta btn-secondary">
+        Zum Reifegrad-Check
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M0 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- STORE CARD -->
+    <div class="resource-card card card-hover reveal">
+      <div>
+        <!-- Box / package icon -->
+        <svg class="resource-card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="6" y="18" width="36" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6 18l6-12h24l6 12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M16 18v6a2 2 0 004 0v-6M28 18v6a2 2 0 004 0v-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <p class="eyebrow">Vorlagen &amp; Kits</p>
+        <h2 class="display-md">Design-Dateien,<br><em>bereit für die Produktion.</em></h2>
+        <p>Motion-Vorlagen, Design-Kits und Produktionswerkzeuge für Live-Events. Datei öffnen, an Ihre Show anpassen, pünktlich liefern.</p>
+        <div class="resource-card-pills">
+          <span class="tag">After Effects</span>
+          <span class="tag">Resolume</span>
+          <span class="tag">Keynote</span>
+          <span class="tag">PowerPoint</span>
+          <span class="tag">Figma</span>
+        </div>
+      </div>
+      <a href="https://lumenandpixel.gumroad.com" target="_blank" rel="noopener" class="resource-card-cta btn-primary">
+        Zum Shop
+        <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 10.5l8-8M10.5 2.5H4M10.5 2.5v6.5"/>
+        </svg>
+      </a>
+    </div>
+
+    <AcademyCard lang="de" />
+
+  </div>
+
+</main>
+</Layout>

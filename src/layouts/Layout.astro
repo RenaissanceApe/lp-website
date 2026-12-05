@@ -3,7 +3,8 @@
  *
  * A page passes its own <style> in the "style" slot (it lands between base.css and
  * site.css, the order README "Shared files" requires), anything after site.js in the
- * "head" slot (JSON-LD), and its <main> as the default slot. Both inline blocks use
+ * "head" slot (JSON-LD), its <main> as the default slot, and any <script> that follows
+ * the footer in the "end" slot (AS2: the About page's form script). Both inline blocks use
  * is:inline so Astro copies them as written. Recipe: _docs/ASTRO.md.
  */
 import { LANGS, STRINGS, VERSION, fileOf, urlOf, rel } from '../lib/site.mjs';
@@ -160,6 +161,7 @@ const v = `?v=${VERSION}`;
     <span class="footer-copy" data-copyright-year>© Lumen and Pixel 2026</span>
   </div>
 </footer>
+<slot name="end" />
 
 </body>
 </html>

@@ -1,44 +1,16 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Sobre nosotros — Lumen and Pixel</title>
-  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
-  <link rel="manifest" href="../site.webmanifest" />
-  <meta name="theme-color" content="#021829" />
-  <link rel="canonical" href="https://www.lumenandpixel.com/es/about.html" />
-<link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/about.html" />
-<link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/about.html" />
-<link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/about.html" />
-<link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/about.html" />
-<link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/about.html" />
-<link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/about.html" />
-  <meta name="robots" content="index, follow" />
-  <meta name="description" content="Sobre Lumen and Pixel. Estudio fundado por Ricardo Bedulho, director creativo y director técnico con sede en Portugal." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Lumen and Pixel" />
-<meta property="og:title" content="Sobre nosotros — Lumen and Pixel" />
-<meta property="og:description" content="Sobre Lumen and Pixel. Estudio fundado por Ricardo Bedulho, director creativo y diseñador de iluminación con sede en Portugal." />
-<meta property="og:url" content="https://www.lumenandpixel.com/es/about.html" />
-<meta property="og:locale" content="es_ES" />
-<meta property="og:locale:alternate" content="en_GB" />
-<meta property="og:locale:alternate" content="pt_PT" />
-<meta property="og:locale:alternate" content="de_DE" />
-<meta property="og:locale:alternate" content="fr_FR" />
-<meta property="og:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="El logotipo de Lumen and Pixel y la frase “The creative is ready. Is the system?” sobre azul oscuro" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Sobre nosotros — Lumen and Pixel" />
-<meta name="twitter:description" content="Sobre Lumen and Pixel. Estudio fundado por Ricardo Bedulho, director creativo y diseñador de iluminación con sede en Portugal." />
-<meta name="twitter:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
-<link rel="stylesheet" href="/fonts.css?v=1.65" />
-<link rel="stylesheet" href="/base.css?v=1.65" />
-<style>
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout
+  lang="es"
+  page="about.html"
+  title={"Sobre nosotros — Lumen and Pixel"}
+  description={"Sobre Lumen and Pixel. Estudio fundado por Ricardo Bedulho, director creativo y director técnico con sede en Portugal."}
+  ogDescription={"Sobre Lumen and Pixel. Estudio fundado por Ricardo Bedulho, director creativo y diseñador de iluminación con sede en Portugal."}
+  active="about"
+  ctaHref="#contact-form"
+>
+<Fragment slot="style"><style is:inline>
   /* Page styles only. Tokens, type classes (.display-*, .heading, .lead),
      .eyebrow, .tag, .label, .card, .btn-*, .page-hero, the form styles,
      .grain and .patch-tone come from base.css. */
@@ -133,47 +105,7 @@
   @media(max-width:639px){
     .big-quote{font-size:19px;line-height:1.2;}
   }
-</style>
-<link rel="stylesheet" href="/site.css?v=1.65" />
-<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
-<script>window.__lpRevealFailsafe=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("visible");});},4000);</script>
-<script src="/site.js?v=1.65" defer></script>
-</head>
-<body>
-<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-
-<nav aria-label="Navegación principal">
-  <a href="index.html" class="nav-logo" aria-label="Lumen and Pixel — inicio">
-    <img class="nav-logo-mark" src="../images/logo-mark.svg" alt="Lumen and Pixel" width="236" height="236" />
-  </a>
-  <ul class="nav-links">
-    <li><a href="services.html">Servicios</a></li>
-    <li><a href="about.html" class="active" aria-current="page">Sobre nosotros</a></li>
-    <li><a href="field-notes/index.html">Field Notes</a></li>
-    <li><a href="quiz.html" class="nav-quiz-link">Descubra su servicio</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="#contact-form" class="nav-cta">Empezar</a>
-    <div class="lang-switch" role="group" aria-label="Selector de idioma">
-      <a href="../about.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../pt/about.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="../de/about.html" hreflang="de" lang="de">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../fr/about.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="about.html" hreflang="es" lang="es" class="active" aria-current="true">ES<span class="sr-only"> Español</span></a>
-    </div>
-  </div>
-  <button class="nav-hamburger" id="hamburger" aria-label="Abrir el menú de navegación" data-label-close="Cerrar el menú de navegación" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú de navegación" aria-modal="true">
-  <ul>
-    <li><a href="services.html">Servicios</a></li>
-    <li><a href="about.html" aria-current="page">Sobre nosotros</a></li>
-    <li><a href="field-notes/index.html">Field Notes</a></li>
-    <li><a href="quiz.html">Descubra su servicio</a></li>
-  </ul>
-  <a href="#contact-form" class="mobile-cta">Empezar</a>
-  <div class="mobile-lang-switch" role="group" aria-label="Selector de idioma">
-    <a href="../about.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../pt/about.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="../de/about.html" hreflang="de" lang="de">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../fr/about.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="about.html" hreflang="es" lang="es" class="active" aria-current="true">ES<span class="sr-only"> Español</span></a>
-  </div>
-</div>
+</style></Fragment>
 
 <main id="main-content">
 <div class="about-hero page-hero patch-tone grain">
@@ -313,31 +245,8 @@
 </div>
 
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <span class="footer-logo">Lumen and Pixel</span>
-    <div class="footer-nav" role="navigation" aria-label="Pie de página">
-      <ul>
-        <li><a href="services.html">Servicios</a></li>
-        <li><a href="about.html">Sobre nosotros</a></li>
-        <li><a href="field-notes/index.html">Field Notes</a></li>
-        <li><a href="resources.html">Recursos</a></li>
-        <li><a href="about.html#contact-form">Contacto</a></li>
-      </ul>
-    </div>
-    <ul class="footer-social">
-      <li><a href="https://www.instagram.com/lumenandpixel" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.linkedin.com/company/lumen-and-pixel" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="../legal.html#privacy">Privacidad</a></li>
-      <li><a href="../legal.html#terms">Condiciones</a></li>
-      <li><a href="../legal.html#cookies">Cookies</a></li>
-    </ul>
-    <span class="footer-copy" data-copyright-year>© Lumen and Pixel 2026</span>
-  </div>
-</footer>
-
-<script>
+<Fragment slot="end">
+<script is:inline>
 
   // Reduced motion: scrollIntoView's `behavior` option overrides the CSS
   // `scroll-behavior` property, so the preference has to be honoured here too.
@@ -400,5 +309,5 @@
   })();
 
 </script>
-</body>
-</html>
+</Fragment>
+</Layout>
