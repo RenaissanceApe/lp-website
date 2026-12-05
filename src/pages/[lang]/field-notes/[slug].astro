@@ -1,0 +1,19 @@
+---
+/* Field Notes articles in PT, DE, FR and ES: one page per entry in src/content/field-notes/<lang>/. */
+import { render } from 'astro:content';
+import FieldNote from '../../../layouts/FieldNote.astro';
+import { notesIn } from '../../../lib/field-notes.mjs';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of ['pt', 'de', 'fr', 'es']) {
+    for (const { slug, data, entry } of await notesIn(lang)) {
+      paths.push({ params: { lang, slug }, props: { data, entry } });
+    }
+  }
+  return paths;
+}
+const { data, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<FieldNote lang={Astro.params.lang} slug={Astro.params.slug} data={data}><Content /></FieldNote>

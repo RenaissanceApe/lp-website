@@ -1,4 +1,43 @@
 {
+  "as4": {
+    "eyebrow": "Field Note",
+    "back": "Back to Field Notes",
+    "readTime": "{n} min read",
+    "date": "{d} {m} {y}",
+    "monthsShort": [
+      "JAN",
+      "FEB",
+      "MAR",
+      "APR",
+      "MAY",
+      "JUN",
+      "JUL",
+      "AUG",
+      "SEP",
+      "OCT",
+      "NOV",
+      "DEC"
+    ],
+    "month": "{m} {y}",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "article": "Article",
+    "caseStudy": "Case study",
+    "title": "{title} — Field Notes · Lumen and Pixel",
+    "ogTitle": "{title} — Lumen and Pixel"
+  },
   "htmlLang": "en",
   "ogLocale": "en_GB",
   "name": "English",
