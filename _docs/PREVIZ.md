@@ -1,59 +1,21 @@
-# PQ2: Previz maturity tool, branded and in five languages
+# Previz quadrant: the record
 
-## Changelog
-#### Changed
-- **The Previsualisation Maturity Assessment** (`/tools/previz-maturity/` and its PT, DE, FR and ES
-  mirrors) now looks like the rest of the site. It has the same 700 px column, progress bar, option
-  rows, back link (with its arrow) and Continue button as `quiz.html`. Type follows the DESIGN.md
-  scale (body 16, small 14, labels in Space Mono caps, the level number at display-xl). Labels are in
-  sentence case. On phones the actions stack and the button runs full width. The "press 1 to 4" hint
-  is hidden on touch screens, and it now gives the real number of options (the sector question has 5).
-- **Copy, EN and PT**, rewritten to `_docs/VOICE.md`: en-GB spelling (pre-visualisation, artefact),
-  "pre-viz" as the glossary writes it, one dash per paragraph (lists in brackets instead of between
-  dashes), numerals for "3 minutes", no repeated "no email", and PT without a gendered "o" for the
-  reader. No question, option meaning or score changed.
-- The question header reads "Question 5 of 13", like the quiz. The stage it measures is shown on the
-  right.
+The Previsualisation Maturity Assessment, brought onto the site in v1.66 (PQ1–PQ3). This file keeps
+what the workers recorded that the CHANGELOG doesn't: the strings changed, what each second reader
+changed, the terms waiting for the glossary, and what the port test checks. Questions still open
+are in [PENDING.md](PENDING.md) section 3 (D128–D136).
 
-#### Added
-- **German, French and Spanish.** Every question, option, archetype, result line and button is
-  translated (de-DE Sie, fr-FR vous, es-ES usted, `_docs/GLOSSARY.md` terms), and a second reader
-  checked each language. The result card PNG is drawn in the page's language. The language switcher
-  carries the answers across in all five.
-- All five pages carry the same content block, with every string in all five languages, keyed by
-  the same ids. The engine therefore sees the same data on every page, and only the page's `lang`
-  picks the text.
+## Where it lives
 
-All five pages stay `noindex`, unlinked and out of `sitemap.xml` until PQ3.
+- `tools/previz-maturity/index.html` and its mirrors in `pt/`, `de/`, `fr/`, `es/`: one static page
+  per language. The content block (`#pq-content`), the engine and the screens script are identical
+  in all five; only the page's `lang` picks the text.
+- The source is the tool's own repository, MaturityQuadrant (SPEC v1.1, `content/assessment.json`).
+  The site page is the live copy; it sends nothing (D16).
+- `_tools/previz-port-test.mjs /path/to/MaturityQuadrant` checks the port (below).
+- `_tools/og.mjs` draws the five link-preview images (`images/og/previz-maturity-*.jpg`).
 
-## Roadmap
-| PQ2 | Built: the tool in the site's brand (DESIGN.md type, quiz.html components), copy to VOICE.md in EN and PT, translated into DE, FR and ES with a second reader each; one content block for all five languages; port test compares structure and scoring, not text. Still noindex until PQ3. |
-
-## Pending: test lines (section 2)
-- Open `/de/tools/previz-maturity/` (and `/fr/`, `/es/`) on a phone, finish the assessment, and read
-  the result: every line should be in that language.
-- Halfway through, switch from PT to ES with the language switcher: the answers and the question
-  you were on should stay.
-- On the result, download the card in DE and in FR: the card text should be in that language.
-
-## Pending: new questions (section 3)
-- **The tool's name in English.** PQ2 spells it "The Pre-visualisation Maturity Assessment" (VOICE
-  V10 and §5: en-GB, "pre-visualisation"). The tool's own repository and PQ1 wrote "Previsualization".
-  Keep the site spelling, or treat the name as a product name and keep "Previsualization"?
-- **Archetype names: capitals and gender.** EN and PT title-case the 16 names ("The Beautiful
-  Promise", "A Bela Promessa"). DE/FR/ES capitalise the first word after the article ("La Sala de
-  máquinas"). Several PT names are masculine ("O Improvisador", "O Pragmático"). DE, FR and ES picked
-  neutral nouns where they could ("Das Improvisationstalent", "La Improvisación"). One rule for all 16,
-  or leave as is?
-- **German "Kundschaft" for client.** It is neutral, as the glossary asks, but the DE reader says it
-  sounds like shop customers. Should it be "Kunden"?
-- **Trade words kept in English in the tool**, not yet in VOICE §5 / GLOSSARY §2: PT "moodboards",
-  "renders", "patch", "rigging"; DE "Moodboards", "Equipment", "Patch", "Plots", "Layouts", "Pitch";
-  ES "rigging", "patch", "visuales" (noun). For CR6 or the glossary owner to confirm.
-- **Size, sector and goals questions** are kept (D-1205-W12 left nothing reading them; PQ2 keeps the
-  port faithful). Drop them later to make the sheet 3 questions shorter?
-
-## Glossary candidates (for GLOSSARY.md / VOICE.md §5)
+## Glossary candidates (for GLOSSARY.md / VOICE.md §5; D133)
 | EN | PT | DE | FR | ES |
 |---|---|---|---|---|
 | self-assessment (eyebrow) | Autodiagnóstico | Selbsteinschätzung | Autodiagnostic | Autodiagnóstico |
@@ -292,7 +254,5 @@ It now checks:
    still hold the EN and PT copy to the tool's own rules: no "!", the principle wording, and the
    question count in the intro.
 
-I made sure the structure check fails when a score or an option value is changed.
+PQ2 made sure the structure check fails when a score or an option value is changed.
 
-## Session prompt
-none (no PQ prompt in `_docs/SESSION_PROMPTS.md`)
