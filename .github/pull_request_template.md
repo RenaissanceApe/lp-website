@@ -16,4 +16,4 @@
 
 ## For the owner
 
-<!-- Things to do or look at by hand, anything that needs n8n, MailerLite or legal text to change, the session prompt removed (or "none matched"). -->
+<!-- Things to do or look at by hand, anything that needs n8n, Brevo or legal text to change, the session prompt removed (or "none matched"). -->
