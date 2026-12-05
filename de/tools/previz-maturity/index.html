@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Previsualization Maturity Assessment — Lumen and Pixel</title>
+  <link rel="icon" type="image/svg+xml" href="../../../images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../../../images/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png" />
+  <link rel="manifest" href="../../../site.webmanifest" />
+  <meta name="theme-color" content="#021829" />
+  <link rel="canonical" href="https://www.lumenandpixel.com/de/tools/previz-maturity/" />
+<link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/" />
+<link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/" />
+<link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/" />
+<link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/" />
+<link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/" />
+<link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/" />
+  <!-- noindex until PQ3 connects the tool to the rest of the site. -->
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="Twelve questions, about three minutes: see where your team sits on the four stages of event previsualization. Your result shows on screen, with no email." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lumen and Pixel" />
+  <meta property="og:title" content="Previsualization Maturity Assessment — Lumen and Pixel" />
+  <meta property="og:description" content="Twelve questions, about three minutes: see where your team sits on the four stages of event previsualization. Your result shows on screen, with no email." />
+  <meta property="og:url" content="https://www.lumenandpixel.com/de/tools/previz-maturity/" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Lumen and Pixel logo and the line “The creative is ready. Is the system?” on dark blue" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Previsualization Maturity Assessment — Lumen and Pixel" />
+  <meta name="twitter:description" content="Twelve questions, about three minutes: see where your team sits on the four stages of event previsualization. Your result shows on screen, with no email." />
+  <meta name="twitter:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+<link rel="stylesheet" href="/fonts.css?v=1.65" />
+<link rel="stylesheet" href="/base.css?v=1.65" />
+<style>
+  /* Previz maturity assessment (PQ1). Kept identical in every language: change all
+     five together. Tokens and shared classes come from base.css. */
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .pq-main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 108px var(--space-lg) var(--space-4xl); }
+  .pq-wrap { width: 100%; max-width: 760px; }
+  .pq-screen[hidden] { display: none; }
+  .pq-screen { animation: pqIn var(--dur-transition) var(--ease-enter) both; }
+  @keyframes pqIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .pq-screen :focus { outline: none; }
+  .pq-screen :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Intro */
+  .pq-intro h1 { color: var(--text); margin-bottom: var(--space-lg); max-width: 680px; }
+  .pq-intro .lead { color: var(--text); max-width: 600px; }
+  .pq-note { font-size: 15px; line-height: 1.6; color: var(--text-muted); max-width: 600px; margin-top: var(--space-md); }
+  .pq-nojs { font-size: 15px; line-height: 1.6; color: var(--text); max-width: 600px; margin-top: var(--space-xl); padding-left: var(--space-md); border-left: 2px solid var(--accent); }
+  .pq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-2xl); }
+  .pq-actions[hidden] { display: none; }
+  .pq-quiet { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--text-muted); background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; transition: color var(--dur-micro) var(--ease-fade); }
+  .pq-quiet:hover { color: var(--text); }
+
+  /* Progress: one segment per question on the sheet. Done is green, the current
+     one is blue and taller, so the state is not colour alone. */
+  .pq-progress { display: flex; align-items: flex-end; gap: var(--space-xxs); height: 8px; margin-bottom: var(--space-2xl); }
+  .pq-progress span { height: 4px; flex: 1; background: var(--border); }
+  .pq-progress span.done { background: var(--accent); }
+  .pq-progress span.current { height: 8px; background: var(--blue-300); }
+  .pq-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); }
+  .pq-count { color: var(--text-muted); }
+  .pq-prompt { color: var(--text); margin-bottom: var(--space-xl); max-width: 640px; }
+
+  /* Options: choices, not calls to action. Selected = green border, filled number
+     and a filled square on the right. */
+  .pq-options { display: flex; flex-direction: column; gap: var(--space-sm); max-width: 640px; }
+  .pq-option { display: flex; align-items: center; gap: var(--space-md); width: 100%; min-height: 56px; background: var(--surface); border: 1px solid var(--border); padding: var(--space-sm) var(--space-lg); cursor: pointer; text-align: left; color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.4; transition: border-color var(--dur-micro) var(--ease-fade); }
+  .pq-option:hover { border-color: var(--blue-300); }
+  .pq-option[aria-checked="true"] { border-color: var(--accent); }
+  .pq-option::after { content: ''; flex-shrink: 0; width: 12px; height: 12px; border: 1px solid var(--border); }
+  .pq-option[aria-checked="true"]::after { border-color: var(--accent); background: var(--accent); }
+  .pq-key { font-family: var(--font-display); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; color: var(--accent); border: 1px solid var(--border); flex-shrink: 0; width: 22px; height: 22px; }
+  .pq-option[aria-checked="true"] .pq-key { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pq-label { flex: 1; }
+  .pq-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-xl); }
+  .pq-hint { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
+  /* Result */
+  .pq-plot { display: block; width: 100%; height: auto; margin: var(--space-lg) 0 var(--space-md); }
+  .pq-plot text { font-family: var(--font-body); fill: var(--text-muted); }
+  .pq-plot .pq-qname { fill: var(--text); font-size: 15px; }
+  .pq-plot .pq-qscore { font-family: var(--font-display); font-size: 13px; }
+  .pq-plot .pq-axis { font-size: 14px; }
+  .pq-plot .pq-tick { font-size: 12px; }
+  .pq-plot .pq-name { fill: var(--text); font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .pq-plot .pq-shade { fill: var(--blue-500); fill-opacity: 0; }
+  .pq-plot .pq-shade.s1 { fill-opacity: 0.3; }
+  .pq-plot .pq-shade.s2 { fill-opacity: 0.6; }
+  .pq-plot .pq-shade.s3 { fill-opacity: 1; }
+  .pq-plot .pq-grid { stroke: var(--border); stroke-width: 1; }
+  .pq-plot .pq-frame { stroke: var(--text-subtle); stroke-width: 1; fill: none; }
+  .pq-plot .pq-cross { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+  .pq-plot .pq-leader { stroke: var(--text); stroke-width: 1; fill: none; }
+  .pq-plot .pq-ring { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+  .pq-plot .pq-hair { stroke: var(--accent); stroke-width: 1; }
+  .pq-plot .pq-dot { fill: var(--accent); }
+  .pq-line { font-size: 18px; line-height: 1.55; color: var(--text); max-width: 600px; }
+  .pq-rule { height: 1px; background: var(--border); border: 0; margin: var(--space-2xl) 0; }
+  .pq-level { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-lg); }
+  .pq-level-num { font-family: var(--font-display); font-size: 64px; font-weight: 400; line-height: 1; color: var(--text); }
+  .pq-level-band { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--accent); }
+  .pq-dims { max-width: 640px; }
+  .pq-dim { display: grid; grid-template-columns: 9.5rem 1fr 3.5rem; align-items: center; gap: var(--space-md); padding: var(--space-xs) 0; color: var(--text); font-size: 15px; }
+  .pq-dim.gap .pq-dim-name { font-weight: 700; }
+  .pq-dim.gap .pq-dim-name::after { content: ' ←'; color: var(--accent); }
+  .pq-bar { position: relative; height: 1px; background: var(--border); }
+  .pq-bar span { position: absolute; left: 0; top: -1px; height: 3px; background: var(--text); }
+  .pq-dim.gap .pq-bar span { background: var(--accent); }
+  .pq-dim-val { font-family: var(--font-display); font-size: 14px; text-align: right; }
+  .pq-block { max-width: 600px; }
+  .pq-block + .pq-block { margin-top: var(--space-xl); }
+  .pq-block p { font-size: 17px; line-height: 1.6; color: var(--text); margin-top: var(--space-sm); }
+  .pq-block strong { font-weight: 700; }
+  .pq-principle { font-size: 17px; line-height: 1.6; color: var(--text-muted); max-width: 600px; }
+  .pq-status { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-top: var(--space-md); }
+
+  @media (max-width: 600px) {
+    .pq-main { padding-top: 96px; }
+    .pq-option { padding: var(--space-sm) var(--space-md); }
+    .pq-dim { grid-template-columns: 1fr 3rem; }
+    .pq-dim .pq-bar { grid-column: 1 / -1; grid-row: 2; }
+    .pq-level-num { font-size: 48px; }
+    .pq-actions .btn-primary { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pq-screen { animation: none; } }
+</style>
+<link rel="stylesheet" href="/site.css?v=1.65" />
+<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
+<script>window.__lpRevealFailsafe=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("visible");});},4000);</script>
+<script src="/site.js?v=1.65" defer></script>
+</head>
+<body>
+<!-- PQ1 placeholder: the English page under de/ so the five languages line up. PQ2 translates it. -->
+<a href="#main-content" class="skip-link">Zum Inhalt springen</a>
+<nav aria-label="Hauptnavigation">
+  <a href="../../index.html" class="nav-logo" aria-label="Lumen and Pixel – Startseite">
+    <img class="nav-logo-mark" src="../../../images/logo-mark.svg" alt="Lumen and Pixel" width="236" height="236" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="../../services.html">Leistungen</a></li>
+    <li><a href="../../about.html">Über uns</a></li>
+    <li><a href="../../field-notes/index.html">Field Notes</a></li>
+    <li><a href="../../quiz.html" class="nav-quiz-link">Welcher Service passt?</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="../../about.html#contact-form" class="nav-cta">Jetzt anfragen</a>
+    <div class="lang-switch" role="group" aria-label="Sprachauswahl">
+      <a href="../../../tools/previz-maturity/index.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../../../pt/tools/previz-maturity/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="index.html" hreflang="de" lang="de" class="active" aria-current="true">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../../../fr/tools/previz-maturity/index.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../../../es/tools/previz-maturity/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+    </div>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Navigationsmenü öffnen" data-label-close="Navigationsmenü schließen" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigationsmenü" aria-modal="true">
+  <ul>
+    <li><a href="../../services.html">Leistungen</a></li>
+    <li><a href="../../about.html">Über uns</a></li>
+    <li><a href="../../field-notes/index.html">Field Notes</a></li>
+    <li><a href="../../quiz.html">Welcher Service passt?</a></li>
+  </ul>
+  <a href="../../about.html#contact-form" class="mobile-cta">Jetzt anfragen</a>
+  <div class="mobile-lang-switch" role="group" aria-label="Sprachauswahl">
+    <a href="../../../tools/previz-maturity/index.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../../../pt/tools/previz-maturity/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="index.html" hreflang="de" lang="de" class="active" aria-current="true">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../../../fr/tools/previz-maturity/index.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../../../es/tools/previz-maturity/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+  </div>
+</div>
+<main id="main-content" class="pq-main patch-tone grain" lang="en">
+  <div class="pq-wrap" id="pq-app">
+    <section class="pq-screen pq-intro" id="pq-intro" aria-labelledby="pq-title">
+      <p class="eyebrow">Self-assessment</p>
+      <h1 class="display-lg" id="pq-title">The Previsualization Maturity Assessment</h1>
+      <p class="lead">Twelve questions, plus up to four follow-ups if you skip a stage. About three minutes. You get your result on screen — no email required.</p>
+      <p class="pq-note">Your result appears on screen as soon as you finish. Nothing you answer leaves your browser: no email, no form, no tracking.</p>
+      <noscript><p class="pq-nojs">This assessment runs in your browser and needs JavaScript. Turn JavaScript on to take it.</p></noscript>
+      <div class="pq-actions" id="pq-start" hidden>
+        <button type="button" class="btn-primary" id="pq-start-btn">Start the assessment</button>
+        <button type="button" class="pq-quiet" id="pq-restart-btn" hidden>Start again</button>
+      </div>
+    </section>
+    <section class="pq-screen" id="pq-question" aria-live="polite" hidden></section>
+    <section class="pq-screen" id="pq-result" aria-labelledby="pq-result-heading" hidden></section>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Lumen and Pixel</span>
+    <div class="footer-nav" role="navigation" aria-label="Fußzeile">
+      <ul>
+        <li><a href="../../services.html">Leistungen</a></li>
+        <li><a href="../../about.html">Über uns</a></li>
+        <li><a href="../../field-notes/index.html">Field Notes</a></li>
+        <li><a href="../../resources.html">Ressourcen</a></li>
+        <li><a href="../../about.html#contact-form">Kontakt</a></li>
+      </ul>
+    </div>
+    <ul class="footer-social">
+      <li><a href="https://www.instagram.com/lumenandpixel" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-and-pixel" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="../../../legal.html#privacy">Datenschutz</a></li>
+      <li><a href="../../../legal.html#terms">Nutzungsbedingungen</a></li>
+      <li><a href="../../../legal.html#cookies">Cookies</a></li>
+    </ul>
+    <span class="footer-copy" data-copyright-year>© Lumen and Pixel 2026</span>
+  </div>
+</footer>
+<script type="application/json" id="pq-content">{"version":"1.1","languages":["en","pt"],"defaultLanguage":"en","meta":{"title":{"en":"The Previsualization Maturity Assessment","pt":"Diagnóstico de Maturidade em Pré-Visualização"},"intro":{"en":"Twelve questions, plus up to four follow-ups if you skip a stage. About three minutes. You get your result on screen — no email required.","pt":"Doze perguntas, mais até quatro de seguimento se saltar alguma fase. Cerca de três minutos. O resultado aparece no ecrã — sem pedir email."}},"quadrants":{"Q1":{"axis":{"fidelity":"low","technical":"low"},"name":{"en":"Concept","pt":"Conceito"}},"Q2":{"axis":{"fidelity":"high","technical":"low"},"name":{"en":"Persuasion","pt":"Persuasão"}},"Q3":{"axis":{"fidelity":"low","technical":"high"},"name":{"en":"Preparation","pt":"Preparação"}},"Q4":{"axis":{"fidelity":"high","technical":"high"},"name":{"en":"Integration","pt":"Integração"}}},"personas":{"planner":{"name":{"en":"Event Planner","pt":"Organizador de Eventos"},"practises":["Q2","Q3"],"growth":["Q1","Q4"]},"designer":{"name":{"en":"AV Designer / Creative Studio","pt":"Designer AV / Estúdio Criativo"},"practises":["Q1","Q2"],"growth":["Q3","Q4"]},"rental":{"name":{"en":"Rental Company / Technical Provider","pt":"Empresa de Aluguer / Fornecedor Técnico"},"practises":["Q3","Q4"],"growth":["Q2","Q1"]},"freelancer":{"name":{"en":"Freelancer / Solo Operator","pt":"Freelancer / Operador Individual"},"practises":["Q3","Q4"],"growth":["Q1","Q2"]}},"questions":[{"id":"persona","type":"single","construct":"routing","prompt":{"en":"What best describes your role?","pt":"O que descreve melhor a sua função?"},"options":[{"value":"planner","label":{"en":"I plan and produce events","pt":"Planeio e produzo eventos"}},{"value":"designer","label":{"en":"I design shows or create content","pt":"Desenho espetáculos ou crio conteúdo"}},{"value":"rental","label":{"en":"I supply and operate technical equipment","pt":"Forneço e opero equipamento técnico"}},{"value":"freelancer","label":{"en":"I work solo, across several of these","pt":"Trabalho sozinho, em várias destas áreas"}}]},{"id":"size","type":"single","construct":"context","prompt":{"en":"How many people work on a typical project with you?","pt":"Quantas pessoas trabalham consigo num projeto típico?"},"options":[{"value":"solo","label":{"en":"Just me","pt":"Só eu"}},{"value":"small","label":{"en":"2–10","pt":"2–10"}},{"value":"medium","label":{"en":"11–50","pt":"11–50"}},{"value":"large","label":{"en":"More than 50","pt":"Mais de 50"}}]},{"id":"sector","type":"single","construct":"context","prompt":{"en":"What kind of work do you mostly do?","pt":"Que tipo de trabalho faz sobretudo?"},"options":[{"value":"corporate","label":{"en":"Corporate and conferences","pt":"Corporativo e conferências"}},{"value":"live","label":{"en":"Concerts and festivals","pt":"Concertos e festivais"}},{"value":"touring","label":{"en":"Theatre and touring","pt":"Teatro e digressões"}},{"value":"social","label":{"en":"Weddings and social","pt":"Casamentos e eventos sociais"}},{"value":"mixed","label":{"en":"A mix","pt":"Uma mistura"}}]},{"id":"C1","type":"single","construct":"coverage","quadrant":"Q1","prompt":{"en":"Before anything is designed in detail, do you produce rough concept material — sketches, moodboards, block diagrams — with the client or artist?","pt":"Antes de desenhar seja o que for em detalhe, produz material conceptual — esboços, moodboards, diagramas — com o cliente ou artista?"},"options":"$frequency"},{"id":"C2","type":"single","construct":"coverage","quadrant":"Q2","prompt":{"en":"Do you produce high-fidelity visuals — renders, animations, pitch visuals — whose main job is to get a yes?","pt":"Produz imagens de alta fidelidade — renders, animações, visuais de apresentação — cuja função principal é conseguir um sim?"},"options":"$frequency"},{"id":"C3","type":"single","construct":"coverage","quadrant":"Q3","prompt":{"en":"Do you produce technical planning material — gear lists, patch, plots, layouts, power and rigging — before the final documentation?","pt":"Produz material de planeamento técnico — listas de equipamento, patch, plantas, layouts, energia e rigging — antes da documentação final?"},"options":"$frequency"},{"id":"C4","type":"single","construct":"coverage","quadrant":"Q4","prompt":{"en":"Do you produce a final package where accurate visuals and technical documentation are the same artifact, shared across every team?","pt":"Produz um pacote final onde as imagens rigorosas e a documentação técnica são o mesmo artefacto, partilhado por todas as equipas?"},"options":"$frequency"},{"id":"I_Q1","type":"single","construct":"intentionality","quadrant":"Q1","showIf":{"question":"C1","scoreBelow":2},"prompt":{"en":"When you skip the concept stage, that's usually because…","pt":"Quando salta a fase de conceito, é normalmente porque…"},"options":"$reason"},{"id":"I_Q2","type":"single","construct":"intentionality","quadrant":"Q2","showIf":{"question":"C2","scoreBelow":2},"prompt":{"en":"When you skip high-fidelity visuals, that's usually because…","pt":"Quando salta as imagens de alta fidelidade, é normalmente porque…"},"options":"$reason"},{"id":"I_Q3","type":"single","construct":"intentionality","quadrant":"Q3","showIf":{"question":"C3","scoreBelow":2},"prompt":{"en":"When you skip technical planning, that's usually because…","pt":"Quando salta o planeamento técnico, é normalmente porque…"},"options":"$reason"},{"id":"I_Q4","type":"single","construct":"intentionality","quadrant":"Q4","showIf":{"question":"C4","scoreBelow":2},"prompt":{"en":"When you skip the final integrated package, that's usually because…","pt":"Quando salta o pacote final integrado, é normalmente porque…"},"options":"$reason"},{"id":"N1","type":"single","construct":"integration","prompt":{"en":"Does material from one stage carry into the next?","pt":"O material de uma fase transita para a seguinte?"},"options":[{"value":0,"label":{"en":"Each stage is rebuilt from scratch","pt":"Cada fase é refeita do zero"}},{"value":1,"label":{"en":"Some of it gets reused","pt":"Parte é reaproveitada"}},{"value":2,"label":{"en":"Most of it gets reused","pt":"A maior parte é reaproveitada"}},{"value":3,"label":{"en":"One source of truth runs through everything","pt":"Uma única fonte de verdade atravessa tudo"}}]},{"id":"N2","type":"single","construct":"integration","prompt":{"en":"When are technical people first involved?","pt":"Quando são envolvidas as pessoas técnicas pela primeira vez?"},"options":[{"value":0,"label":{"en":"At load-in","pt":"Na montagem"}},{"value":1,"label":{"en":"Once the design is approved","pt":"Depois do design ser aprovado"}},{"value":2,"label":{"en":"During the pitch","pt":"Durante a apresentação ao cliente"}},{"value":3,"label":{"en":"From the first concept conversation","pt":"Desde a primeira conversa de conceito"}}]},{"id":"N3","type":"single","construct":"integration","prompt":{"en":"Is there a defined process — templates, naming, file structure — used across projects?","pt":"Existe um processo definido — templates, nomenclatura, estrutura de ficheiros — usado em todos os projetos?"},"options":[{"value":0,"label":{"en":"No","pt":"Não"}},{"value":1,"label":{"en":"Informal, and it varies by person","pt":"Informal, e varia de pessoa para pessoa"}},{"value":2,"label":{"en":"Documented, but not always followed","pt":"Documentado, mas nem sempre seguido"}},{"value":3,"label":{"en":"Documented and standard","pt":"Documentado e cumprido"}}]},{"id":"N4","type":"single","construct":"integration","prompt":{"en":"How often do late technical surprises appear that previz could have caught?","pt":"Com que frequência surgem surpresas técnicas tardias que a pré-visualização teria apanhado?"},"options":[{"value":0,"label":{"en":"On most projects","pt":"Na maioria dos projetos"}},{"value":1,"label":{"en":"Often","pt":"Com frequência"}},{"value":2,"label":{"en":"Occasionally","pt":"Ocasionalmente"}},{"value":3,"label":{"en":"Rarely","pt":"Raramente"}}]},{"id":"goals","type":"multi","construct":"context","prompt":{"en":"What would you most like to improve?","pt":"O que gostaria mais de melhorar?"},"options":[{"value":"client","label":{"en":"Client communication","pt":"Comunicação com o cliente"}},{"value":"approval","label":{"en":"Faster approvals","pt":"Aprovações mais rápidas"}},{"value":"handoff","label":{"en":"Handoff between creative and technical","pt":"Passagem entre criativo e técnico"}},{"value":"surprises","label":{"en":"Fewer surprises before showtime","pt":"Menos surpresas antes do espetáculo"}},{"value":"concrete","label":{"en":"Turning ideas into something concrete","pt":"Transformar ideias em algo concreto"}}]}],"optionSets":{"frequency":[{"value":0,"label":{"en":"Never","pt":"Nunca"}},{"value":1,"label":{"en":"On some projects","pt":"Em alguns projetos"}},{"value":2,"label":{"en":"On most projects","pt":"Na maioria dos projetos"}},{"value":3,"label":{"en":"On every project","pt":"Em todos os projetos"}}],"reason":[{"value":3,"label":{"en":"It's a deliberate call, project by project","pt":"É uma decisão consciente, projeto a projeto"}},{"value":2,"label":{"en":"Budget or time — and we know what it costs us","pt":"Orçamento ou tempo — e sabemos o que isso nos custa"}},{"value":1,"label":{"en":"It just doesn't come up","pt":"Simplesmente não surge"}},{"value":0,"label":{"en":"I hadn't thought of it as a stage","pt":"Não pensava nisso como uma fase"}}]},"scoring":{"coverage":{"questions":["C1","C2","C3","C4"],"max":12},"integration":{"questions":["N1","N2","N3","N4"],"max":12},"intentionality":{"conditional":true,"maxPer":3,"defaultWhenNoneTriggered":100},"weights":{"coverage":0.4,"integration":0.4,"intentionality":0.2},"practisedThreshold":2,"caps":[{"if":{"construct":"coverage","below":75},"maxLevel":6},{"if":{"construct":"integration","below":70},"maxLevel":8}],"gapCeilings":{"deliberateFrom":2,"neverPractised":6,"occasional":8},"bands":[{"min":1,"max":3,"id":"reactive","name":{"en":"Reactive","pt":"Reativo"}},{"min":4,"max":6,"id":"emerging","name":{"en":"Emerging","pt":"Emergente"}},{"min":7,"max":8,"id":"structured","name":{"en":"Structured","pt":"Estruturado"}},{"min":9,"max":10,"id":"integrated","name":{"en":"Integrated","pt":"Integrado"}}]},"archetypes":{"0000":{"name":{"en":"The Improviser","pt":"O Improvisador"},"line":{"en":"Everything is decided in the room, on the day.","pt":"Tudo é decidido na sala, no próprio dia."}},"1000":{"name":{"en":"The Napkin","pt":"O Guardanapo"},"line":{"en":"Great ideas, no route from idea to stage.","pt":"Boas ideias, sem caminho da ideia até ao palco."}},"0100":{"name":{"en":"The Beautiful Promise","pt":"A Bela Promessa"},"line":{"en":"Sells pictures of shows nobody has costed.","pt":"Vende imagens de espetáculos que ninguém orçamentou."}},"0010":{"name":{"en":"The Checklist","pt":"A Checklist"},"line":{"en":"Plans thoroughly for a concept nobody agreed on.","pt":"Planeia ao detalhe um conceito que ninguém acordou."}},"0001":{"name":{"en":"The Showpiece","pt":"A Peça Única"},"line":{"en":"One polished package, no process behind it.","pt":"Um pacote impecável, sem processo por trás."}},"1100":{"name":{"en":"The Dream Studio","pt":"O Estúdio de Sonhos"},"line":{"en":"Brilliant upstream, hands over a problem.","pt":"Brilhante a montante, entrega um problema."}},"1010":{"name":{"en":"The Pragmatist","pt":"O Pragmático"},"line":{"en":"Thinks and plans well, never sells the vision.","pt":"Pensa e planeia bem, nunca vende a visão."}},"1001":{"name":{"en":"The Leap","pt":"O Salto"},"line":{"en":"Concept to final package, nothing in between.","pt":"Do conceito ao pacote final, nada pelo meio."}},"0110":{"name":{"en":"The Broker","pt":"O Intermediário"},"line":{"en":"Sells and plans, owns neither end.","pt":"Vende e planeia, não é dono de nenhuma ponta."}},"0101":{"name":{"en":"The Showroom","pt":"O Showroom"},"line":{"en":"Everything looks finished, nothing was explored.","pt":"Tudo parece acabado, nada foi explorado."}},"0011":{"name":{"en":"The Engine Room","pt":"A Casa das Máquinas"},"line":{"en":"Executes anything, shapes nothing.","pt":"Executa tudo, molda nada."}},"1110":{"name":{"en":"The Almost","pt":"O Quase"},"line":{"en":"Three stages right, falls over at the handoff.","pt":"Três fases certas, cai na passagem final."}},"1101":{"name":{"en":"The Fast Track","pt":"A Via Rápida"},"line":{"en":"Skips technical planning, pays for it late.","pt":"Salta o planeamento técnico e paga tarde."}},"1011":{"name":{"en":"The Silent Engine","pt":"O Motor Silencioso"},"line":{"en":"Does the hard work, never gets credit for the idea.","pt":"Faz o trabalho difícil, nunca leva o crédito da ideia."}},"0111":{"name":{"en":"The Late Start","pt":"O Arranque Tardio"},"line":{"en":"Joins after the idea is fixed, absorbs the consequences.","pt":"Entra depois da ideia fechada e absorve as consequências."}},"1111":{"name":{"en":"The Full Arc","pt":"O Arco Completo"},"line":{"en":"Every stage practised — the question is how well.","pt":"Todas as fases praticadas — a questão é com que qualidade."}}},"axes":{"fidelity":{"en":"fidelity","pt":"fidelidade"},"technical":{"en":"technical depth","pt":"profundidade técnica"},"low":{"en":"low","pt":"baixa"},"high":{"en":"high","pt":"alta"}},"result":{"gap":{"coverage":{"en":"Coverage. Some stages are not part of how you work yet, which is where the largest single gain is available to you.","pt":"Cobertura. Há fases que ainda não fazem parte da sua forma de trabalhar, e é aí que está o maior ganho disponível."},"integration":{"en":"Integration. The stages you practise do not carry into each other, so each one starts again instead of building on the last.","pt":"Integração. As fases que pratica não transitam umas para as outras, por isso cada uma recomeça em vez de partir da anterior."},"intentionality":{"en":"Intentionality. Some stages are left out without a decision behind them. Naming what you skip, and why, costs nothing and changes the most.","pt":"Intencionalidade. Há fases que ficam de fora sem uma decisão por trás. Nomear o que salta, e porquê, não custa nada e é o que mais muda."}},"nextMove":{"Q1":{"en":"Start the next project with rough material — a sketch, a moodboard, a block diagram — before anything is designed in detail. It is the cheapest place to change your mind.","pt":"Comece o próximo projeto com material tosco — um esboço, um moodboard, um diagrama — antes de desenhar seja o que for em detalhe. É o sítio mais barato para mudar de ideias."},"Q2":{"en":"Put a high-fidelity visual in front of the decision before the budget closes. It is what turns an idea into a yes.","pt":"Ponha uma imagem de alta fidelidade à frente da decisão antes de o orçamento fechar. É o que transforma uma ideia num sim."},"Q3":{"en":"Write the technical layer down — gear, patch, plots, power — while the design is still moving. It is what stops the late surprises.","pt":"Escreva a camada técnica — equipamento, patch, plantas, energia — enquanto o desenho ainda se mexe. É o que trava as surpresas tardias."},"Q4":{"en":"Make the accurate visuals and the technical documentation one artifact, shared by every team. It is what keeps the crew and the client looking at the same thing.","pt":"Faça das imagens rigorosas e da documentação técnica um só artefacto, partilhado por todas as equipas. É o que mantém a equipa e o cliente a olhar para a mesma coisa."}},"principle":{"reactive":{"en":"This is a map, not a verdict. Almost all of the arc is still open, and that is where the gain is: naming one stage you have been skipping is enough to move.","pt":"Isto é um mapa, não um veredicto. Quase todo o arco está em aberto, e é aí que está o ganho: nomear uma fase que tem saltado já chega para avançar."},"emerging":{"en":"Skipping a stage is legitimate when you know you are doing it. The stages you set aside on purpose cost you nothing here — the ones you have never weighed are what hold the level down.","pt":"Saltar uma fase é legítimo quando se sabe que se está a saltar. As fases que põe de lado de propósito não lhe custam nada aqui — as que nunca pesou são as que seguram o nível."},"structured":{"en":"Skipping a stage is legitimate when it is a decision. You are close to the full arc, and what is left is consistency rather than more stages.","pt":"Saltar uma fase é legítimo quando é uma decisão. Está perto do arco completo, e o que falta é consistência e não mais fases."},"integrated":{"en":"You skip nothing by accident. Every stage you set aside, you set aside on purpose, and that is a position rather than a gap.","pt":"Não salta nada por acidente. Todas as fases que põe de lado, põe de propósito, e isso é uma posição e não uma falha."}}}}</script>
+<script>
+/* Previz maturity engine: a faithful port of the tool's src/engine/ and
+   src/state/hash.ts (MaturityQuadrant, SPEC.md v1.1). Pure: no DOM, no I/O.
+   Kept identical in every language; _tools/previz-port-test.mjs re-runs the
+   tool's own unit tests against this block. */
+window.PQEngine = (function () {
+  'use strict';
+  var QUADRANTS = ['Q1', 'Q2', 'Q3', 'Q4'];
+  var CONSTRUCTS = ['coverage', 'integration', 'intentionality'];
+  var RESULT = 'result';
+  var UNANSWERED = '-';
+  var MULTI = '.';
+
+  function resolveOptions(config, question) {
+    if (Array.isArray(question.options)) return question.options;
+    var ref = String(question.options).replace(/^\$/, '');
+    var set = config.optionSets[ref];
+    if (!set) throw new Error('Unknown option set: ' + String(question.options));
+    return set;
+  }
+
+  /* SPEC §5: a follow-up shows once its trigger has a numeric answer below the threshold. */
+  function isVisible(question, answers) {
+    var gate = question.showIf;
+    if (!gate) return true;
+    var value = answers[gate.question];
+    return typeof value === 'number' && value < gate.scoreBelow;
+  }
+  function visibleQuestions(questions, answers) {
+    return questions.filter(function (q) { return isVisible(q, answers); });
+  }
+  function isAnswered(question, answers) {
+    var value = answers[question.id];
+    if (value === undefined) return false;
+    if (question.type === 'multi') return Array.isArray(value);
+    return typeof value === 'number' || typeof value === 'string';
+  }
+  function isComplete(config, answers) {
+    return visibleQuestions(config.questions, answers).every(function (q) { return isAnswered(q, answers); });
+  }
+
+  function numericAnswer(answers, id) {
+    var value = answers[id];
+    return typeof value === 'number' ? value : 0;
+  }
+  function sumOf(answers, ids) {
+    return ids.reduce(function (total, id) { return total + numericAnswer(answers, id); }, 0);
+  }
+  function roundHalfUp(numerator, denominator) {
+    return Math.floor((2 * numerator + denominator) / (2 * denominator));
+  }
+  function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+
+  function triggeredIntentionality(config, answers) {
+    return config.questions
+      .filter(function (q) { return q.construct === 'intentionality' && isVisible(q, answers); })
+      .map(function (q) { return { quadrant: q.quadrant, questionId: q.id }; })
+      .sort(function (a, b) { return QUADRANTS.indexOf(a.quadrant) - QUADRANTS.indexOf(b.quadrant); });
+  }
+  function quadrantScores(config, answers) {
+    var scores = { Q1: 0, Q2: 0, Q3: 0, Q4: 0 };
+    config.questions.forEach(function (q) {
+      if (q.construct === 'coverage' && q.quadrant) scores[q.quadrant] = numericAnswer(answers, q.id);
+    });
+    return scores;
+  }
+
+  /* SPEC §10.3: coverage-weighted centroid of the four corners; origin at Q1. */
+  function plotPosition(scores, coverageMax) {
+    var total = QUADRANTS.reduce(function (sum, q) { return sum + scores[q]; }, 0);
+    if (total === 0) return { x: 0.5, y: 0.5, weight: 0, defined: false };
+    return {
+      x: (scores.Q3 + scores.Q4) / total,
+      y: (scores.Q2 + scores.Q4) / total,
+      weight: total / coverageMax,
+      defined: true
+    };
+  }
+
+  /* SPEC §7: a gap's ceiling depends on the reason given for it. */
+  function computeGaps(config, answers) {
+    var g = config.scoring.gapCeilings;
+    var perQuadrant = quadrantScores(config, answers);
+    return triggeredIntentionality(config, answers).map(function (t) {
+      var coverageScore = perQuadrant[t.quadrant];
+      var reasonScore = numericAnswer(answers, t.questionId);
+      var deliberate = reasonScore >= g.deliberateFrom;
+      return {
+        quadrant: t.quadrant,
+        coverageScore: coverageScore,
+        reasonScore: reasonScore,
+        deliberate: deliberate,
+        ceiling: deliberate ? null : coverageScore < 1 ? g.neverPractised : g.occasional
+      };
+    });
+  }
+
+  /* SPEC §7 level, as an exact rational so a .5 rounds by the rule, not by float error. */
+  function levelFromSums(coverageSum, integrationSum, triggeredCount, intentionalitySum) {
+    var stageSum = coverageSum + integrationSum;
+    var numerator = triggeredCount === 0
+      ? 3 * stageSum + 18
+      : 3 * triggeredCount * stageSum + 6 * intentionalitySum;
+    var denominator = triggeredCount === 0 ? 10 : 10 * triggeredCount;
+    return clamp(1 + roundHalfUp(numerator, denominator), 1, 10);
+  }
+  function bandFor(config, level) {
+    var band = config.scoring.bands.find(function (b) { return level >= b.min && level <= b.max; });
+    return band ? band.id : 'reactive';
+  }
+
+  /* SPEC §10.5: lowest construct; ties go coverage, integration, intentionality. */
+  function lowestConstruct(scores) {
+    var winner = 'coverage';
+    CONSTRUCTS.forEach(function (c) { if (scores[c] < scores[winner]) winner = c; });
+    return winner;
+  }
+
+  /* SPEC §9: the persona's growth path, unless the pattern contradicts it. */
+  function nextMove(scores, persona, config) {
+    var growth = persona ? config.personas[persona].growth : QUADRANTS;
+    var lowestOverall = Math.min.apply(null, QUADRANTS.map(function (q) { return scores[q]; }));
+    var onGrowthPath = growth.find(function (q) { return scores[q] === lowestOverall; });
+    if (onGrowthPath) return { quadrant: onGrowthPath, source: 'growth' };
+    var fallback = QUADRANTS.find(function (q) { return scores[q] === lowestOverall; });
+    return { quadrant: fallback, source: 'pattern' };
+  }
+
+  var ARCHETYPE_KEYS = [];
+  for (var i = 0; i < 16; i += 1) ARCHETYPE_KEYS.push(('0000' + i.toString(2)).slice(-4));
+  function archetypeKey(practised) {
+    return QUADRANTS.map(function (q) { return practised[q] ? '1' : '0'; }).join('');
+  }
+  function practisedFromKey(key) {
+    var out = {};
+    QUADRANTS.forEach(function (q, index) { out[q] = key[index] === '1'; });
+    return out;
+  }
+  function resolveArchetype(config, key) {
+    var archetype = config.archetypes[key];
+    if (!archetype) throw new Error('Unknown archetype pattern: ' + key);
+    return archetype;
+  }
+  function practisedCount(key) {
+    return key.split('').filter(function (d) { return d === '1'; }).length;
+  }
+
+  function computeResult(config, answers) {
+    var scoring = config.scoring;
+    var coverageSum = sumOf(answers, scoring.coverage.questions);
+    var integrationSum = sumOf(answers, scoring.integration.questions);
+    var triggered = triggeredIntentionality(config, answers);
+    var intentionalitySum = sumOf(answers, triggered.map(function (t) { return t.questionId; }));
+
+    var coverage = (coverageSum / scoring.coverage.max) * 100;
+    var integration = (integrationSum / scoring.integration.max) * 100;
+    var intentionality = triggered.length === 0
+      ? scoring.intentionality.defaultWhenNoneTriggered
+      : (intentionalitySum / (scoring.intentionality.maxPer * triggered.length)) * 100;
+    var scores = { coverage: coverage, integration: integration, intentionality: intentionality };
+
+    var raw = scoring.weights.coverage * coverage +
+      scoring.weights.integration * integration +
+      scoring.weights.intentionality * intentionality;
+
+    var levelBeforeCaps = levelFromSums(coverageSum, integrationSum, triggered.length, intentionalitySum);
+
+    /* Construct caps, then gap ceilings: both minimums, so order does not matter. */
+    var level = levelBeforeCaps;
+    var appliedCaps = [];
+    scoring.caps.forEach(function (cap) {
+      if (scores[cap.if.construct] >= cap.if.below) return;
+      if (cap.maxLevel < levelBeforeCaps) appliedCaps.push(cap.if.construct);
+      level = Math.min(level, cap.maxLevel);
+    });
+    var gaps = computeGaps(config, answers);
+    var appliedCeilings = [];
+    gaps.forEach(function (gap) {
+      if (gap.ceiling === null) return;
+      if (gap.ceiling < levelBeforeCaps) appliedCeilings.push(gap.quadrant);
+      level = Math.min(level, gap.ceiling);
+    });
+
+    var perQuadrant = quadrantScores(config, answers);
+    var practised = {};
+    QUADRANTS.forEach(function (q) { practised[q] = perQuadrant[q] >= scoring.practisedThreshold; });
+
+    var personaAnswer = answers.persona;
+    var persona = typeof personaAnswer === 'string' && personaAnswer in config.personas ? personaAnswer : null;
+
+    return {
+      complete: isComplete(config, answers),
+      persona: persona,
+      scores: scores,
+      quadrantScores: perQuadrant,
+      practised: practised,
+      intentionalityTriggered: triggered.map(function (t) { return t.quadrant; }),
+      raw: raw,
+      levelBeforeCaps: levelBeforeCaps,
+      level: level,
+      appliedCaps: appliedCaps,
+      gaps: gaps,
+      appliedCeilings: appliedCeilings,
+      band: bandFor(config, level),
+      archetypeKey: archetypeKey(practised),
+      gap: lowestConstruct(scores),
+      plot: plotPosition(perQuadrant, scoring.coverage.max),
+      nextMove: nextMove(perQuadrant, persona, config)
+    };
+  }
+
+  /* URL hash state, ported from src/state/hash.ts. Shape: #l=pt&a=1,2,-,0.3,…&q=C3
+     A fragment is never sent to a server, so answers stay on the device. */
+  function optionsFor(config, options) {
+    if (Array.isArray(options)) return options;
+    return config.optionSets[String(options).replace(/^\$/, '')] || [];
+  }
+  function encodeHash(config, state) {
+    var fields = config.questions.map(function (question) {
+      var value = state.answers[question.id];
+      var options = optionsFor(config, question.options);
+      if (question.type === 'multi') {
+        if (!Array.isArray(value)) return UNANSWERED;
+        var indices = value
+          .map(function (entry) { return options.findIndex(function (o) { return String(o.value) === String(entry); }); })
+          .filter(function (n) { return n >= 0; });
+        return indices.length ? indices.join(MULTI) : '';
+      }
+      if (value === undefined) return UNANSWERED;
+      var index = options.findIndex(function (o) { return String(o.value) === String(value); });
+      return index >= 0 ? String(index) : UNANSWERED;
+    });
+    var parts = ['a=' + fields.join(',')];
+    if (state.lang) parts.unshift('l=' + state.lang);
+    if (state.cursor) parts.push('q=' + state.cursor);
+    return parts.join('&');
+  }
+  function decodeHash(config, hash) {
+    var params = new URLSearchParams(hash.replace(/^#/, ''));
+    var langParam = params.get('l');
+    var lang = config.languages.indexOf(langParam) >= 0 ? langParam : null;
+    var cursorParam = params.get('q');
+    var known = cursorParam === RESULT || config.questions.some(function (q) { return q.id === cursorParam; });
+    var cursor = known ? cursorParam : null;
+    var answers = {};
+    var encoded = params.get('a');
+    if (encoded === null) return { lang: lang, cursor: cursor, answers: answers };
+    var fields = encoded.split(',');
+    config.questions.forEach(function (question, position) {
+      var field = fields[position];
+      if (field === undefined || field === UNANSWERED) return;
+      var options = optionsFor(config, question.options);
+      if (question.type === 'multi') {
+        answers[question.id] = field.split(MULTI)
+          .filter(function (token) { return token !== ''; })
+          .map(function (token) { var o = options[Number(token)]; return o === undefined ? undefined : o.value; })
+          .filter(function (value) { return value !== undefined; })
+          .map(String);
+        return;
+      }
+      if (field === '') return;
+      var at = Number(field);
+      if (!Number.isInteger(at) || at < 0) return;
+      var option = options[at];
+      if (option !== undefined) answers[question.id] = option.value;
+    });
+    return { lang: lang, cursor: cursor, answers: answers };
+  }
+
+  return {
+    QUADRANTS: QUADRANTS, CONSTRUCTS: CONSTRUCTS, RESULT: RESULT, ARCHETYPE_KEYS: ARCHETYPE_KEYS,
+    resolveOptions: resolveOptions, isVisible: isVisible, visibleQuestions: visibleQuestions,
+    isAnswered: isAnswered, isComplete: isComplete, triggeredIntentionality: triggeredIntentionality,
+    quadrantScores: quadrantScores, plotPosition: plotPosition, computeGaps: computeGaps,
+    lowestConstruct: lowestConstruct, nextMove: nextMove, computeResult: computeResult,
+    archetypeKey: archetypeKey, practisedFromKey: practisedFromKey, resolveArchetype: resolveArchetype,
+    practisedCount: practisedCount, encodeHash: encodeHash, decodeHash: decodeHash
+  };
+})();
+</script>
+<script>
+/* Previz maturity assessment: the screens. Ported from the tool's React
+   components and useAssessment hook. State lives in the URL fragment, so a
+   refresh, the back button and a shared link all resume where they were.
+   Nothing is sent anywhere: there is no form and no request. */
+(function () {
+  'use strict';
+  var E = window.PQEngine;
+  var dataEl = document.getElementById('pq-content');
+  var root = document.getElementById('pq-app');
+  if (!E || !dataEl || !root) return;
+  var config = JSON.parse(dataEl.textContent);
+  var LANG = document.documentElement.lang === 'pt' ? 'pt' : 'en';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  var UI = {
+    start: { en: 'Start the assessment', pt: 'Iniciar o diagnóstico' },
+    resume: { en: 'Pick up where you left off', pt: 'Continuar onde ficou' },
+    restart: { en: 'Start again', pt: 'Recomeçar' },
+    back: { en: 'Back', pt: 'Voltar' },
+    'continue': { en: 'Continue', pt: 'Continuar' },
+    keyboardHint: { en: 'Press 1 to 4, or use the arrow keys.', pt: 'Prima 1 a 4, ou use as setas.' },
+    multiHint: { en: 'Choose as many as apply.', pt: 'Escolha as que se aplicarem.' },
+    routing: { en: 'profile', pt: 'perfil' },
+    context: { en: 'context', pt: 'contexto' },
+    coverage: { en: 'coverage', pt: 'cobertura' },
+    intentionality: { en: 'intentionality', pt: 'intencionalidade' },
+    integration: { en: 'integration', pt: 'integração' },
+    of: { en: 'of', pt: 'de' },
+    resultHeading: { en: 'Your result', pt: 'O seu resultado' },
+    level: { en: 'level', pt: 'nível' },
+    noPosition: {
+      en: 'No position to plot yet — none of the four stages is in regular use.',
+      pt: 'Ainda não há posição para marcar — nenhuma das quatro fases está em uso regular.'
+    },
+    holdingBack: { en: 'What is holding you back', pt: 'O que o está a segurar' },
+    nextMove: { en: 'Your next move', pt: 'O seu próximo passo' },
+    downloadCard: { en: 'Download your result card', pt: 'Descarregar o cartão de resultado' },
+    downloadingCard: { en: 'Drawing…', pt: 'A desenhar…' },
+    startOver: { en: 'Take it again', pt: 'Fazer de novo' },
+    cardFailed: {
+      en: 'The card could not be drawn. Your result is unaffected.',
+      pt: 'Não foi possível desenhar o cartão. O seu resultado não é afetado.'
+    },
+    shareNote: {
+      en: 'The address of this page now holds your answers: copy it to come back to this result or to share it.',
+      pt: 'O endereço desta página guarda agora as suas respostas: copie-o para voltar a este resultado ou para o partilhar.'
+    }
+  };
+  function t(key) { return UI[key][LANG]; }
+  function L(obj) { return obj[LANG]; }
+
+  /* ── State, mirrored into the URL fragment (useAssessment) ── */
+  var initial = E.decodeHash(config, window.location.hash);
+  var answers = initial.answers;
+  var cursor = initial.cursor;
+  var written = null;
+  var shouldPush = false;
+  var lastPhase = null;
+
+  function visible() { return E.visibleQuestions(config.questions, answers); }
+  function phase() { return cursor === null ? 'intro' : cursor === E.RESULT ? 'result' : 'question'; }
+  function currentQuestion(vis) {
+    if (phase() !== 'question') return null;
+    var found = vis.find(function (q) { return q.id === cursor; });
+    if (found) return found;
+    /* A stale cursor (its follow-up closed): land on the first thing unanswered. */
+    return vis.find(function (q) { return !E.isAnswered(q, answers); }) || vis[0] || null;
+  }
+  function go(next) { shouldPush = true; cursor = next; update(); }
+
+  /* The language switcher carries the sheet across, so changing language keeps the answers. */
+  var switchLinks = Array.prototype.slice.call(document.querySelectorAll('.lang-switch a, .mobile-lang-switch a'));
+  switchLinks.forEach(function (a) { a.setAttribute('data-base', a.getAttribute('href')); });
+
+  function sync() {
+    var next = '#' + E.encodeHash(config, { lang: LANG, cursor: cursor, answers: answers });
+    if (next !== window.location.hash) {
+      written = next;
+      if (shouldPush) history.pushState(null, '', next); else history.replaceState(null, '', next);
+    }
+    shouldPush = false;
+    switchLinks.forEach(function (a) { a.setAttribute('href', a.getAttribute('data-base') + next); });
+  }
+  function onNavigate() {
+    if (window.location.hash === written) return;
+    var state = E.decodeHash(config, window.location.hash);
+    written = window.location.hash;
+    answers = state.answers;
+    cursor = state.cursor;
+    update();
+  }
+  window.addEventListener('hashchange', onNavigate);
+  window.addEventListener('popstate', onNavigate);
+
+  /* ── Small DOM helpers ── */
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') node.textContent = attrs[k];
+      else if (k === 'on') Object.keys(attrs.on).forEach(function (ev) { node.addEventListener(ev, attrs.on[ev]); });
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+  function svg(tag, attrs, text) {
+    var node = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  var intro = document.getElementById('pq-intro');
+  var startRow = document.getElementById('pq-start');
+  var startBtn = document.getElementById('pq-start-btn');
+  var restartBtn = document.getElementById('pq-restart-btn');
+  var qScreen = document.getElementById('pq-question');
+  var rScreen = document.getElementById('pq-result');
+
+  startBtn.addEventListener('click', function () {
+    shouldPush = true;
+    cursor = cursor || (visible()[0] && visible()[0].id) || null;
+    update();
+  });
+  restartBtn.addEventListener('click', restart);
+  function restart() { shouldPush = true; answers = {}; cursor = null; update(); }
+
+  /* Record an answer. Single choice advances; multi waits for Continue. */
+  function answer(question, value, advance) {
+    var next = {};
+    Object.keys(answers).forEach(function (k) { next[k] = answers[k]; });
+    next[question.id] = value;
+    answers = next;
+    if (advance) {
+      var upcoming = E.visibleQuestions(config.questions, answers);
+      var at = upcoming.findIndex(function (q) { return q.id === question.id; });
+      shouldPush = true;
+      cursor = at >= 0 && at + 1 < upcoming.length ? upcoming[at + 1].id : E.RESULT;
+    }
+    update();
+  }
+  function nextFrom(vis, index) {
+    if (index < 0) return;
+    go(index + 1 < vis.length ? vis[index + 1].id : E.RESULT);
+  }
+  function back() {
+    var vis = visible();
+    if (phase() === 'result') { go(vis.length ? vis[vis.length - 1].id : null); return; }
+    var q = currentQuestion(vis);
+    var index = q ? vis.indexOf(q) : -1;
+    go(index <= 0 ? null : vis[index - 1].id);
+  }
+
+  /* ── Question screen (QuestionView, OptionRow, TickStrip) ── */
+  var keyHandler = null;
+  function renderQuestion(vis, question) {
+    var index = vis.indexOf(question);
+    var options = E.resolveOptions(config, question);
+    var multi = question.type === 'multi';
+    var value = answers[question.id];
+    var selected = multi ? (Array.isArray(value) ? value.map(String) : []) : null;
+    var done = vis.filter(function (q) { return E.isAnswered(q, answers); }).length;
+
+    var progress = el('div', { 'class': 'pq-progress', 'aria-hidden': 'true' });
+    vis.forEach(function (q, i) {
+      progress.appendChild(el('span', { 'class': i === index ? 'current' : E.isAnswered(q, answers) ? 'done' : '' }));
+    });
+
+    var headingId = 'pq-prompt-' + question.id;
+    var group = el('div', { 'class': 'pq-options', role: multi ? 'group' : 'radiogroup', 'aria-labelledby': headingId });
+    var buttons = [];
+    function isSelected(v) {
+      return multi ? selected.indexOf(String(v)) >= 0 : value !== undefined && String(value) === String(v);
+    }
+    function choose(v) {
+      if (!multi) { answer(question, v, true); return; }
+      var set = selected.slice();
+      var key = String(v);
+      var at = set.indexOf(key);
+      if (at >= 0) set.splice(at, 1); else set.push(key);
+      answer(question, set, false);
+    }
+    options.forEach(function (option, i) {
+      var on = isSelected(option.value);
+      var b = el('button', {
+        type: 'button', 'class': 'pq-option', role: multi ? 'checkbox' : 'radio',
+        'aria-checked': on ? 'true' : 'false',
+        tabindex: multi || on || (i === 0 && !options.some(function (o) { return isSelected(o.value); })) ? '0' : '-1',
+        on: { click: function () { choose(option.value); } }
+      }, [
+        el('span', { 'class': 'pq-key', 'aria-hidden': 'true', text: String(i + 1) }),
+        el('span', { 'class': 'pq-label', text: L(option.label) })
+      ]);
+      buttons.push(b);
+      group.appendChild(b);
+    });
+
+    var nav = el('div', { 'class': 'pq-nav' }, [
+      el('button', { type: 'button', 'class': 'btn-text btn-text-back pq-quiet', text: t('back'), on: { click: back } }),
+      multi ? el('button', { type: 'button', 'class': 'btn-primary', text: t('continue'), on: { click: function () { nextFrom(visible(), visible().indexOf(question)); } } }) : null,
+      el('p', { 'class': 'pq-hint', text: multi ? t('multiHint') : t('keyboardHint') })
+    ]);
+
+    qScreen.textContent = '';
+    qScreen.appendChild(progress);
+    qScreen.appendChild(el('div', { 'class': 'pq-meta' }, [
+      el('p', { 'class': 'eyebrow', text: t(question.construct) }),
+      el('p', { 'class': 'data pq-count', text: (index + 1) + ' ' + t('of') + ' ' + vis.length + ' · ' + done + ' ✓' })
+    ]));
+    qScreen.appendChild(el('h2', { id: headingId, 'class': 'display-md pq-prompt', text: L(question.prompt) }));
+    qScreen.appendChild(group);
+    qScreen.appendChild(nav);
+
+    var target = multi ? buttons[0] : buttons.find(function (b) { return b.getAttribute('aria-checked') === 'true'; });
+    (target || buttons[0]).focus({ preventScroll: true });
+
+    keyHandler = function (event) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      var active = document.activeElement;
+      if (active && active !== document.body && !qScreen.contains(active)) return;
+      var digit = Number(event.key);
+      if (Number.isInteger(digit) && digit >= 1 && digit <= options.length) {
+        event.preventDefault();
+        choose(options[digit - 1].value);
+        return;
+      }
+      var focusIndex = buttons.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        var down = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+        var at = down ? Math.min(options.length - 1, Math.max(0, focusIndex) + 1) : Math.max(0, Math.max(0, focusIndex) - 1);
+        buttons[at].focus();
+        if (!multi) choose(options[at].value);
+        return;
+      }
+      if (event.key === 'Enter' && multi && !(active && active.classList.contains('pq-option'))) {
+        event.preventDefault();
+        nextFrom(visible(), visible().indexOf(question));
+        return;
+      }
+      if (event.key === 'Backspace') { event.preventDefault(); back(); }
+    };
+  }
+  document.addEventListener('keydown', function (event) {
+    if (phase() === 'question' && keyHandler) keyHandler(event);
+  });
+
+  /* ── Quadrant plot (QuadrantPlot) ── */
+  var VIEW = { w: 700, h: 470 };
+  var PLOT = { x: 70, y: 26, size: 380 };
+  var RIGHT = PLOT.x + PLOT.size, BOTTOM = PLOT.y + PLOT.size;
+  var MID_X = PLOT.x + PLOT.size / 2, MID_Y = PLOT.y + PLOT.size / 2;
+  var CELLS = [
+    { id: 'Q2', x: PLOT.x, y: PLOT.y, anchor: 'start', labelX: PLOT.x + 16, nameY: PLOT.y + 30 },
+    { id: 'Q4', x: MID_X, y: PLOT.y, anchor: 'end', labelX: RIGHT - 16, nameY: PLOT.y + 30 },
+    { id: 'Q1', x: PLOT.x, y: MID_Y, anchor: 'start', labelX: PLOT.x + 16, nameY: BOTTOM - 34 },
+    { id: 'Q3', x: MID_X, y: MID_Y, anchor: 'end', labelX: RIGHT - 16, nameY: BOTTOM - 34 }
+  ];
+  function plot(result, archetype) {
+    var s = svg('svg', { viewBox: '0 0 ' + VIEW.w + ' ' + VIEW.h, 'class': 'pq-plot', role: 'img',
+      'aria-label': L(archetype.name) + '. ' + L(archetype.line) });
+    CELLS.forEach(function (c) {
+      s.appendChild(svg('rect', { x: c.x, y: c.y, width: PLOT.size / 2, height: PLOT.size / 2,
+        'class': 'pq-shade s' + result.quadrantScores[c.id] }));
+    });
+    [1, 3].forEach(function (i) {
+      var p = PLOT.size / 4 * i;
+      s.appendChild(svg('line', { x1: PLOT.x + p, y1: PLOT.y, x2: PLOT.x + p, y2: BOTTOM, 'class': 'pq-grid' }));
+      s.appendChild(svg('line', { x1: PLOT.x, y1: PLOT.y + p, x2: RIGHT, y2: PLOT.y + p, 'class': 'pq-grid' }));
+    });
+    s.appendChild(svg('line', { x1: MID_X, y1: PLOT.y, x2: MID_X, y2: BOTTOM, 'class': 'pq-frame' }));
+    s.appendChild(svg('line', { x1: PLOT.x, y1: MID_Y, x2: RIGHT, y2: MID_Y, 'class': 'pq-frame' }));
+    s.appendChild(svg('rect', { x: PLOT.x, y: PLOT.y, width: PLOT.size, height: PLOT.size, 'class': 'pq-frame' }));
+    CELLS.forEach(function (c) {
+      s.appendChild(svg('text', { x: c.labelX, y: c.nameY, 'text-anchor': c.anchor, 'class': 'pq-qname' }, L(config.quadrants[c.id].name)));
+      s.appendChild(svg('text', { x: c.labelX, y: c.nameY + 19, 'text-anchor': c.anchor, 'class': 'pq-qscore' }, result.quadrantScores[c.id] + ' / 3'));
+    });
+    s.appendChild(svg('text', { transform: 'translate(22 ' + MID_Y + ') rotate(-90)', 'text-anchor': 'middle', 'class': 'pq-axis' }, L(config.axes.fidelity)));
+    s.appendChild(svg('text', { x: MID_X, y: VIEW.h - 12, 'text-anchor': 'middle', 'class': 'pq-axis' }, L(config.axes.technical)));
+    s.appendChild(svg('text', { x: 44, y: BOTTOM, 'text-anchor': 'end', 'class': 'pq-tick' }, L(config.axes.low)));
+    s.appendChild(svg('text', { x: 44, y: PLOT.y + 10, 'text-anchor': 'end', 'class': 'pq-tick' }, L(config.axes.high)));
+    s.appendChild(svg('text', { x: PLOT.x, y: BOTTOM + 22, 'text-anchor': 'start', 'class': 'pq-tick' }, L(config.axes.low)));
+    s.appendChild(svg('text', { x: RIGHT, y: BOTTOM + 22, 'text-anchor': 'end', 'class': 'pq-tick' }, L(config.axes.high)));
+
+    var p = result.plot;
+    if (!p.defined) {
+      s.appendChild(svg('text', { x: MID_X, y: MID_Y, 'text-anchor': 'middle', 'class': 'pq-axis' }, t('noPosition')));
+      return s;
+    }
+    var mx = PLOT.x + p.x * PLOT.size, my = BOTTOM - p.y * PLOT.size, r = 10 + p.weight * 9;
+    var labelY = Math.min(BOTTOM - 8, Math.max(PLOT.y + 14, my - 30));
+    s.appendChild(svg('line', { x1: PLOT.x, y1: my, x2: mx, y2: my, 'class': 'pq-cross' }));
+    s.appendChild(svg('line', { x1: mx, y1: BOTTOM, x2: mx, y2: my, 'class': 'pq-cross' }));
+    s.appendChild(svg('path', { d: 'M ' + (mx + r + 4) + ' ' + my + ' L ' + (RIGHT + 18) + ' ' + labelY + ' L ' + (RIGHT + 34) + ' ' + labelY, 'class': 'pq-leader' }));
+    s.appendChild(svg('circle', { cx: mx, cy: my, r: r, 'class': 'pq-ring' }));
+    s.appendChild(svg('line', { x1: mx - r, y1: my, x2: mx + r, y2: my, 'class': 'pq-hair' }));
+    s.appendChild(svg('line', { x1: mx, y1: my - r, x2: mx, y2: my + r, 'class': 'pq-hair' }));
+    s.appendChild(svg('circle', { cx: mx, cy: my, r: 3, 'class': 'pq-dot' }));
+    s.appendChild(svg('text', { x: RIGHT + 40, y: labelY + 5, 'class': 'pq-name' }, L(archetype.name)));
+    return s;
+  }
+
+  /* ── Result screen (ResultView, DimensionLine) ── */
+  function renderResult(result) {
+    var archetype = E.resolveArchetype(config, result.archetypeKey);
+    var band = config.scoring.bands.find(function (b) { return b.id === result.band; });
+    var status = el('p', { 'class': 'pq-status', role: 'status' });
+    var dl = el('button', { type: 'button', 'class': 'btn-primary', text: t('downloadCard') });
+    dl.addEventListener('click', function () {
+      dl.disabled = true;
+      dl.textContent = t('downloadingCard');
+      status.textContent = '';
+      renderCard(result).then(function (blob) {
+        saveBlob(blob, 'previsualization-maturity-' + result.archetypeKey + '-' + result.level + '.png');
+      }).catch(function () {
+        status.textContent = t('cardFailed');
+      }).then(function () {
+        dl.disabled = false;
+        dl.textContent = t('downloadCard');
+      });
+    });
+
+    var dims = el('div', { 'class': 'pq-dims' });
+    E.CONSTRUCTS.forEach(function (key) {
+      var pct = Math.round(result.scores[key]);
+      var bar = el('span', { 'class': 'pq-bar', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + pct + '%' })]);
+      dims.appendChild(el('div', { 'class': 'pq-dim' + (key === result.gap ? ' gap' : '') }, [
+        el('span', { 'class': 'pq-dim-name', text: t(key) }), bar,
+        el('span', { 'class': 'pq-dim-val', text: pct + '%' })
+      ]));
+    });
+
+    var heading = el('h2', { 'class': 'eyebrow', tabindex: '-1', id: 'pq-result-heading', text: t('resultHeading') });
+    var nm = result.nextMove.quadrant;
+    var nextP = el('p', null, [el('strong', { text: L(config.quadrants[nm].name) + '. ' })]);
+    nextP.appendChild(document.createTextNode(L(config.result.nextMove[nm])));
+
+    rScreen.textContent = '';
+    [
+      heading,
+      el('p', { 'class': 'display-md', text: L(archetype.name) }),
+      plot(result, archetype),
+      el('p', { 'class': 'pq-line', text: L(archetype.line) }),
+      el('hr', { 'class': 'pq-rule' }),
+      el('div', { 'class': 'pq-level' }, [
+        el('span', { 'class': 'pq-level-num', text: ('0' + result.level).slice(-2) }),
+        el('span', { 'class': 'data pq-count', text: t('level') }),
+        el('span', { 'class': 'pq-level-band', text: band ? L(band.name) : '' })
+      ]),
+      el('hr', { 'class': 'pq-rule' }),
+      dims,
+      el('hr', { 'class': 'pq-rule' }),
+      el('section', { 'class': 'pq-block' }, [
+        el('h3', { 'class': 'eyebrow', text: t('holdingBack') }),
+        el('p', { text: L(config.result.gap[result.gap]) })
+      ]),
+      el('section', { 'class': 'pq-block' }, [el('h3', { 'class': 'eyebrow', text: t('nextMove') }), nextP]),
+      el('hr', { 'class': 'pq-rule' }),
+      el('p', { 'class': 'pq-principle', text: L(config.result.principle[result.band]) }),
+      el('hr', { 'class': 'pq-rule' }),
+      el('div', { 'class': 'pq-actions' }, [
+        dl,
+        el('button', { type: 'button', 'class': 'btn-text btn-text-back pq-quiet', text: t('back'), on: { click: back } }),
+        el('button', { type: 'button', 'class': 'pq-quiet', text: t('startOver'), on: { click: restart } })
+      ]),
+      status,
+      el('p', { 'class': 'pq-status', text: t('shareNote') })
+    ].forEach(function (n) { rScreen.appendChild(n); });
+    heading.focus({ preventScroll: true });
+  }
+
+  /* ── Result card: a 1200×630 PNG drawn in the browser (resultCard.ts).
+     Colours and faces are read from the base.css tokens, the logo from this site. ── */
+  function token(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function ensureFonts(body, display) {
+    if (!document.fonts) return Promise.resolve();
+    return Promise.all([
+      document.fonts.load('400 24px ' + body), document.fonts.load('700 46px ' + display),
+      document.fonts.load('400 128px ' + display), document.fonts.load('400 22px ' + display)
+    ]).then(function () { return document.fonts.ready; });
+  }
+  function loadMark(colour) {
+    var src = document.querySelector('.nav-logo-mark');
+    if (!src) return Promise.resolve(null);
+    return fetch(src.getAttribute('src')).then(function (r) { return r.ok ? r.text() : null; }).then(function (text) {
+      if (!text) return null;
+      var box = /viewBox="([\d.\s-]+)"/.exec(text);
+      if (!box) return null;
+      var dims = box[1].trim().split(/\s+/).map(Number);
+      /* The mark is drawn dark for the light nav; the card is dark, so it is recoloured. */
+      var sized = text.replace(/<svg([^>]*)>/, function (tag) {
+        return tag.replace(/\s(width|height)="[^"]*"/g, '').replace('<svg', '<svg width="' + dims[2] + '" height="' + dims[3] + '"');
+      }).replace(/fill:\s*rgb\([^)]*\)/g, 'fill:' + colour);
+      var url = URL.createObjectURL(new Blob([sized], { type: 'image/svg+xml' }));
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    }).catch(function () { return null; });
+  }
+  function wrap(ctx, text, maxWidth) {
+    var lines = [], line = '';
+    text.split(' ').forEach(function (word) {
+      var candidate = line ? line + ' ' + word : word;
+      if (ctx.measureText(candidate).width > maxWidth && line) { lines.push(line); line = word; } else line = candidate;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function renderCard(result) {
+    var C = {
+      paper: token('--bg'), ink: token('--text'), soft: token('--text-muted'), line: token('--border'),
+      frame: token('--text-subtle'), mark: token('--accent'), shade: token('--blue-500')
+    };
+    var BODY = token('--font-body'), DISPLAY = token('--font-display');
+    return ensureFonts(BODY, DISPLAY).then(function () { return loadMark(C.ink); }).then(function (mark) {
+      var W = 1200, H = 630;
+      var canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas is unavailable');
+      var archetype = E.resolveArchetype(config, result.archetypeKey);
+      var band = config.scoring.bands.find(function (b) { return b.id === result.band; });
+
+      ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(32.5, 32.5, W - 65, H - 65);
+      var left = 76;
+      if (mark) ctx.drawImage(mark, left, 68, (mark.width / mark.height) * 30, 30);
+
+      ctx.fillStyle = C.soft; ctx.font = '400 20px ' + BODY;
+      ctx.fillText(L(config.meta.title), left, 148);
+      ctx.fillStyle = C.ink; ctx.font = '400 128px ' + DISPLAY;
+      var level = ('0' + result.level).slice(-2);
+      ctx.fillText(level, left, 262);
+      var levelWidth = ctx.measureText(level).width;
+      ctx.fillStyle = C.mark; ctx.font = '700 26px ' + DISPLAY;
+      ctx.fillText(band ? L(band.name) : '', left + levelWidth + 28, 262);
+      ctx.fillStyle = C.ink; ctx.font = '700 40px ' + DISPLAY;
+      ctx.fillText(L(archetype.name), left, 336);
+      ctx.font = '400 22px ' + BODY; ctx.fillStyle = C.soft;
+      wrap(ctx, L(archetype.line), 540).forEach(function (line, i) { ctx.fillText(line, left, 376 + i * 30); });
+
+      E.CONSTRUCTS.forEach(function (key, i) {
+        var y = 470 + i * 48, width = 380, value = Math.round(result.scores[key]), run = value / 100 * width;
+        ctx.fillStyle = C.ink; ctx.font = '400 20px ' + BODY; ctx.textAlign = 'left';
+        ctx.fillText(t(key), left, y - 10);
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + width, y); ctx.stroke();
+        ctx.strokeStyle = key === result.gap ? C.mark : C.ink;
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + run, y);
+        ctx.moveTo(left, y - 5); ctx.lineTo(left, y + 5); ctx.moveTo(left + run, y - 5); ctx.lineTo(left + run, y + 5); ctx.stroke();
+        ctx.fillStyle = C.ink; ctx.font = '400 20px ' + DISPLAY; ctx.textAlign = 'right';
+        ctx.fillText(value + '%', left + width + 66, y + 7);
+        ctx.textAlign = 'left';
+      });
+
+      /* The plot */
+      var x = 700, y = 128, size = 372, half = size / 2;
+      [['Q2', x, y], ['Q4', x + half, y], ['Q1', x, y + half], ['Q3', x + half, y + half]].forEach(function (c) {
+        ctx.globalAlpha = [0, 0.3, 0.6, 1][result.quadrantScores[c[0]]] || 0;
+        ctx.fillStyle = C.shade; ctx.fillRect(c[1], c[2], half, half);
+      });
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+      for (var i = 1; i < 4; i += 1) {
+        ctx.beginPath();
+        ctx.moveTo(x + size / 4 * i, y); ctx.lineTo(x + size / 4 * i, y + size);
+        ctx.moveTo(x, y + size / 4 * i); ctx.lineTo(x + size, y + size / 4 * i);
+        ctx.stroke();
+      }
+      ctx.font = '400 15px ' + BODY; ctx.fillStyle = C.ink;
+      [['Q2', x + 12, y + 24, 'left'], ['Q4', x + size - 12, y + 24, 'right'],
+       ['Q1', x + 12, y + size - 14, 'left'], ['Q3', x + size - 12, y + size - 14, 'right']].forEach(function (c) {
+        ctx.textAlign = c[3]; ctx.fillText(L(config.quadrants[c[0]].name), c[1], c[2]);
+      });
+      ctx.textAlign = 'left';
+      ctx.strokeStyle = C.frame;
+      ctx.beginPath(); ctx.moveTo(x + half, y); ctx.lineTo(x + half, y + size); ctx.moveTo(x, y + half); ctx.lineTo(x + size, y + half); ctx.stroke();
+      ctx.strokeRect(x, y, size, size);
+
+      if (result.plot.defined) {
+        var mx = x + result.plot.x * size, my = y + size - result.plot.y * size, r = 9 + result.plot.weight * 8;
+        ctx.strokeStyle = C.soft; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(x, my); ctx.lineTo(mx, my); ctx.moveTo(mx, y + size); ctx.lineTo(mx, my); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(mx, my, r, 0, Math.PI * 2); ctx.fillStyle = C.paper; ctx.fill();
+        ctx.strokeStyle = C.mark; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(mx - r, my); ctx.lineTo(mx + r, my); ctx.moveTo(mx, my - r); ctx.lineTo(mx, my + r); ctx.stroke();
+        ctx.beginPath(); ctx.arc(mx, my, 4, 0, Math.PI * 2); ctx.fillStyle = C.mark; ctx.fill();
+      }
+      ctx.fillStyle = C.soft; ctx.font = '400 18px ' + DISPLAY;
+      ctx.fillText('lumenandpixel.com', 700, 552);
+
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('Could not encode the card')); }, 'image/png');
+      });
+    });
+  }
+  function saveBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+  }
+
+  /* ── Render whichever screen the state points at ── */
+  function update() {
+    var vis = visible();
+    var ph = phase();
+    var q = currentQuestion(vis);
+    if (ph === 'question' && !q) { cursor = null; ph = 'intro'; }
+    sync();
+    var changed = ph !== lastPhase;
+    lastPhase = ph;
+    intro.hidden = ph !== 'intro';
+    qScreen.hidden = ph !== 'question';
+    rScreen.hidden = ph !== 'result';
+    keyHandler = null;
+    if (ph === 'intro') {
+      var resuming = vis.some(function (x) { return E.isAnswered(x, answers); });
+      startBtn.textContent = resuming ? t('resume') : t('start');
+      restartBtn.hidden = !resuming;
+      startRow.hidden = false;
+      if (changed) startBtn.focus({ preventScroll: true });
+    } else if (ph === 'question') {
+      renderQuestion(vis, q);
+    } else {
+      renderResult(E.computeResult(config, answers));
+    }
+    if (changed || ph === 'question') window.scrollTo(0, 0);
+  }
+  lastPhase = 'intro';
+  update();
+})();
+</script>
+</body>
+</html>
