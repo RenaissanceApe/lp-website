@@ -1,5 +1,5 @@
-# Site checks. Nothing here touches the published site — GitHub Pages deploys
-# from main independently of this workflow.
+# Site checks. Nothing here touches the published site: publishing is
+# deploy.yml's job (inactive until the cutover).
 #
 # Since the Astro migration the checks read the built site: this workflow builds
 # it into dist/ first. What each check protects is documented in
@@ -23,9 +23,12 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
+      # On a pull request, check out the PR's head rather than GitHub's
+      # trial merge, so the build and the compare's merge base match.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -44,13 +47,24 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
 
       # Every converted page must come out identical to the static page it
-      # replaces. The reference is where this branch last met main (the
-      # merge base), so a later change on main shows up as "behind main" in a
-      # sync, not as a red check here. Needs the full history (fetch-depth 0).
-      - name: Compare the build with the static site
+      # replaces. The reference is where this branch (or, on a pull request,
+      # the PR's head) last met main: the merge base. A later change on main
+      # then shows up in the second, advisory step as "behind main", not as a
+      # red check; the sync routine in _docs/ASTRO.md brings it in. Needs the
+      # full history (fetch-depth 0).
+      - name: Compare the build with the static site (merge base with main)
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           git fetch --no-tags origin main
-          node _tools/compare-build.mjs --no-build --ref "$(git merge-base HEAD FETCH_HEAD)"
+          base="$(git merge-base "$HEAD_SHA" FETCH_HEAD)"
+          echo "Comparing dist/ with main at its merge base: $base"
+          node _tools/compare-build.mjs --no-build --ref "$base"
+
+      - name: Compare the build with main's tip (advisory)
+        run: |
+          node _tools/compare-build.mjs --no-build --ref FETCH_HEAD \
+            || echo "::warning::dist/ differs from main's tip: main has moved on since the last sync. Merge origin/main (_docs/ASTRO.md, 'Keeping astro up to date with main')."
 
       - name: Install dev tooling
         working-directory: _tools
@@ -92,3 +106,25 @@ jobs:
 
       - name: Run site checks on dist/
         run: node _tools/check.mjs
+
+      # The Previz tool's own unit tests, run against the site's port of it
+      # (_tools/previz-port-test.mjs). The tool lives in a private repository,
+      # RenaissanceApe/MarurityQuadrant, which this workflow's own token cannot
+      # read. With a repository secret PREVIZ_TOOL_TOKEN (a fine-grained token
+      # with read-only Contents on that one repository, added by the owner) it
+      # runs; without it, the step says so and skips. It never fails for a
+      # missing token, only for a failing test.
+      - name: Previz port test (if the tool repository can be read)
+        env:
+          PREVIZ_TOOL_TOKEN: ${{ secrets.PREVIZ_TOOL_TOKEN }}
+        run: |
+          if [ -z "$PREVIZ_TOOL_TOKEN" ]; then
+            echo "::notice::Previz port test skipped: no PREVIZ_TOOL_TOKEN secret to read RenaissanceApe/MarurityQuadrant. Run it locally: node _tools/previz-port-test.mjs <path to the tool checkout>."
+            exit 0
+          fi
+          if ! GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 \
+              "https://x-access-token:${PREVIZ_TOOL_TOKEN}@github.com/RenaissanceApe/MarurityQuadrant.git" "$RUNNER_TEMP/tool"; then
+            echo "::notice::Previz port test skipped: PREVIZ_TOOL_TOKEN could not clone RenaissanceApe/MarurityQuadrant."
+            exit 0
+          fi
+          node _tools/previz-port-test.mjs "$RUNNER_TEMP/tool"
