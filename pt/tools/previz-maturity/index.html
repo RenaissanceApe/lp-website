@@ -94,6 +94,8 @@
   .pq-plot .pq-axis { font-size: 14px; }
   .pq-plot .pq-tick { font-size: 12px; }
   .pq-plot .pq-name { fill: var(--text); font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .pq-plot .pq-empty { fill: var(--text); font-size: 16px; }
+  .pq-plot .pq-empty-bg { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
   .pq-plot .pq-shade { fill: var(--blue-500); fill-opacity: 0; }
   .pq-plot .pq-shade.s1 { fill-opacity: 0.3; }
   .pq-plot .pq-shade.s2 { fill-opacity: 0.6; }
@@ -138,6 +140,7 @@
     .pq-plot .pq-qscore { font-size: 18px; }
     .pq-plot .pq-axis { font-size: 19px; }
     .pq-plot .pq-tick { font-size: 17px; }
+    .pq-plot .pq-empty { font-size: 19px; }
     .pq-actions .btn-primary { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { .pq-screen { animation: none; } }
@@ -791,7 +794,19 @@ window.PQEngine = (function () {
 
     var p = result.plot;
     if (!p.defined) {
-      s.appendChild(svg('text', { x: MID_X, y: MID_Y, 'text-anchor': 'middle', 'class': 'pq-axis' }, t('noPosition')));
+      /* Wrapped inside the box, on a panel the grid does not cross. */
+      var words = t('noPosition').split(' '), lines = [], line = '';
+      words.forEach(function (w) {
+        if (line && (line + ' ' + w).length > 26) { lines.push(line); line = w; } else line = line ? line + ' ' + w : w;
+      });
+      if (line) lines.push(line);
+      var lh = narrow ? 26 : 22, panelH = lines.length * lh + 28;
+      s.appendChild(svg('rect', { x: PLOT.x + 24, y: MID_Y - panelH / 2, width: PLOT.size - 48, height: panelH, 'class': 'pq-empty-bg' }));
+      var txt = svg('text', { 'text-anchor': 'middle', 'class': 'pq-empty' });
+      lines.forEach(function (l, i) {
+        txt.appendChild(svg('tspan', { x: MID_X, y: MID_Y - (lines.length - 1) * lh / 2 + i * lh + 5 }, l));
+      });
+      s.appendChild(txt);
       return s;
     }
     var mx = PLOT.x + p.x * PLOT.size, my = BOTTOM - p.y * PLOT.size, r = 10 + p.weight * 9;
