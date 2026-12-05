@@ -12,7 +12,9 @@ plain static files in `dist/`: no adapter, no server code, no client-side framew
 integrations, so it can move to Cloudflare Workers Static Assets (#5) as it is.
 
 Steps: **AS1** the foundation and the home page (this document's first version) → **AS2–AS4**
-the other pages, following the recipe below → **AS5** CLAUDE.md, README and the cutover.
+the other pages, following the recipe below → **AS5** the sync with `main`, CI, the post-cutover
+`CLAUDE.md` and `README.md`, the cutover runbook and the questions to settle at the cutover. All
+built: every page is converted. What is left is the cutover itself ("Cutover runbook").
 
 ## How the project is laid out
 
@@ -40,7 +42,7 @@ so converting a page always ends by deleting its `public/` copy.
 
 The Markdown files at the root (`CLAUDE.md`, `CHANGELOG.md`, `DESIGN.md`, `INTAKE.md`,
 `README.md`) are not in `dist/`. GitHub Pages publishes them today; after the cutover they are no
-longer public (see "Cutover").
+longer public (see "Cutover runbook" and "Decide at cutover", question 1).
 
 ## Commands
 
@@ -70,8 +72,14 @@ unchanged (it uses its own fixtures). `extract-base-css.mjs --check` also reads 
 rewrite mode refuses to run there (edit `public/base.css` by hand). `og.mjs`, `grain.mjs` and
 `patch.mjs` write into `public/images/`.
 
-CI (`.github/workflows/checks.yml`) runs `npm ci`, `npm run build`, the compare (against the point
-where the branch last met `main`), the self-test and the 7 checks on `dist/`.
+CI (`.github/workflows/checks.yml`) runs on every push and pull request: `npm ci`,
+`npm run build`, the compare against the **merge base with `main`** (on a pull request, of the
+PR's head; any difference fails the step), the same compare against `main`'s tip as a **warning
+only** (it says when `main` has moved on and a sync is due), the self-test, the 7 checks on
+`dist/`, and the Previz port test. The port test needs the private tool repository
+`RenaissanceApe/MarurityQuadrant`: with a repository secret `PREVIZ_TOOL_TOKEN` (a fine-grained
+token, read-only Contents on that one repository, set by the owner) it runs; without it the step
+prints a notice and skips. Locally: `node _tools/previz-port-test.mjs <path to the tool checkout>`.
 
 ### What compare-build calls "identical"
 
@@ -167,13 +175,69 @@ Forms are copied as they are in `<main>`: same `action`, field names, honeypot a
 their own copy. A release that changes `base.css`, `site.css`, `site.js` or `fonts.css` sets both;
 `html-structure` fails while they differ.
 
-### Keeping `astro` up to date with `main`
+### Keeping `astro` up to date with `main` (the sync routine)
 
-Merge `origin/main` into `astro` (never the other way, before the cutover). A change on `main` to
-a page that is still in `public/` arrives as a rename and merges cleanly. A change on `main` to a
-page already converted arrives as a conflict ("modified on main, deleted on astro"): take the
-change into the `.astro` file (or into `src/i18n/` for nav and footer text), delete the `.html`
-again, and run the compare against `origin/main` until it says *identical*.
+Until the cutover, `main` keeps changing and `astro` follows it. **Merge, never rebase**, and
+always in this direction (`main` into a branch cut from `astro`; never `astro` into `main` before
+the cutover). The Dispatcher runs this after anything lands on `main`, and once more right before
+the cutover PR; CI's advisory step ("differs from main's tip") says when one is due.
+
+```bash
+git fetch origin main astro
+git checkout -b claude/astro-sync-<date> origin/astro
+git merge --no-ff origin/main          # resolve as below, then commit
+npm ci && npm run build
+node _tools/compare-build.mjs          # against origin/main: every page "identical"
+(cd _tools && npm ci && CHROMIUM_PATH=/opt/pw-browsers/chromium node check.mjs && node selftest.mjs)
+node _tools/previz-port-test.mjs ../marurityquadrant   # if the tool checkout is at hand
+git push -u origin claude/astro-sync-<date>            # the Dispatcher merges it into astro
+```
+
+What a change on `main` looks like when it arrives, and what to do with it:
+
+| On `main` | Arrives as | Do |
+|---|---|---|
+| Docs only (`CHANGELOG.md`, `_docs/`, `INTAKE.md`) | a clean merge | nothing; but if it touches `CLAUDE.md` or `README.md`, carry the same change into the post-cutover text in the same files (they are already the Astro versions here) |
+| A change to a converted page (`about.html`, `pt/index.html` …) | a conflict: "modified on main, deleted on astro" | take the change into the `.astro` file (its `<main>`, its `style` slot, its props), or into `src/i18n/<lang>.json` for nav and footer text, or into the component that renders it; then `git rm` the `.html` again |
+| A change to `base.css`, `site.css`, `site.js`, `fonts.css`, `sitemap.xml`, `robots.txt`, `images/` | a rename into `public/`, usually clean | check it landed in `public/`; if the release bumps `?v=`, set `VERSION` in `src/lib/site.mjs` to match, or `html-structure` fails |
+| A **new page** (`work/index.html`) | a new file at the root, which Astro ignores: the compare says **missing** | quickest: `git mv` it into `public/` at the same path (compare: *not converted yet*, same bytes); better: convert it with the recipe above |
+| A change to `.github/workflows/checks.yml` | a conflict or a silent merge | keep `astro`'s build and compare steps and add `main`'s new step after them |
+| A new folder at the root that is not part of the site (`_intake/`) | a clean merge | nothing: Astro publishes only `src/` and `public/`, so it is never in `dist/` |
+
+Run the compare until every page says *identical*, `0 missing`, and `62/62 other files present`
+(the number grows with `main`). A difference that has no effect in a browser and cannot be removed
+goes into "Decide at cutover" with its reason.
+
+#### The held PRs, and how each ports
+
+These are open into `main` and will land before the cutover. Each is ported by the sync above;
+what is specific to each:
+
+- **#106, the Academy interest form on Resources.** On `main` it changes the Academy card in
+  `resources.html` (all five languages), the page `<style>`, `legal.html`, `pt/legal.html` and
+  `INTAKE.md`. Port: the card's markup and text go into **`src/components/AcademyCard.astro`**
+  (one place for five languages: the form for EN and PT, the `.no-form` link for DE, FR and ES,
+  the text per language in `TEXT`); the new `.academy-*` rules and the removed `.coming-soon`
+  rule go into the `style` slot of `src/pages/resources.astro` and of each
+  `src/pages/<lang>/resources.astro` (the same CSS in all five, or `parity` fails); the legal
+  text into `src/pages/legal.astro` and `src/pages/pt/legal.astro`. `INTAKE.md` merges as it is.
+  Then compare the five `resources.html` and the two `legal.html` pages with `--page`.
+- **#83, the form front door.** On `main` it adds `_intake/` (a Cloudflare Worker),
+  `.github/workflows/intake-deploy.yml`, a step "Test the intake Worker" in `checks.yml`, and
+  changes the forms' `action` to `https://www.lumenandpixel.com/intake` on `index.html`,
+  `about.html` and their PT copies, the legal text in EN and PT, `INTAKE.md`, `CLAUDE.md` and
+  `README.md`. Port: the four `action`s in `src/pages/index.astro`, `src/pages/about.astro`,
+  `src/pages/pt/index.astro`, `src/pages/pt/about.astro` (and in `AcademyCard.astro` if #106
+  landed first with the old address); the legal text in the two `legal.astro` pages; the test
+  step appended to `checks.yml` after the checks; `_intake/` and `intake-deploy.yml` merge as they
+  are. In `CLAUDE.md` and `README.md`, carry #83's lines (the form front door, the `/intake`
+  row in "Host dependencies") into the Astro versions. A grep catches a missed `action`:
+  `grep -rn "webhook/inbound-lead" src public` must print nothing once #83 is in.
+- **Proof of work (PW1, draft #76, and the PW steps after it).** New pages (`work/`,
+  `pt/work/`, EN and PT) arrive at the root and must be moved or converted (table above); the
+  Work nav entry (PW3) is a new key in `src/i18n/<lang>.json` and one line in
+  `src/layouts/Layout.astro`, never nav markup in a page; `sitemap.xml` lands in `public/`.
+  If case studies become Field Notes entries, they are content-collection files (below).
 
 ## Adding a Field Note
 
@@ -232,37 +296,127 @@ links), both used only by the article template, and the `end` slot (after the fo
 filter script). `compare-build.mjs` treats a page with no `public/` copy as converted, so pages
 made by a dynamic route are compared too.
 
-## Cutover (AS5, after the January launch)
+## Cutover runbook (after the January launch)
 
-On the `astro` branch, when every page says *identical*:
+The cutover turns `main` into the Astro project and makes a GitHub Actions workflow, not Pages'
+own branch build, publish the site. Nothing a visitor sees changes. Who does each step:
+**Dispatcher** (a Claude session), **Owner** (Ricardo; only the owner changes repository settings
+and merges into `main`), **deploy workflow** (`.github/workflows/deploy.yml`).
 
-1. All 7 checks, the self-test and the compare against `origin/main` green; the browser check on
-   every page.
-2. **AS5 updates `CLAUDE.md` and `README.md`** (the "no build" rule, where things live, the
-   commands) and opens the PR `astro` → `main`. The owner reviews it.
-3. **The owner switches GitHub Pages to Actions:** repository Settings → Pages → Build and
-   deployment → Source: **GitHub Actions** (it is "Deploy from a branch" today). This is the
-   owner's setting; no session changes it.
-4. In the same PR, `.github/workflows/deploy.yml` gains a push trigger for `main` (the lines are
-   in its header comment). Until then it runs only by hand and does nothing on Pages.
-5. Merge. The workflow builds `dist/` and publishes it. Check the live site: the home page in five
-   languages, a form page, a Field Notes article, `/404`, and that the custom domain still
-   answers (the domain stays set in Settings → Pages; `CNAME` stays in `public/`, harmless).
-6. If anything is wrong: Settings → Pages → Source back to "Deploy from a branch" puts the old
-   behaviour back only if `main` still has the static files, which it no longer does after the
-   merge. The real rollback is reverting the merge commit (the static files come back) and
-   switching the source back. Decide before merging whether that is the plan.
+### Before the day
 
-What changes for visitors at the cutover: nothing on the pages. Two side effects: GitHub Pages
-stops running Jekyll (nothing on the site relies on it; the `_`-folders were never published
-and still are not), and the root Markdown files (`CLAUDE.md`, `CHANGELOG.md`, …) are no longer
-published.
+1. **Dispatcher: final sync.** Run the sync routine above against the latest `origin/main`,
+   merge it into `astro`. On `astro`: `npm ci && npm run build`, `node _tools/compare-build.mjs`
+   (every page *identical*, `0 differ`, `0 missing`, every other file present), the 7 checks,
+   the self-test, the Previz port test, and the browser check from `CLAUDE.md` on the built site
+   (every page at 375 and 1440 px, the menu open, JavaScript off, zero off-origin requests). CI
+   green on `astro`'s head.
+2. **Dispatcher: settle "Decide at cutover"** (below) with the owner. Each answer that changes
+   output is a small commit on `astro` with its own compare (a deliberate difference is listed in
+   the PR).
+3. **Dispatcher: prepare the cutover commit on `astro`:**
+   - `deploy.yml`: add the push trigger (keep `workflow_dispatch` for re-runs and rollbacks):
+     ```yaml
+     on:
+       push:
+         branches: [main]
+       workflow_dispatch:
+     ```
+     and update its header comment (no longer "NOT ACTIVE").
+   - `CHANGELOG.md`: give the draft "Astro" section its version number and date.
+   - `_docs/ROADMAP.md`: the set built; `_docs/PENDING.md`: the test lines from "After the
+     merge" below.
+4. **Dispatcher: a rollback point.** Push a branch at `main`'s tip as it is just before the
+   merge: `git push origin origin/main:refs/heads/pre-astro`. It holds the last static site, the
+   files Pages served from "Deploy from a branch". Do not delete it until the owner says the
+   cutover is done.
+5. **Dispatcher: open the PR `astro` → `main`** (merge commit, not squash: the history of
+   `astro` stays), every section of the PR template filled in, with the compare summary, the
+   CI link and the owner's steps below. Never merge it.
+
+### On the day
+
+6. **Owner: switch the Pages source and merge, together.** Repository Settings → Pages →
+   Build and deployment → Source: **GitHub Actions** (it is "Deploy from a branch" until then).
+   Then, straight away, merge the PR. GitHub keeps serving the last published site until the
+   first Actions deployment replaces it; check that on the day by loading the home page right
+   after switching. The custom domain stays set in Settings → Pages (`public/CNAME` is harmless
+   and stays).
+7. **Deploy workflow: runs on the merge.** It builds `dist/` from `main` and publishes it (about
+   two minutes). If the run started before the source was switched, failed, or did not start,
+   run it by hand: Actions → deploy → Run workflow → `main`, or
+   ```bash
+   gh api -X POST repos/RenaissanceApe/lp-website/actions/workflows/deploy.yml/dispatches -f ref=main
+   ```
+
+### After the merge: verify live (Dispatcher, then the owner by eye)
+
+```bash
+# Pages now builds from Actions, and the last deploy is green on main's merge commit
+gh api repos/RenaissanceApe/lp-website/pages --jq '{build_type, status, cname, https_enforced}'
+#   → build_type "workflow"
+gh api "repos/RenaissanceApe/lp-website/actions/workflows/deploy.yml/runs?per_page=1" \
+  --jq '.workflow_runs[0] | {status, conclusion, head_sha, html_url}'
+
+# Every page type answers 200
+S=https://www.lumenandpixel.com
+for p in "" pt/ de/ fr/ es/ about.html pt/about.html services.html quiz.html resources.html \
+         legal.html pt/legal.html field-notes/ field-notes/portugal-events.html \
+         tools/previz-maturity/ thank-you.html check-your-inbox.html articles/ pt/field-notes.html \
+         sitemap.xml robots.txt site.webmanifest base.css site.js; do
+  printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "$S/$p")" "/$p"
+done
+
+# A missing page gets the styled 404 with status 404, also two folders deep
+curl -s -o /dev/null -w '%{http_code}\n' "$S/no/such/page.html"       # 404
+curl -s "$S/no/such/page.html" | grep -c '/base.css?v='                # 1
+
+# Proof the Actions build is the one live: the root Markdown files are no longer published
+curl -s -o /dev/null -w '%{http_code}\n' "$S/CLAUDE.md"                # 404 (200 = old site)
+
+# The live HTML is the build: the only difference allowed is anything Cloudflare injects,
+# which must be nothing once #112 is fixed
+npm ci && npm run build
+for p in index.html pt/index.html about.html field-notes/portugal-events.html; do
+  curl -s "$S/${p%index.html}" | diff -q - "dist/$p" >/dev/null && echo "same  $p" || echo "DIFF  $p"
+done
+
+# The forms still post where INTAKE.md says
+curl -s "$S/about.html" "$S/pt/about.html" "$S/" "$S/pt/" | grep -o 'action="[^"]*"' | sort | uniq -c
+# The apex still redirects to www
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://lumenandpixel.com/
+```
+
+Then by eye (the test lines from AS1–AS4): the home page in five languages; the menu on a
+phone; About with `?service=SD#contact-form` lands on the form with "Show Design" chosen
+(don't submit it); the quiz and the Previz tool run to a result; a Field Notes article and the
+hub filter; `/pt/legal.html`; a missing URL two folders deep shows the styled 404. In the
+browser's network panel, no request to another origin (if one shows up from
+`cloudflareinsights.com`, that is #112, the owner's, not the cutover).
+
+### Rollback
+
+- **Fast, minutes, the owner:** Settings → Pages → Source: **Deploy from a branch**, branch
+  `pre-astro`, folder `/ (root)`. Pages builds the old static files with Jekyll, exactly as
+  before the cutover. Nothing on `main` changes.
+- **Then, the Dispatcher:** if the problem is small, fix it forward on `main` (a PR, the owner
+  merges) and switch the source back to GitHub Actions. If not, a PR that reverts the merge
+  (`git revert -m 1 <merge commit>`); after the owner merges it, the source goes back to
+  "Deploy from a branch", `main`, `/ (root)`, and `pre-astro` can go.
+- Switching the source back to "Deploy from a branch" with **`main`** without reverting
+  publishes the Astro source tree as it is (no pages): never do that.
+
+What changes for visitors at the cutover: nothing on the pages. Side effects: GitHub Pages stops
+running Jekyll (nothing on the site relies on it; the `_`-folders and `src/` are never in
+`dist/`, so they stay unpublished without it), and the root Markdown files (`CLAUDE.md`,
+`CHANGELOG.md`, …) are no longer published.
 
 ## Later: Cloudflare Workers Static Assets (#5)
 
-`dist/` is already what Workers Static Assets serves. When the owner decides on #5:
+`dist/` is already what Workers Static Assets serves. When the owner decides on #5 (a later step,
+its own PR, never part of the cutover):
 
-1. A `wrangler.jsonc` at the root, with no Worker script, only assets:
+1. **The config**, `wrangler.jsonc` at the root, assets only:
    ```jsonc
    {
      "name": "lumenandpixel",
@@ -274,11 +428,105 @@ published.
      }
    }
    ```
-   `html_handling: "none"` serves `/about.html` at exactly that URL. The default
-   (`auto-trailing-slash`) redirects `/about.html` to `/about`, which changes every URL; GitHub
-   Pages today serves both. Which one to keep is an owner decision at that step. Check the option
-   names against Cloudflare's documentation then; they may have changed since this was written.
-2. Deploy from CI with `wrangler deploy` (a Cloudflare API token as a repository secret, set by
-   the owner) after `npm run build`, in place of the Pages job.
-3. DNS moves to Cloudflare: the owner's job, never a session's (CLAUDE.md: never touch DNS).
-4. `legal.html` and `pt/legal.html` name the host; they change in the same PR (see #77).
+   - `html_handling: "none"` keeps `/about.html` at exactly that URL. The default
+     (`auto-trailing-slash`) answers `/about.html` with a 307 to `/about`, which changes every URL
+     the site has published. GitHub Pages today serves both.
+   - **Check before relying on it:** Cloudflare's table for `"none"` (read 5 Dec 2026) says
+     `/folder/index.html` is served but `/folder/` "depends on `not_found_handling`", and does
+     not list `/`. The site's own links use directory URLs (`/pt/`, `/field-notes/`,
+     `/tools/previz-maturity/`), so `"none"` on its own may turn those into 404s. On a
+     `workers.dev` preview, before any DNS change, request `/`, `/pt/`, `/field-notes/`,
+     `/about.html`, `/about` and a missing page. If the directory URLs fail, the fix is a few
+     lines of Worker code that serve `<path>index.html` for a path ending in `/`
+     (`run_worker_first` for those paths, fetching from the assets binding), or accepting
+     `auto-trailing-slash` and its redirects. That choice is the owner's at that step.
+   - `not_found_handling: "404-page"` answers a missing path with the nearest `404.html` and
+     status 404, as GitHub Pages does.
+   - The redirect stubs (`articles/`, `pt/field-notes.html`) can become real 301s in a
+     `public/_redirects` file then; until they do, they keep working as they are.
+2. **Deploy from CI** with `wrangler deploy` after `npm run build`, in place of the Pages job in
+   `deploy.yml`, with a Cloudflare API token as a repository secret (the owner creates it and
+   adds it). Adding wrangler is a new dev dependency: ask first.
+3. **`_intake/` from #83** (the form front door) is a separate Worker on the route
+   `www.lumenandpixel.com/intake`, deployed by `intake-deploy.yml`. It is outside `src/` and
+   `public/`, so it is never in `dist/`. When the site itself moves to a Worker, the two must not
+   fight over `/intake`: attach the site Worker by a **route** (`www.lumenandpixel.com/*`), not a
+   Custom Domain, so the more specific `/intake` route keeps going to the intake Worker, and test
+   a form POST on the preview; or fold the intake code into the site Worker (`main` plus
+   `run_worker_first: ["/intake"]`). Check Cloudflare's precedence rules for routes and Custom
+   Domains at that step; they were not verified here. `README.md`'s "Host dependencies" row for
+   `/intake` changes with it.
+4. **DNS stays with the owner.** Moving the zone or records is never a session's job (CLAUDE.md:
+   never touch DNS).
+5. `legal.html` and `pt/legal.html` name GitHub Pages as the host; they change in the same PR
+   (see #77), and the "Host dependencies" table in `README.md` with them.
+
+## Decide at cutover
+
+Everything AS1–AS4 kept exactly as it is on `main` (the bar was *identical*), and the decisions
+they left open. Each is a question; **the default is what the site does today**, and it stays
+unless the owner says otherwise. A change is a small commit on `astro` before the cutover PR, or
+any time after it.
+
+**Publishing and hosting**
+
+1. **Should the root Markdown files stay public?** GitHub Pages serves `/CLAUDE.md`,
+   `/CHANGELOG.md`, `/DESIGN.md`, `/INTAKE.md`, `/README.md` today. Default: they stop being
+   published at the cutover (they are not pages, and `dist/` leaves them out). The other option is
+   copying them into `public/`.
+2. **Rollback plan.** Default: the `pre-astro` branch and the steps in "Rollback" above. The
+   owner may prefer a revert-only plan, or a tag as well.
+3. **Cloudflare URL handling (#5), later.** Default: `html_handling: "none"` to keep the `.html`
+   URLs, if the preview shows directory URLs still work (see the Cloudflare step); else a few
+   lines of Worker code, or the default `auto-trailing-slash` with its redirects.
+4. **The Previz port test in CI.** Default: it skips with a notice. With a repository secret
+   `PREVIZ_TOOL_TOKEN` (fine-grained, read-only Contents on `RenaissanceApe/MarurityQuadrant`) it
+   runs on every push. Add the secret?
+
+**Oddities kept, with the prop that keeps each**
+
+5. **PT nav label on the legal page.** `pt/legal.html` says "Qual é o meu serviço?" where every
+   other PT page says "Descubra o seu serviço". Kept with `quizLabel`. Unify (drop the prop)?
+6. **About: meta description and share text disagree, in all five languages.** The meta
+   description says "creative director and technical director"; `og:description` and
+   `twitter:description` say "creative director and lighting designer" (PT "designer de
+   iluminação", DE "Lichtdesigner", FR "concepteur lumière", ES "diseñador de iluminación").
+   Kept with `ogDescription`. Which is right?
+7. **ES Services share-image alt text.** `es/services.html` writes the quote in `og:image:alt`
+   with « » (`«The creative is ready. Is the system?»`); every other ES page uses “ ”. Kept with
+   `ogImageAlt`. The Spanish typography in `_docs/GLOSSARY.md` would decide.
+8. **404 description and share description differ by a full stop** ("…Lumen and Pixel." vs
+   "…Lumen and Pixel"), in every language. Kept with `ogDescription`. Unify?
+9. **Trailing newline on the Previz pages.** Only the five Previz pages end with a newline after
+   `</html>`. Kept with `endNewline`; no visible effect. Drop the prop in a clean-up?
+10. **About's "Get started" in DE, FR, ES** points at `#contact-form`, which on those pages is
+    the `.no-form` block. That is how `main` has it (`ctaHref="#contact-form"` on all five About
+    pages). Keep? (Noted so nobody "fixes" it by accident.)
+
+**Field Notes**
+
+11. **Should the article template stay public?** Default: kept at its URL, `noindex`. Its recipe
+    comment now lives in `src/pages/field-notes/article-template.astro`, and new articles are
+    collection entries, so the page could go.
+12. **Article template canonical (DE, FR, ES):** canonical and `og:url` point at the English
+    `field-notes/SLUG.html` (PT's at `pt/field-notes/SLUG.html`). Placeholders on a `noindex`
+    page; kept. It also has no `hreflang` links but a full language switcher; kept.
+13. **DE/FR/ES hub comment** (the example entry) links `../../field-notes/systems-thinking-…`,
+    EN/PT link `systems-thinking-….html`. An HTML comment, kept verbatim. Tidy it?
+14. **Template tag comments:** FR's "or: Case study" is in English, others translated; the
+    DE/FR/ES recipe comment is in English. Kept.
+15. **FR hub excerpt differs from the FR article lede** ("Les candidatures à Portugal Events…
+    J'ai lu" vs "Les candidatures Portugal Events… Je suis allé lire"). Kept with `excerpt`.
+    Unify?
+16. **Month abbreviations.** The DE date "23. AUG. 2026" came from the one article; the
+    abbreviations for the other eleven months, in every language (`as4.monthsShort` in
+    `src/i18n/`), were chosen by AS4 and have not been seen on a page yet. Review them before the
+    second article?
+17. **Markdown headings in articles** get an `id` and no `display-md` class, so `_docs/ASTRO.md`
+    tells authors to write headings as HTML. A small remark plugin could add the class; not added
+    (a new dependency needs a yes). Add it?
+
+**Seen, nothing to decide** (same as the live site, recorded so nobody reopens them): the reduced
+nav's "Back to home" link is hidden at 375 px on thank-you and check-your-inbox (the page's own
+button covers it); `pt/quiz.html` writes its skip link and CTA with character references
+(`Come&#231;ar`); the compare treats them as the same text, as a browser does.
