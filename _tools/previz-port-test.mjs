@@ -5,9 +5,16 @@
  * the engine to one inline <script> in tools/previz-maturity/index.html (and
  * its mirrors). This script proves the port behaves the same:
  *
- *   1. it reads the content JSON and the engine block out of the EN and PT
- *      pages, and checks they are identical in both and in every mirror;
- *   2. it checks the content equals the tool's content/assessment.json;
+ *   1. it reads the content JSON, the engine block and the screens script out
+ *      of the five pages, and checks each is identical in all five (the
+ *      content carries every language, so the engine sees the same data
+ *      whichever page it runs in);
+ *   2. it checks the content has the same structure and scoring as the tool's
+ *      content/assessment.json: ids, types, constructs, option values, showIf
+ *      conditions, option sets, weights, caps, ceilings, bands and archetype
+ *      keys. The visitor-facing text may differ (PQ2 edited it to the site's
+ *      voice and added DE, FR and ES), so every string is compared as a slot,
+ *      and each slot must be filled in all five languages;
  *   3. it copies the tool's tests/scoring, tests/content and tests/hash files
  *      into a temporary folder, points their imports at the port, and runs
  *      them with a small stand-in for vitest (no package needed).
@@ -36,19 +43,42 @@ function parts(rel) {
   const src = fs.readFileSync(path.join(repo, rel), 'utf8');
   const json = /<script type="application\/json" id="pq-content">([\s\S]*?)<\/script>/.exec(src);
   const engine = /<script>\s*(\/\*[\s\S]*?\*\/\s*window\.PQEngine = [\s\S]*?)<\/script>/.exec(src);
-  if (!json || !engine) fail(`${rel}: content JSON or engine block not found`);
-  return { json: json[1], engine: engine[1] };
+  const screens = /<script>\s*(\/\*[^]*?\*\/\s*\(function \(\) \{[\s\S]*?)<\/script>\s*<\/body>/.exec(src);
+  if (!json || !engine || !screens) fail(`${rel}: content JSON, engine block or screens script not found`);
+  return { json: json[1], engine: engine[1], screens: screens[1] };
 }
 
 const all = PAGES.map(parts);
 all.forEach((p, i) => {
   if (p.json !== all[0].json) fail(`${PAGES[i]}: content JSON differs from ${PAGES[0]}`);
   if (p.engine !== all[0].engine) fail(`${PAGES[i]}: engine block differs from ${PAGES[0]}`);
+  if (p.screens !== all[0].screens) fail(`${PAGES[i]}: screens script differs from ${PAGES[0]}`);
 });
 const content = JSON.parse(all[0].json);
 const original = JSON.parse(fs.readFileSync(path.join(tool, 'content', 'assessment.json'), 'utf8'));
-if (JSON.stringify(content) !== JSON.stringify(original)) fail('page content differs from the tool\'s content/assessment.json');
-console.log(`✓ content and engine identical in ${PAGES.length} pages, content equals assessment.json`);
+
+/* A localised string is an object of strings keyed by language. The skeleton
+   keeps everything else (the structure and the scoring) and puts a slot where
+   each string was, so text may change but nothing the engine reads can. */
+const isText = n => n && typeof n === 'object' && !Array.isArray(n) && typeof n.en === 'string' && typeof n.pt === 'string';
+const skeleton = n => isText(n) ? '<text>'
+  : Array.isArray(n) ? n.map(skeleton)
+  : n && typeof n === 'object' ? Object.fromEntries(Object.keys(n).filter(k => k !== 'languages').sort().map(k => [k, skeleton(n[k])]))
+  : n;
+const a = JSON.stringify(skeleton(content)), b = JSON.stringify(skeleton(original));
+if (a !== b) {
+  let at = 0; while (a[at] === b[at]) at++;
+  fail(`page content's structure or scoring differs from content/assessment.json near …${a.slice(Math.max(0, at - 80), at + 40)}`);
+}
+for (const l of original.languages) if (!content.languages.includes(l)) fail(`content.languages lacks ${l}`);
+if (content.defaultLanguage !== original.defaultLanguage) fail('defaultLanguage changed');
+const missing = [];
+(function walk(n, where) {
+  if (isText(n)) { for (const l of content.languages) if (typeof n[l] !== 'string' || !n[l].trim()) missing.push(`${where}.${l}`); return; }
+  if (n && typeof n === 'object') for (const k of Object.keys(n)) walk(n[k], `${where}.${k}`);
+})(content, 'content');
+if (missing.length) fail(`strings missing or blank: ${missing.join(', ')}`);
+console.log(`✓ content, engine and screens identical in ${PAGES.length} pages; structure and scoring equal assessment.json; every string in ${content.languages.join(', ')}`);
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pq-port-'));
 fs.writeFileSync(path.join(tmp, 'content.json'), all[0].json);
