@@ -13,6 +13,11 @@ release. Section 3: decisions, each with the answer assumed until the owner give
 
 ## 2. To try by hand
 
+### v1.67 Docs upkeep
+
+- [ ] Nothing on the site to try. When you next start a Dispatcher, check it starts workers from
+      `RenaissanceApe/lp-website` and that their PRs open.
+
 ### v1.66 Previz quadrant
 
 - [ ] On a phone, open Resources: the assessment card is at the top. Tap "Take the assessment",

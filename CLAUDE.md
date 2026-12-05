@@ -121,7 +121,7 @@ Every other file in the repo, this one included, is served on the public site.
   honeypot or redirects change, `INTAKE.md` changes in the same PR, and the owner says yes first:
   n8n has to change with it.
 - The honeypot is `lp_ref_code`. The endpoint is public by design; the page does no screening.
-- **Email** (double opt-in, unsubscribe, sequences) is MailerLite's job, downstream of n8n. The
+- **Email** (double opt-in, unsubscribe, sequences) is Brevo's job, downstream of n8n. The
   site never implements email logic: no confirmation flows, no unsubscribe pages, no sending code.
 - **Operations** live in Notion, **automations** in n8n Cloud. No other repo is consulted for
   rules.
