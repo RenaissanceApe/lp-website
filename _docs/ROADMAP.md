@@ -117,14 +117,16 @@ Proof of work ships, so the scouts judge the site with its proof in place.
 3. **Working with us** (WW1–WW3), whenever the owner's facts (D57–D61) are in.
 4. **Layout, Icons and motion**: visual sets that wait on D3 and `ICONS.md`.
 
-Held for the owner: an **Academy interest form** (a new form means `INTAKE.md`, n8n and the legal
-pages change with it; only on the owner's yes). **Markup** and **Legal** (Later sets) slot in
+Held for the owner: the **Academy interest form** is built as v1.67 in a PR titled "(held for the
+owner)": a new form means `INTAKE.md`, n8n and the legal pages change with it, so it merges only on
+the owner's yes, after n8n routes `academy_interest` (PENDING section 1, D120–D127). **Markup** and **Legal** (Later sets) slot in
 whenever the owner decides them.
 
 ## Built
 
 | Version | What | How it works |
 |---|---|---|
+| v1.67 (held, not merged) | Academy interest form (C9 part 2): on the Academy card of Resources, EN and PT, a native form posting `form_type=academy_interest` with email, `academy_lang` (`en`/`pt`) and consent; DE/FR/ES link to it with `.no-form`; `INTAKE.md` and Legal (EN, PT) updated. Replaces the dead "Academy launching soon" button (D38, D101). Needs n8n first | `INTAKE.md`, PENDING D120–D127 |
 | v1.65 | Languages (TR1–TR5): every page except legal in German, French and Spanish (`de/`, `fr/`, `es/`; de-DE Sie, fr-FR vous, es-ES usted), a five-language switcher, `hreflang`, `og:locale` and sitemap for five, and the `parity` check for five. TR1 added no form `lang` values and left `INTAKE.md` alone: DE/FR/ES pages carry a `.no-form` block linking to the English form (D19). Legal stays EN and PT (D20). TR5: a second reader per language, link-preview images for the Field Note, CLAUDE.md and README for five languages | [GLOSSARY.md](GLOSSARY.md), README "Working in five languages", `_tools/checks/parity.mjs` |
 | v1.64 | Copy review (CR1–CR6): every page except legal, EN and PT, rewritten to one voice guide (plainer sentences, sentence case, British English, European Portuguese, EN and PT saying the same); the PT nav label is "Descubra o seu serviço". Working with us not folded in (D57–D61 not given). Closed #38, #41 | [VOICE.md](VOICE.md), [COPY_REVIEW.md](COPY_REVIEW.md) |
 | v1.62 | Newsletter to Brevo (lp-ops #65): Legal page (EN and PT) and `INTAKE.md` name Brevo instead of MailerLite; an unpublished n8n v2-01 version sends consented sign-ups to Brevo double opt-in. Ships together with the owner publishing that version. Solo PR | `legal.html`, `pt/legal.html`, `INTAKE.md`, n8n v2-01 |

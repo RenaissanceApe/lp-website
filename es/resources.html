@@ -61,12 +61,15 @@
      Its button is outlined: the store card holds the one filled green button. */
   .academy-signup { display: flex; flex-direction: column; gap: var(--space-md); }
   .academy-signup .no-form { margin-top: 0; }
+  .academy-signup > p a { text-decoration: underline; }
   .academy-form { display: flex; flex-direction: column; gap: var(--space-md); }
   .academy-lang { margin: 0; padding: 0; border: 0; min-width: 0; }
   .academy-lang legend { padding: 0; margin-bottom: var(--space-xs); font-size: 14px; color: var(--text-muted); }
   .academy-lang-options { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
   .academy-lang label { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; font-size: 14px; color: var(--text); cursor: pointer; }
   .academy-lang input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .academy-form .newsletter-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .academy-form .newsletter-row input[type="email"] { flex: 1 1 200px; width: auto; }
 
   @media (max-width: 900px) {
     .resources-grid { grid-template-columns: 1fr; padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
