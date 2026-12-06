@@ -57,8 +57,19 @@
   .resource-card-cta { align-self: flex-start; }
   .resource-card-cta svg { width: 13px; height: 13px; flex-shrink: 0; }
 
-  /* Academy card: not open yet, so its button is outlined and inert */
-  .resource-card.coming-soon .resource-card-cta { color: var(--text-muted); border-color: var(--border); cursor: default; pointer-events: none; }
+  /* Academy card: an interest form (EN and PT) or the .no-form link (DE, FR, ES).
+     Its button is outlined: the store card holds the one filled green button. */
+  .academy-signup { display: flex; flex-direction: column; gap: var(--space-md); }
+  .academy-signup .no-form { margin-top: 0; }
+  .academy-signup > p a { text-decoration: underline; }
+  .academy-form { display: flex; flex-direction: column; gap: var(--space-md); }
+  .academy-lang { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .academy-lang legend { padding: 0; margin-bottom: var(--space-xs); font-size: 14px; color: var(--text-muted); }
+  .academy-lang-options { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+  .academy-lang label { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; font-size: 14px; color: var(--text); cursor: pointer; }
+  .academy-lang input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .academy-form .newsletter-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .academy-form .newsletter-row input[type="email"] { flex: 1 1 200px; width: auto; }
 
   @media (max-width: 900px) {
     .resources-grid { grid-template-columns: 1fr; padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
@@ -175,7 +186,7 @@
     </div>
 
     <!-- ACADEMY CARD -->
-    <div class="resource-card card card-hover coming-soon reveal">
+    <div class="resource-card card card-hover reveal">
       <div>
         <!-- Mortarboard / diploma icon -->
         <svg class="resource-card-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -193,9 +204,36 @@
           <span class="tag">Show Control</span>
         </div>
       </div>
-      <span class="resource-card-cta btn-secondary">
-        Academy launching soon
-      </span>
+      <div class="academy-signup">
+        <p>Applications will open at <a href="https://academy.lumenandpixel.com" target="_blank" rel="noopener">academy.lumenandpixel.com</a>. Leave your email address to be told when they do.</p>
+        <form class="academy-form" id="academy-form" action="https://lumenandpixel.app.n8n.cloud/webhook/inbound-lead" method="POST">
+          <input type="hidden" name="form_type" value="academy_interest" />
+          <input type="hidden" name="lang" value="en" />
+          <input type="hidden" name="source_page" value="/resources.html" />
+          <fieldset class="academy-lang">
+            <legend>I want the Academy in</legend>
+            <div class="academy-lang-options">
+              <label><input type="radio" name="academy_lang" value="en" checked required /> English</label>
+              <label><input type="radio" name="academy_lang" value="pt" /> Portuguese</label>
+            </div>
+          </fieldset>
+          <div class="newsletter-row">
+            <label class="sr-only" for="academy-email">Email address</label>
+            <input type="email" id="academy-email" name="email" placeholder="you@company.com" maxlength="254" autocomplete="email" required />
+            <button type="submit" class="btn-secondary">Tell me</button>
+          </div>
+          <label class="newsletter-consent">
+            <input type="checkbox" name="consent" value="yes" required />
+            <span>Email me when Academy applications open. Unsubscribe at any time. See our <a href="legal.html#privacy">Privacy Policy</a>.</span>
+          </label>
+          <!-- Honeypot. Hidden from humans by .hp-field in site.css (not type=hidden,
+               which bots skip). Named lp_ref_code, not "website", so browser autofill leaves it alone. -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="lp_ref_code">Do not fill this in</label>
+            <input type="text" id="lp_ref_code" name="lp_ref_code" tabindex="-1" autocomplete="off" />
+          </div>
+        </form>
+      </div>
     </div>
 
   </div>

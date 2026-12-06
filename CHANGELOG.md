@@ -6,6 +6,40 @@ Format: version → date → what changed and why.
 
 ---
 
+## v1.69 — December 2026
+
+### Academy interest form (C9 part 2), held for the owner
+
+What a visitor sees: the Academy card on Resources no longer ends in a dead "Academy launching
+soon" button (D38, D101). In English and Portuguese it says applications will open at
+academy.lumenandpixel.com and offers a short form: the language the person wants the Academy in
+(English or Portuguese), their email address and a consent tick box, to be told when applications
+open. Nothing more is promised: no dates, prices, hours or seats. German, French and Spanish pages
+carry no form (D19): their card says the Academy is in Portuguese and English and links to the
+English form. Nothing loads from another origin. Built as assumed in D120–D127; it needs the
+owner's yes, and n8n has to route the new form before it merges.
+
+#### Added
+
+- `resources.html`, `pt/resources.html`: a native `<form method="POST">` to the n8n endpoint, like
+  the newsletter: `form_type=academy_interest`, hidden `lang` and `source_page`, a required radio
+  `academy_lang` (`en` or `pt`, English values in both languages, the page's language pre-selected),
+  `email`, a required consent box with its own wording, and the honeypot `lp_ref_code`. The submit
+  button is outlined, so the store's button stays the page's one filled green button.
+- `de/`, `fr/`, `es/resources.html`: the `.no-form` block with the form's id, linking to
+  `../resources.html#academy-form`.
+- `INTAKE.md`: the `academy_interest` form type, its fields, its consent wording and its redirect
+  (the existing "check your inbox" pages).
+- `legal.html`, `pt/legal.html`: what the form collects (email, chosen language, time, consent
+  wording; nothing else), why (to say when applications open), its legal basis (consent), and
+  the Academy sign-ups added to the n8n, Notion and Brevo lines.
+
+#### Removed
+
+- The inert "Academy launching soon" button and its CSS rule, in all five languages.
+
+---
+
 ## v1.67 — December 2026
 
 ### Docs upkeep: the repository's name and the newsletter service

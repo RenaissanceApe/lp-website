@@ -108,7 +108,7 @@ Proof of work ships, so the scouts judge the site with its proof in place.
 2. **Working with us** (WW1–WW3), whenever the owner's facts (D57–D61) are in.
 3. **Layout, Icons and motion**: visual sets that wait on D3 and `ICONS.md`.
 
-Held for the owner: the **Academy interest form** (PR #106, into `main`: a new form means
+Held for the owner: the **Academy interest form** (PR #106, into `main`, built as v1.69; n8n must route `academy_interest` first, PENDING section 1, D120–D127: a new form means
 `INTAKE.md`, n8n and the legal pages change with it) and the **form front door** (PR #83, into
 `main`). Both merge only on the owner's yes. **Markup** and **Legal** (Later sets) slot in whenever
 the owner decides them.
@@ -117,6 +117,7 @@ the owner decides them.
 
 | Version | What | How it works |
 |---|---|---|
+| v1.69 (held, not merged) | Academy interest form (C9 part 2): on the Academy card of Resources, EN and PT, a native form posting `form_type=academy_interest` with email, `academy_lang` (`en`/`pt`) and consent; DE/FR/ES link to it with `.no-form`; `INTAKE.md` and Legal (EN, PT) updated. Replaces the dead "Academy launching soon" button (D38, D101). Needs n8n first | `INTAKE.md`, PENDING D120–D127 |
 | v1.67 | Docs upkeep: worker sessions start from `RenaissanceApe/lp-website` (closed #86); CLAUDE.md, README, PARALLEL.md and the PR template name Brevo for email instead of MailerLite. No visitor-facing change. Solo PR | `_docs/PARALLEL.md`, `CLAUDE.md`, `README.md` |
 | v1.66 | Previz quadrant (PQ1–PQ3): the pre-visualisation maturity assessment at `/tools/previz-maturity/` in five languages, ported from its own repository to one static page per language (engine checked by the tool's own tests), in the site's brand, copy to VOICE.md, DE/FR/ES with a second reader each. Sends nothing: no form, no email (D16). Linked from a full-width card on Resources, indexable, in the sitemap, a link-preview image per language. No nav entry (D134) | [PREVIZ.md](PREVIZ.md), `_tools/previz-port-test.mjs` |
 | v1.65 | Languages (TR1–TR5): every page except legal in German, French and Spanish (`de/`, `fr/`, `es/`; de-DE Sie, fr-FR vous, es-ES usted), a five-language switcher, `hreflang`, `og:locale` and sitemap for five, and the `parity` check for five. TR1 added no form `lang` values and left `INTAKE.md` alone: DE/FR/ES pages carry a `.no-form` block linking to the English form (D19). Legal stays EN and PT (D20). TR5: a second reader per language, link-preview images for the Field Note, CLAUDE.md and README for five languages | [GLOSSARY.md](GLOSSARY.md), README "Working in five languages", `_tools/checks/parity.mjs` |
