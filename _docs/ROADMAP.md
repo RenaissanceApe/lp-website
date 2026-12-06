@@ -14,8 +14,8 @@ four cases; #77 (a Legal sentence that Cloudflare makes untrue) is open. Nothing
 `test`.
 
 **State on 2026-12-04.** v1.62 moved the newsletter to Brevo (a solo PR). The copy review
-(CR1–CR6) is on `test` as v1.64, without Working with us (D57–D61 not given). v1.63 is held for
-the open PR #83 (the form front door). PW1 is still a draft (#76).
+(CR1–CR6) is on `test` as v1.64, without Working with us (D57–D61 not given). The form front door (open PR
+#83) ships as v1.68. PW1 is still a draft (#76).
 
 **State on 2026-12-05.** Languages (TR1–TR5) is on `test` as v1.65: the site in German, French
 and Spanish beside English and Portuguese, without forms or legal pages in the new languages
@@ -117,6 +117,7 @@ the owner decides them.
 
 | Version | What | How it works |
 |---|---|---|
+| v1.68 | Form front door: the forms post to a Cloudflare Worker route (`/intake`) that stores each submission in D1 (EU), redirects the visitor and forwards to n8n with retries, one Telegram alert after 10 minutes waiting, copies deleted 7 days after n8n confirmed. Deploy job, Worker tests in CI, Legal wording (waits for the owner's yes). Solo PR, for the move of n8n off n8n Cloud (lp-ops #141) | [FORM_FRONT_DOOR.md](FORM_FRONT_DOOR.md), `_intake/`, `INTAKE.md` |
 | v1.67 | Docs upkeep: worker sessions start from `RenaissanceApe/lp-website` (closed #86); CLAUDE.md, README, PARALLEL.md and the PR template name Brevo for email instead of MailerLite. No visitor-facing change. Solo PR | `_docs/PARALLEL.md`, `CLAUDE.md`, `README.md` |
 | v1.66 | Previz quadrant (PQ1–PQ3): the pre-visualisation maturity assessment at `/tools/previz-maturity/` in five languages, ported from its own repository to one static page per language (engine checked by the tool's own tests), in the site's brand, copy to VOICE.md, DE/FR/ES with a second reader each. Sends nothing: no form, no email (D16). Linked from a full-width card on Resources, indexable, in the sitemap, a link-preview image per language. No nav entry (D134) | [PREVIZ.md](PREVIZ.md), `_tools/previz-port-test.mjs` |
 | v1.65 | Languages (TR1–TR5): every page except legal in German, French and Spanish (`de/`, `fr/`, `es/`; de-DE Sie, fr-FR vous, es-ES usted), a five-language switcher, `hreflang`, `og:locale` and sitemap for five, and the `parity` check for five. TR1 added no form `lang` values and left `INTAKE.md` alone: DE/FR/ES pages carry a `.no-form` block linking to the English form (D19). Legal stays EN and PT (D20). TR5: a second reader per language, link-preview images for the Field Note, CLAUDE.md and README for five languages | [GLOSSARY.md](GLOSSARY.md), README "Working in five languages", `_tools/checks/parity.mjs` |
