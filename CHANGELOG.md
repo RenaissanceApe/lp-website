@@ -6,7 +6,7 @@ Format: version → date → what changed and why.
 
 ---
 
-## v1.67 — December 2026
+## v1.69 — December 2026
 
 ### Academy interest form (C9 part 2), held for the owner
 
@@ -37,6 +37,114 @@ owner's yes, and n8n has to route the new form before it merges.
 #### Removed
 
 - The inert "Academy launching soon" button and its CSS rule, in all five languages.
+
+---
+
+## v1.67 — December 2026
+
+### Docs upkeep: the repository's name and the newsletter service
+
+Nothing a visitor sees changes; no page, stylesheet or script is touched, so the `?v=` stays at
+1.65.
+
+#### Changed
+
+- **The repository's name (#86).** The repository was renamed from `RenaissanceApe/RenaissanceApe`
+  to `RenaissanceApe/lp-website` on 18 Nov. Git still follows the old name, but the GitHub API
+  refuses writes on it, so a worker started on it could push but not open its PR. The Dispatcher's
+  steps in `_docs/PARALLEL.md` now name `https://github.com/RenaissanceApe/lp-website` as the source
+  for every worker session. No other file in the repo still used the old name.
+- **Brevo, not MailerLite.** The newsletter moved to Brevo in v1.62 (`INTAKE.md` and the Legal page
+  already say so). `CLAUDE.md`, `README.md`, `_docs/PARALLEL.md` and the PR template now say Brevo
+  handles email (double opt-in, unsubscribe, sequences) downstream of n8n. Older entries in this
+  changelog, `_docs/PENDING.md`'s history and the dated discovery notes keep MailerLite where it was
+  true at the time.
+
+Held PRs #83 and #106 take the next free version numbers when they merge.
+
+---
+
+## v1.66 — December 2026
+
+### Previz quadrant: the pre-visualisation maturity assessment (PQ1–PQ3)
+
+What a visitor sees: a free self-assessment at `/tools/previz-maturity/`, in English, Portuguese,
+German, French and Spanish, linked from a new card at the top of Resources. Twelve questions (plus
+up to four follow-ups) place a team on the four stages of event pre-visualisation and show the
+result on screen: level, band, archetype, a quadrant plot, three sub-scores, what holds the level
+down and the next move. Nothing is sent anywhere: no form, no email, no request beyond the page's
+own files (D16, decided 5 Dec 2026 on lp-ops #148, D-1205-W10 to W12), so `INTAKE.md`, n8n and the
+legal pages are unchanged. The shared files did not change, so the `?v=` stays at 1.65. The port,
+the copy changes and the second readers' edits are recorded in [_docs/PREVIZ.md](_docs/PREVIZ.md).
+
+### PQ1: the tool brought onto the site
+
+#### Added
+
+- **The assessment** at `/tools/previz-maturity/`, with mirrors in `pt/`, `de/`, `fr/` and `es/`.
+  Ported from the tool's own repository (MaturityQuadrant, SPEC v1.1) to one static page per
+  language, like `quiz.html`: no React, no build, the content carried in the page.
+- The answers live in the page address (`#l=…&a=…&q=…`), so a refresh, the back button and a copied
+  link all come back to the same place. The language switcher carries them across.
+- **Result card**: a 1200×630 PNG drawn in the browser from the site's own colours and fonts.
+- `_tools/previz-port-test.mjs`: re-runs the tool's own unit tests against the port (56 cases).
+
+#### Removed (from the tool, on purpose: D-1205-W12)
+
+- Sending anything: `/api/submit`, the anonymous filing, the email capture and its retry queue.
+  The page makes no request at all beyond its own files.
+- The tool's Nunito and Space Mono files: it uses the site's `fonts.css`.
+
+### PQ2: in the site's brand and in five languages
+
+#### Changed
+
+- The tool looks like the rest of the site: the same 700 px column, progress bar, option rows,
+  back link and Continue button as `quiz.html`. Type follows the DESIGN.md scale (body 16, small
+  14, labels in Space Mono caps, the level number at display-xl), labels in sentence case. On
+  phones the actions stack and the button runs full width. The "press 1 to 4" hint is hidden on
+  touch screens and gives the real number of options (the sector question has 5).
+- **Copy, EN and PT**, rewritten to `_docs/VOICE.md`: en-GB spelling (pre-visualisation,
+  artefact), "pre-viz" as the glossary writes it, one dash per paragraph, numerals for "3
+  minutes", "no email" said once, and Portuguese without a gendered "o" for the reader. No
+  question, option meaning or score changed.
+- The question header reads "Question 5 of 13", like the quiz, with the stage it measures on the
+  right.
+
+#### Added
+
+- **German, French and Spanish.** Every question, option, archetype, result line and button is
+  translated (de-DE Sie, fr-FR vous, es-ES usted, `_docs/GLOSSARY.md` terms), and a second reader
+  checked each language. The result card is drawn in the page's language.
+- All five pages carry the same content block, with every string in all five languages under the
+  same keys; only the page's `lang` picks the text. The port test now checks that the content,
+  engine and screens script are identical in all five pages, that structure and scoring still
+  match the tool's `assessment.json`, and that every string is filled in every language.
+
+### PQ3: connected to the site
+
+#### Added
+
+- **A card for the assessment on Resources**, in all five languages, at the top of the page and
+  the full width of the grid, above the store and the Academy (which are unchanged). Its button is
+  outlined, so the store keeps the page's one filled green button. The heading uses the short term
+  (pre-viz, pré-viz, Pre-Viz, prévisu, previs) so it wraps cleanly at 375 px.
+- **Link-preview images** in each language (`images/og/previz-maturity-en.jpg`, `-pt`, `-de`,
+  `-fr`, `-es`, from `_tools/og.mjs`), with `alt` text to match.
+- The five tool pages in `sitemap.xml`, each with all five alternates and `x-default` (37
+  entries, from 32).
+
+#### Changed
+
+- The tool pages are indexable: the `noindex` they carried since PQ1 is gone. Canonical,
+  `hreflang` (five languages and `x-default`) and the Open Graph tags were checked on each.
+- No nav entry: the nav is shared markup on every page (D134).
+
+#### Checked
+
+- `npm run check` (all seven) and `node selftest.mjs` (44) pass. In a browser, Resources in all
+  five languages at 375 and 1440 px, with the menu open and with JavaScript off: the card shows,
+  its button opens that language's tool, and nothing scrolls sideways.
 
 ---
 

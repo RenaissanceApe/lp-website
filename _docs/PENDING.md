@@ -10,7 +10,7 @@ release. Section 3: decisions, each with the answer assumed until the owner give
 - [ ] Optional: branch rules on `test` and `main` requiring the `checks` job.
 - [ ] Issue #14 ("start here") is the old running order; `_docs/ROADMAP.md` replaces it. Close it
       or point it at the roadmap.
-- [ ] **Before v1.67 (Academy interest form) merges, n8n:** route `form_type=academy_interest`
+- [ ] **Before v1.69 (Academy interest form) merges, n8n:** route `form_type=academy_interest`
       in the inbound-lead workflow. Discard it if `lp_ref_code` is not empty; require `email` and
       `consent=yes`; accept `academy_lang` only as `en` or `pt`. Send the contact to Brevo's double
       opt-in into its own list ("Academy interest", not the newsletter list), with `academy_lang`,
@@ -23,7 +23,7 @@ release. Section 3: decisions, each with the answer assumed until the owner give
 
 ## 2. To try by hand
 
-### v1.67 Academy interest form
+### v1.69 Academy interest form
 
 - [ ] On `/resources.html` and `/pt/resources.html`, with n8n routing `academy_interest`: sign up
       with a real address, once choosing English and once Portuguese. Each lands on "check your
@@ -31,6 +31,28 @@ release. Section 3: decisions, each with the answer assumed until the owner give
       the Academy list (not the newsletter list) with the chosen language. Try without ticking the
       box: the browser stops it. On `/de/resources.html`, the Academy card's button opens the English
       form.
+
+### v1.67 Docs upkeep
+
+- [ ] Nothing on the site to try. When you next start a Dispatcher, check it starts workers from
+      `RenaissanceApe/lp-website` and that their PRs open.
+
+### v1.66 Previz quadrant
+
+- [ ] On a phone, open Resources: the assessment card is at the top. Tap "Take the assessment",
+      answer every question, and check the result reads well.
+- [ ] On the result, press "Download your result card" and open the PNG.
+- [ ] Copy the address on the result screen into another browser: the same result should appear.
+- [ ] Halfway through, switch from PT to ES with the language switcher: the answers and the
+      question you were on should stay.
+- [ ] Open `/de/tools/previz-maturity/` (and `/fr/`, `/es/`) on a phone, finish the assessment,
+      and read the result: every line should be in that language. Download the card in DE and in
+      FR: the card text should be in that language.
+- [ ] Open Resources in each of PT, DE, FR and ES: the card's button opens the tool in that
+      language.
+- [ ] Share `lumenandpixel.com/tools/previz-maturity/` (and the `/pt/` address) in a chat app: the
+      preview shows the assessment's name in that language.
+- [ ] A few days after release, in Google Search Console, check the five tool pages are indexed.
 
 ### v1.65 Languages: German, French and Spanish
 
@@ -213,7 +235,10 @@ Upkeep 2 (v1.58). D71–D76 came out of the Contact and enquiry path (v1.59): ea
 assumed, and stays that way unless the owner says otherwise. D89–D107 came out of the copy review (v1.64), built
 as assumed in the same way; they start at D89 because D77–D81 came out of v1.60 and v1.62
 and D82–D88 are held by the open PR #83 (form front door). D17–D20 were decided on 5 Dec 2026
-(lp-ops #148, D-1205-W6 to W8). D108–D119 came out of Languages (v1.65), built as assumed. D120–D127 came out of the Academy interest form (v1.67, held for the owner), built as assumed.
+(lp-ops #148, D-1205-W6 to W8). D108–D119 came out of Languages (v1.65), built as assumed. D14–D16 were decided on 5 Dec 2026
+(lp-ops #148, D-1205-W10 to W12). D128–D136 came out of the Previz quadrant (v1.66), built as
+assumed; they start at D128 because D120–D127 are held by the open PR #106 (Academy interest form). D120–D127 came out of the Academy interest form (v1.69, held for the owner), built as
+assumed.
 
 | # | Question | Assumed until answered |
 |---|---|---|
@@ -230,9 +255,9 @@ and D82–D88 are held by the open PR #83 (form front door). D17–D20 were deci
 | D11 | `CLAUDE.md`, `DESIGN.md`, `INTAKE.md` and `CHANGELOG.md` are served on the public site (e.g. `/CLAUDE.html`). Hide them (upkeep step U1), or leave them? | Leave for now |
 | D12 | Copy review: how do you approve rewritten text? (a) A before/after table per page in each PR, you edit or approve there. (b) Workers rewrite freely and you read the result in the preview. | (a) |
 | D13 | Copy review: may meaning change (claims, numbers, service descriptions, calls to action), or only wording? And is there writing of yours the rewrite should sound like (emails, posts, proposals)? | Wording only; Brand Book §10 as the model |
-| D14 | Previz quadrant: where does it live? (a) In this repo at a path such as `/tools/previz-maturity/`, possible since the forms posture was decided in v1.54. (b) `tools.lumenandpixel.com` as issue #13 planned (needs one DNS record from you and a second host). | (a) |
-| D15 | Previz quadrant: the tool's repository (`MarurityQuadrant`, issue #13) is not attached to the Dispatcher's session. Grant access so PQ1 can copy it in? | Needed before PQ1 |
-| D16 | Previz quadrant: does it ask for an email (optional report, newsletter)? If yes it needs a form, a `form_type` in `INTAKE.md`, and n8n and the legal pages change with it. The result itself stays reachable without an email. | No email in the first version |
+| D14 | Previz quadrant: where does it live? (a) In this repo at a path such as `/tools/previz-maturity/`, possible since the forms posture was decided in v1.54. (b) `tools.lumenandpixel.com` as issue #13 planned (needs one DNS record from you and a second host). | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W10 to W12): (a), at `/tools/previz-maturity/` in this repo. Built in v1.66 |
+| D15 | Previz quadrant: the tool's repository (`MarurityQuadrant`, issue #13) is not attached to the Dispatcher's session. Grant access so PQ1 can copy it in? | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W10 to W12): access granted; PQ1 ported the tool from it (v1.66) |
+| D16 | Previz quadrant: does it ask for an email (optional report, newsletter)? If yes it needs a form, a `form_type` in `INTAKE.md`, and n8n and the legal pages change with it. The result itself stays reachable without an email. | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W10 to W12): no email. The tool sends nothing: no form, no `INTAKE.md`, n8n or legal change (v1.66) |
 | D17 | Languages: which variants? German for Germany, French for France, Spanish for Spain. URL folders `/de/`, `/fr/`, `/es/`; English stays at the root. | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W6 to W8): de-DE, fr-FR, es-ES in `/de/`, `/fr/`, `/es/`, English at the root. Built in v1.65 |
 | D18 | Languages: who checks the translations? (a) A second bot reader per language only. (b) A native speaker you name reads at least home, services and the contact form before each language goes live. | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W6 to W8): a second bot reader per language (TR5, v1.65). DE/FR/ES have no legal page and no form, so the native-speaker read applies only when those come |
 | D19 | Languages: forms would send `lang` = `de`, `fr`, `es`. n8n and MailerLite must handle them (reply language, sequences), and you answer enquiries in those languages. Ready for that, or should the new languages' forms say replies come in English? | **Decided 5 Dec 2026** (lp-ops #148, D-1205-W6 to W8): no forms in DE/FR/ES: a `.no-form` block says the studio replies in English or Portuguese and links to the English form. No new `lang` value; `INTAKE.md` and n8n unchanged |
@@ -337,3 +362,12 @@ and D82–D88 are held by the open PR #83 (form front door). D17–D20 were deci
 | D125 | **Academy form.** Consent wording (`INTAKE.md`): "Email me when Academy applications open. Unsubscribe at any time. See our Privacy Policy." / "Enviem-me um email quando abrirem as candidaturas à Academia. Pode cancelar a subscrição a qualquer momento. Consulte a nossa Política de Privacidade." Approve, or should it also allow occasional Academy news? | As written |
 | D126 | **Academy form.** The Legal sentences (EN, PT: what is collected, why, consent as the basis, and n8n, Notion and Brevo lines extended). Approve as proposed? | As written |
 | D127 | **Academy form.** academy.lumenandpixel.com answered on 5 Dec 2026 with a page headed "Lumen and Pixel", so the card links it as "where applications will open". DE/FR/ES say the Academy is in Portuguese and English. Keep both? | Kept |
+| D128 | **PQ1, PQ2.** The size, sector and goals questions fed the tool's anonymous filing, which D16 dropped; nothing reads them now. Keep them (faithful port), or drop them to make the assessment 3 questions shorter? | Kept |
+| D129 | **PQ1.** The tool's own repository (MaturityQuadrant) still describes `/api/submit`, email capture and Cloudflare Pages. Archive it, or mark the site as the live copy? | Left as it is |
+| D130 | **PQ2.** The tool's name in English: the site spells it "The Pre-visualisation Maturity Assessment" (VOICE V10 and §5: en-GB, "pre-visualisation"); the tool's repository and PQ1 wrote "Previsualization". Keep the site spelling, or treat the name as a product name? | Site spelling |
+| D131 | **PQ2.** The 16 archetype names: EN and PT title-case them ("The Beautiful Promise", "A Bela Promessa"); DE, FR and ES capitalise only the first word after the article ("La Sala de máquinas"). Several PT names are masculine ("O Improvisador", "O Pragmático"); DE, FR and ES picked neutral nouns where they could. One rule for all 16, or leave as is? | Left as is |
+| D132 | **PQ2.** German "Kundschaft" for client: neutral, as the glossary asks, but the German reader says it sounds like shop customers. Change to "Kunden"? | "Kundschaft" |
+| D133 | **PQ2.** Trade words kept in English in the tool and not yet in VOICE §5 or GLOSSARY §2: PT "moodboards", "renders", "patch", "rigging"; DE "Moodboards", "Equipment", "Patch", "Plots", "Layouts", "Pitch"; ES "rigging", "patch", "visuales" (noun). The tool's new terms are listed in [PREVIZ.md](PREVIZ.md), "Glossary candidates". Add them to the glossary? | Kept, not yet in the glossary |
+| D134 | **PQ3.** A nav entry for the assessment? The nav is markup repeated in every page (52 files in five languages), so PQ3 added none; the tool is reached from Resources. Add one later (with #12 or PW3's nav change), or leave it on Resources only? | Resources only |
+| D135 | **PQ3.** The Resources hero line and meta description still name only the store and the Academy. Mention the assessment there too (a rewrite of visitor-facing text, in five languages)? | Left unchanged |
+| D136 | **PQ3.** The Resources card heading uses the short term (pre-viz, pré-viz, Pre-Viz, prévisu, previs), because the long forms break mid-word at 375 px. The French second reader preferred the full "prévisualisation" inside the tool; the card body keeps the full form. Fine? | Short term in the heading |
