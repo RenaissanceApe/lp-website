@@ -5,48 +5,180 @@
     <loc>https://www.lumenandpixel.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/pt/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/about.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/about.html"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/pt/about.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/about.html"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/services.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/services.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/services.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/services.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/services.html"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/pt/services.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/services.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/services.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/services.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/services.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/services.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/services.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/services.html"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/resources.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/resources.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/resources.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/resources.html"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/pt/resources.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/resources.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/resources.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/resources.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/resources.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/resources.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/resources.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/resources.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/resources.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/resources.html"/>
   </url>
   <url>
@@ -65,24 +197,135 @@
     <loc>https://www.lumenandpixel.com/field-notes/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/pt/field-notes/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/field-notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/field-notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/field-notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/field-notes/portugal-events.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/portugal-events.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
   </url>
   <url>
     <loc>https://www.lumenandpixel.com/pt/field-notes/portugal-events.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/portugal-events.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/field-notes/portugal-events.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/field-notes/portugal-events.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/field-notes/portugal-events.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/portugal-events.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/portugal-events.html"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/pt/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/de/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/fr/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+  </url>
+  <url>
+    <loc>https://www.lumenandpixel.com/es/tools/previz-maturity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/tools/previz-maturity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/tools/previz-maturity/"/>
   </url>
 </urlset>

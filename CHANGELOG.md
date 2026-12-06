@@ -6,7 +6,7 @@ Format: version → date → what changed and why.
 
 ---
 
-## v1.66 — December 2026
+## v1.68 — December 2026
 
 ### Form front door: the forms post to a Cloudflare Worker that never loses a submission
 
@@ -23,6 +23,232 @@ time, nothing personal. Stored copies are deleted 7 days after n8n confirmed the
 its secrets; CI now also runs the Worker's tests. `INTAKE.md` describes the new first receiver,
 the headers sent to n8n and what counts as delivered. The owner's steps are in
 `_docs/FORM_FRONT_DOOR.md`. Nothing new loads on page load.
+
+---
+
+## v1.67 — December 2026
+
+### Docs upkeep: the repository's name and the newsletter service
+
+Nothing a visitor sees changes; no page, stylesheet or script is touched, so the `?v=` stays at
+1.65.
+
+#### Changed
+
+- **The repository's name (#86).** The repository was renamed from `RenaissanceApe/RenaissanceApe`
+  to `RenaissanceApe/lp-website` on 18 Nov. Git still follows the old name, but the GitHub API
+  refuses writes on it, so a worker started on it could push but not open its PR. The Dispatcher's
+  steps in `_docs/PARALLEL.md` now name `https://github.com/RenaissanceApe/lp-website` as the source
+  for every worker session. No other file in the repo still used the old name.
+- **Brevo, not MailerLite.** The newsletter moved to Brevo in v1.62 (`INTAKE.md` and the Legal page
+  already say so). `CLAUDE.md`, `README.md`, `_docs/PARALLEL.md` and the PR template now say Brevo
+  handles email (double opt-in, unsubscribe, sequences) downstream of n8n. Older entries in this
+  changelog, `_docs/PENDING.md`'s history and the dated discovery notes keep MailerLite where it was
+  true at the time.
+
+Held PRs #83 and #106 take the next free version numbers when they merge.
+
+---
+
+## v1.66 — December 2026
+
+### Previz quadrant: the pre-visualisation maturity assessment (PQ1–PQ3)
+
+What a visitor sees: a free self-assessment at `/tools/previz-maturity/`, in English, Portuguese,
+German, French and Spanish, linked from a new card at the top of Resources. Twelve questions (plus
+up to four follow-ups) place a team on the four stages of event pre-visualisation and show the
+result on screen: level, band, archetype, a quadrant plot, three sub-scores, what holds the level
+down and the next move. Nothing is sent anywhere: no form, no email, no request beyond the page's
+own files (D16, decided 5 Dec 2026 on lp-ops #148, D-1205-W10 to W12), so `INTAKE.md`, n8n and the
+legal pages are unchanged. The shared files did not change, so the `?v=` stays at 1.65. The port,
+the copy changes and the second readers' edits are recorded in [_docs/PREVIZ.md](_docs/PREVIZ.md).
+
+### PQ1: the tool brought onto the site
+
+#### Added
+
+- **The assessment** at `/tools/previz-maturity/`, with mirrors in `pt/`, `de/`, `fr/` and `es/`.
+  Ported from the tool's own repository (MaturityQuadrant, SPEC v1.1) to one static page per
+  language, like `quiz.html`: no React, no build, the content carried in the page.
+- The answers live in the page address (`#l=…&a=…&q=…`), so a refresh, the back button and a copied
+  link all come back to the same place. The language switcher carries them across.
+- **Result card**: a 1200×630 PNG drawn in the browser from the site's own colours and fonts.
+- `_tools/previz-port-test.mjs`: re-runs the tool's own unit tests against the port (56 cases).
+
+#### Removed (from the tool, on purpose: D-1205-W12)
+
+- Sending anything: `/api/submit`, the anonymous filing, the email capture and its retry queue.
+  The page makes no request at all beyond its own files.
+- The tool's Nunito and Space Mono files: it uses the site's `fonts.css`.
+
+### PQ2: in the site's brand and in five languages
+
+#### Changed
+
+- The tool looks like the rest of the site: the same 700 px column, progress bar, option rows,
+  back link and Continue button as `quiz.html`. Type follows the DESIGN.md scale (body 16, small
+  14, labels in Space Mono caps, the level number at display-xl), labels in sentence case. On
+  phones the actions stack and the button runs full width. The "press 1 to 4" hint is hidden on
+  touch screens and gives the real number of options (the sector question has 5).
+- **Copy, EN and PT**, rewritten to `_docs/VOICE.md`: en-GB spelling (pre-visualisation,
+  artefact), "pre-viz" as the glossary writes it, one dash per paragraph, numerals for "3
+  minutes", "no email" said once, and Portuguese without a gendered "o" for the reader. No
+  question, option meaning or score changed.
+- The question header reads "Question 5 of 13", like the quiz, with the stage it measures on the
+  right.
+
+#### Added
+
+- **German, French and Spanish.** Every question, option, archetype, result line and button is
+  translated (de-DE Sie, fr-FR vous, es-ES usted, `_docs/GLOSSARY.md` terms), and a second reader
+  checked each language. The result card is drawn in the page's language.
+- All five pages carry the same content block, with every string in all five languages under the
+  same keys; only the page's `lang` picks the text. The port test now checks that the content,
+  engine and screens script are identical in all five pages, that structure and scoring still
+  match the tool's `assessment.json`, and that every string is filled in every language.
+
+### PQ3: connected to the site
+
+#### Added
+
+- **A card for the assessment on Resources**, in all five languages, at the top of the page and
+  the full width of the grid, above the store and the Academy (which are unchanged). Its button is
+  outlined, so the store keeps the page's one filled green button. The heading uses the short term
+  (pre-viz, pré-viz, Pre-Viz, prévisu, previs) so it wraps cleanly at 375 px.
+- **Link-preview images** in each language (`images/og/previz-maturity-en.jpg`, `-pt`, `-de`,
+  `-fr`, `-es`, from `_tools/og.mjs`), with `alt` text to match.
+- The five tool pages in `sitemap.xml`, each with all five alternates and `x-default` (37
+  entries, from 32).
+
+#### Changed
+
+- The tool pages are indexable: the `noindex` they carried since PQ1 is gone. Canonical,
+  `hreflang` (five languages and `x-default`) and the Open Graph tags were checked on each.
+- No nav entry: the nav is shared markup on every page (D134).
+
+#### Checked
+
+- `npm run check` (all seven) and `node selftest.mjs` (44) pass. In a browser, Resources in all
+  five languages at 375 and 1440 px, with the menu open and with JavaScript off: the card shows,
+  its button opens that language's tool, and nothing scrolls sideways.
+
+---
+
+## v1.65 — December 2026
+
+### Languages: German, French and Spanish (TR1–TR5)
+
+What a visitor sees: the whole site, except the legal pages, now in German, French and Spanish
+beside English and Portuguese, at `/de/`, `/fr/` and `/es/`. A five-language switcher sits in the
+nav and the mobile menu of every page and goes to the same page in the chosen language. German,
+French and Spanish pages carry no form: where English has the contact or newsletter form, they say
+the studio replies in English or Portuguese and link to the English form (D19), so `INTAKE.md`, n8n
+and the newsletter are unchanged. The legal pages stay English and Portuguese (D20). Nothing loads
+from another origin. `base.css` and `site.js` changed, so every page asks for the shared files
+with `?v=1.65`. Decisions D17–D20 were taken on 5 Dec 2026 (lp-ops #148, D-1205-W6 to W8).
+
+### TR1: groundwork
+
+#### Added
+
+- `de/`, `fr/`, `es/`: every page except legal, same file names as English (D17, D20). Each
+  started as a placeholder copy of the English page with the right `lang`, canonical, `og:url`,
+  `og:locale`, `hreflang` and asset paths.
+- The language switcher for five languages in the nav and the mobile menu of every page: EN · PT ·
+  DE · FR · ES, each pointing at the same page in that language (on `legal.html` and
+  `pt/legal.html`: EN and PT only). Each link carries `lang` and `hreflang` and its language's own
+  name for screen readers ("DE Deutsch"); the current language is bold and underlined, not only a
+  different colour; the slashes are hidden from screen readers; the group is labelled in the
+  page's language.
+- `hreflang` for all five languages and `x-default` on every page (legal: EN and PT), and the
+  matching `og:locale:alternate` tags. `sitemap.xml` lists every indexable page in each of its
+  languages, with all alternates (32 entries, from 14).
+- The no-form block (D19): where the English page has the contact or the newsletter form, German,
+  French and Spanish pages have a `.no-form` block (styled in `base.css`) that keeps the form's
+  `id`, says the studio replies in English or Portuguese, and links to the English form. No new
+  `lang` or `source_page` value.
+- `_docs/GLOSSARY.md`: the studio's terms in German, French and Spanish beside VOICE.md §5, the
+  register (Sie, vous, usted), each language's dates, numbers, quotes and punctuation, and the
+  fixed lines (language names, the no-form block).
+- The `parity` check covers five languages: every page in each of its languages, `hreflang` for
+  each pointing at the right file, no `hreflang` for a page that does not exist, legal in EN and
+  PT only, no form on a DE/FR/ES page and a `.no-form` block for each English form, and page CSS
+  and JavaScript identical to English. Nine new self-tests prove it fires (44 in all).
+
+#### Changed
+
+- The menu button's label follows the page's language: `site.js` keeps the label the markup
+  starts with for "open" and reads "close" from the button's `data-label-close` (#95: Portuguese
+  pages heard "Close navigation menu" in English after the first tap).
+- Between 901 and 1180 px the desktop nav closes up (24 px between links, no slashes in the
+  switcher) so five languages and longer German labels fit. Below 600 px the confirmation pages'
+  nav drops its "Back to home" text link: the logo is a home link and the card has the same
+  button.
+- `?v=1.65` on the four shared files in every page (`base.css`, `site.js` changed).
+- README: five languages, the no-form block, the parity check's new reach.
+
+### TR2: German
+
+#### Changed
+
+- Every page in `de/` is now in German (de-DE, "Sie"), translated from the English text of the
+  copy review (v1.64): Home, Services, About, Find your fit (the quiz, with its questions, answers
+  and results), Resources, Field Notes, the Field Note on Portugal Events, the article template,
+  404, and the two confirmation pages. The nav, mobile menu, footer, page titles, descriptions,
+  social-card text, image `alt` text, screen-reader labels and JSON-LD are German too.
+- German pages no longer carry the placeholder `noindex`, so search engines can list them (the
+  quiz, 404, the confirmation pages and the article template keep their own `noindex, nofollow`).
+- The no-form blocks on Home and About use the glossary's German lines.
+- Nav labels: Leistungen · Über uns · Field Notes · Welcher Service passt? · Jetzt anfragen. They
+  fit the bar at 920 px.
+
+### TR3: French
+
+#### Changed
+
+- Every page in `fr/` is now in French (fr-FR, "vous"), translated from the v1.64 English: visible
+  text, titles, meta and social descriptions, JSON-LD text, alt text, screen-reader labels, the
+  quiz's questions, answers and results, the Field Notes filters and empty message, and the
+  no-form blocks.
+- The placeholder `noindex` line is gone from every French page.
+- French typography: a no-break space before `; : ! ?` and inside « ».
+
+### TR4: Spanish
+
+#### Changed
+
+- Every page in `es/` is now in European Spanish (es-ES, "usted"), translated from the v1.64
+  English text, with the same reach as German and French.
+- The `noindex` placeholder line is gone from every `es/` page. Pages that were `noindex,
+  nofollow` in English still are.
+
+### TR5: second reading, checks in the browser, docs
+
+#### Changed
+
+- A second reader went through every page in each language against the glossary and the voice
+  guide. German: 25 fixes in six pages (calques such as "bevor sich die Türen öffnen", the
+  Technical Direction text where a sentence starting "Sie" read as "you", a leftover
+  "Corporate", one en dash for the title separator). French: 54 fixes in six pages (36 missing
+  no-break spaces before `:` and `?` on Services, an English "Back to Field Notes" and a
+  `{N}` placeholder left in visible text, anglicisms such as "timing", "nodes", "en live").
+  Spanish: 6 fixes (newsletter is "Boletín" throughout, "rutas de señal", "visitas técnicas", a
+  button in the infinitive). No number, claim or link changed.
+- The Field Note's link-preview image in German, French and Spanish shows the article's line in
+  that language (`images/og/portugal-events-de.jpg`, `-fr.jpg`, `-es.jpg`, from `_tools/og.mjs`),
+  with the `alt` text to match.
+- `CLAUDE.md` and `README.md` state the rules for five languages: every page mirrors into `pt/`,
+  `de/`, `fr/` and `es/`; legal pages and forms stay EN and PT; the done-checklist and the browser
+  check cover each of a page's languages.
+- `_docs/GLOSSARY.md` §4: the terms the translators chose (labels, engagement modes, trade terms).
+
+#### Checked
+
+- In a browser, in all five languages: the switcher on every page goes to the same page in each
+  language and back; `hreflang` and canonical agree; the no-form links resolve to the English
+  form and sign-up; the quiz reaches a result; the Field Notes filters show and hide the empty
+  line; 375 px with the menu open and 1440 px; the nav at 920 px without overlap; with JavaScript
+  off, the content is shown.
 
 ---
 

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Field Notes — Lumen and Pixel</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <meta name="theme-color" content="#021829" />
+  <link rel="canonical" href="https://www.lumenandpixel.com/fr/field-notes/" />
+<link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/field-notes/" />
+<link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/field-notes/" />
+<link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/field-notes/" />
+<link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/field-notes/" />
+<link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/field-notes/" />
+<link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/field-notes/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Des textes de fond sur la production d’événements live : contrôle de spectacle, architecture des systèmes et direction technique." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lumen and Pixel" />
+  <meta property="og:title" content="Field Notes — Lumen and Pixel" />
+  <meta property="og:description" content="Des textes de fond sur la production d’événements live : contrôle de spectacle, architecture des systèmes et direction technique." />
+  <meta property="og:url" content="https://www.lumenandpixel.com/fr/field-notes/" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Le logo Lumen and Pixel et la phrase « The creative is ready. Is the system? » sur fond bleu nuit" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Field Notes — Lumen and Pixel" />
+  <meta name="twitter:description" content="Des textes de fond sur la production d’événements live : contrôle de spectacle, architecture des systèmes et direction technique." />
+  <meta name="twitter:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+<link rel="stylesheet" href="/fonts.css?v=1.65" />
+<link rel="stylesheet" href="/base.css?v=1.65" />
+<style>
+  /* Field Notes hub. Tokens and shared classes come from base.css; this block
+     holds only what is particular to this page. */
+
+  /* ── Hero: Patch (tone on dark) + sand grain ── */
+  /* shared .page-hero; the text keeps the 712 px column of the list below */
+  .fn-hero{border-bottom:1px solid var(--border);}
+  .fn-hero-inner{max-width:712px;}
+  .fn-hero .eyebrow{margin-bottom:var(--space-lg);}
+  .fn-hero h1{color:var(--text);margin-bottom:var(--space-lg);}
+  .fn-hero-sub{color:var(--text-muted);max-width:560px;}
+
+  /* ── Filter: label type; the active filter carries a pixel, not only a colour ── */
+  .fn-list{max-width:760px;margin:0 auto;padding:var(--space-2xl) var(--space-lg) var(--space-4xl);}
+  .fn-filters{display:flex;gap:var(--space-xs);margin-bottom:var(--space-xl);flex-wrap:wrap;}
+  .fn-filter{display:inline-flex;align-items:center;gap:var(--space-xs);min-height:44px;padding:0 var(--space-md);color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:border-color var(--dur-micro) var(--ease-fade),color var(--dur-micro) var(--ease-fade);}
+  .fn-filter:hover{border-color:var(--blue-300);color:var(--text);}
+  .fn-filter.active{border-color:var(--accent);color:var(--text);}
+  .fn-filter.active::before{content:'';width:6px;height:6px;background:var(--accent);flex-shrink:0;}
+
+  /* ── Article list: each entry is a shared .card ── */
+  .fn-article-list{display:flex;flex-direction:column;gap:var(--space-md);}
+  .fn-article-item{display:grid;grid-template-columns:1fr auto;align-items:start;gap:var(--space-md);}
+  a.fn-article-item.card{display:grid;}
+  .fn-item-meta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);}
+  .fn-item-date{color:var(--text-muted);}
+  .fn-item-title{color:var(--text);margin-bottom:var(--space-xs);}
+  .fn-item-excerpt{font-size:14px;line-height:1.55;color:var(--text-muted);max-width:580px;}
+  .fn-item-arrow{color:var(--text-muted);align-self:center;flex-shrink:0;transition:color var(--dur-micro) var(--ease-fade),transform var(--dur-micro) var(--ease-move);}
+  .fn-article-item:hover .fn-item-arrow{color:var(--accent);transform:translateX(4px);}
+  .fn-empty{padding:var(--space-3xl) 0;text-align:center;color:var(--text-muted);font-size:14px;line-height:1.55;}
+
+  @media(max-width:600px){
+    .fn-article-item,a.fn-article-item.card{grid-template-columns:1fr;}
+    .fn-item-arrow{display:none;}
+  }
+</style>
+<link rel="stylesheet" href="/site.css?v=1.65" />
+<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
+<script>window.__lpRevealFailsafe=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("visible");});},4000);</script>
+<script src="/site.js?v=1.65" defer></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
+<nav aria-label="Navigation principale">
+  <a href="../index.html" class="nav-logo" aria-label="Lumen and Pixel — accueil">
+    <img class="nav-logo-mark" src="../../images/logo-mark.svg" alt="Lumen and Pixel" width="236" height="236" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="../services.html">Services</a></li>
+    <li><a href="../about.html">À propos</a></li>
+    <li><a href="index.html" class="active" aria-current="page">Field Notes</a></li>
+    <li><a href="../quiz.html" class="nav-quiz-link">Trouvez votre service</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="../about.html#contact-form" class="nav-cta">Nous contacter</a>
+    <div class="lang-switch" role="group" aria-label="Choix de la langue">
+      <a href="../../field-notes/index.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../../pt/field-notes/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="../../de/field-notes/index.html" hreflang="de" lang="de">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="index.html" hreflang="fr" lang="fr" class="active" aria-current="true">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../../es/field-notes/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+    </div>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu de navigation" data-label-close="Fermer le menu de navigation" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu de navigation" aria-modal="true">
+  <ul>
+    <li><a href="../services.html">Services</a></li>
+    <li><a href="../about.html">À propos</a></li>
+    <li><a href="index.html" aria-current="page">Field Notes</a></li>
+    <li><a href="../quiz.html">Trouvez votre service</a></li>
+  </ul>
+  <a href="../about.html#contact-form" class="mobile-cta">Nous contacter</a>
+  <div class="mobile-lang-switch" role="group" aria-label="Choix de la langue">
+    <a href="../../field-notes/index.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../../pt/field-notes/index.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="../../de/field-notes/index.html" hreflang="de" lang="de">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="index.html" hreflang="fr" lang="fr" class="active" aria-current="true">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../../es/field-notes/index.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+  </div>
+</div>
+<main id="main-content">
+  <div class="fn-hero page-hero patch-tone grain">
+    <div class="fn-hero-inner page-hero-inner reveal">
+      <p class="eyebrow">Field Notes</p>
+      <h1 class="display-xl">Du rig.<br>À la <em>page.</em></h1>
+      <p class="lead fn-hero-sub">Des textes de fond sur la production d’événements live : contrôle de spectacle, architecture des systèmes et direction technique.</p>
+    </div>
+  </div>
+  <div class="fn-list">
+    <div class="fn-filters reveal">
+      <button class="fn-filter label active" data-filter="all" aria-pressed="true">Tout</button>
+      <button class="fn-filter label" data-filter="article" aria-pressed="false">Articles</button>
+      <button class="fn-filter label" data-filter="case-study" aria-pressed="false">Études de cas</button>
+    </div>
+    <div class="fn-article-list reveal" id="articleList" aria-live="polite">
+      <!-- Add entries here as articles are published. Example:
+      <a href="../../field-notes/systems-thinking-live-events.html" class="fn-article-item card" data-category="article">
+        <div>
+          <div class="fn-item-meta">
+            <span class="tag">Article</span>
+            <span class="fn-item-date data">September 2026</span>
+          </div>
+          <h2 class="fn-item-title heading">Systems Thinking in Live Event Production</h2>
+          <div class="fn-item-excerpt">How applying systems thinking changes the way you approach show design, infrastructure, and coordination.</div>
+        </div>
+        <svg class="fn-item-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      -->
+      <a href="portugal-events.html" class="fn-article-item card" data-category="article">
+        <div>
+          <div class="fn-item-meta">
+            <span class="tag">Article</span>
+            <span class="fn-item-date data">août 2026</span>
+          </div>
+          <h2 class="fn-item-title heading">La location AV est un coût éligible. Sauf pour votre festival.</h2>
+          <div class="fn-item-excerpt">Les candidatures à Portugal Events pour les événements de 2027 ouvrent le 1er septembre. J’ai lu le règlement pour une raison précise, et j’y ai trouvé une exception qui change tout le budget.</div>
+        </div>
+        <svg class="fn-item-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="fn-empty" id="emptyState" style="display:none">Rien dans cette catégorie pour l’instant.</div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Lumen and Pixel</span>
+    <div class="footer-nav" role="navigation" aria-label="Pied de page">
+      <ul>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../about.html">À propos</a></li>
+        <li><a href="index.html">Field Notes</a></li>
+        <li><a href="../resources.html">Ressources</a></li>
+        <li><a href="../about.html#contact-form">Contact</a></li>
+      </ul>
+    </div>
+    <ul class="footer-social">
+      <li><a href="https://www.instagram.com/lumenandpixel" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-and-pixel" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="../../legal.html#privacy">Confidentialité</a></li>
+      <li><a href="../../legal.html#terms">Conditions</a></li>
+      <li><a href="../../legal.html#cookies">Cookies</a></li>
+    </ul>
+    <span class="footer-copy" data-copyright-year>© Lumen and Pixel 2026</span>
+  </div>
+</footer>
+<script>
+
+document.querySelectorAll('.fn-filter').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var f=this.dataset.filter;
+    document.querySelectorAll('.fn-filter').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+    this.classList.add('active');
+    this.setAttribute('aria-pressed','true');
+    var items=document.querySelectorAll('.fn-article-item');
+    var v=0;
+    items.forEach(function(i){
+      if(f==='all'||i.dataset.category===f){i.style.display='';v++;}
+      else{i.style.display='none';}
+    });
+    document.getElementById('emptyState').style.display=v===0?'':'none';
+  });
+});
+
+
+</script>
+</body>
+</html>

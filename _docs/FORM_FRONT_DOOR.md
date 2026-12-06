@@ -3,7 +3,7 @@
 The site's two forms (contact on About, newsletter on Home, EN and PT) post to
 `https://www.lumenandpixel.com/intake`. That address is a small **Cloudflare Worker**, not a
 page. It exists because n8n moves from n8n Cloud to a computer at home that can be switched off:
-the Worker is always on, so no submission is lost while n8n is away. Built in v1.66; the contract
+the Worker is always on, so no submission is lost while n8n is away. Built in v1.68; the contract
 is [`INTAKE.md`](../INTAKE.md); the code is in `_intake/`.
 
 ## How it works

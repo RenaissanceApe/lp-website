@@ -1,6 +1,6 @@
 # lumenandpixel.com
 
-Source for **www.lumenandpixel.com** — a bilingual (EN/PT) static site served by
+Source for **www.lumenandpixel.com** — a five-language (EN, PT, DE, FR, ES) static site served by
 GitHub Pages from `main`. The custom domain is set in `CNAME`.
 
 The published site is not compiled: whatever is on `main` is what is live, and
@@ -16,7 +16,8 @@ index.html, about.html, services.html, quiz.html,        English pages
 resources.html, legal.html, 404.html, thank-you.html,
 check-your-inbox.html
 pt/…                                                     Portuguese mirrors
-field-notes/, pt/field-notes/                            Field Notes hubs + article templates
+de/…, fr/…, es/…                                         German, French, Spanish (every page but legal)
+field-notes/, <lang>/field-notes/                        Field Notes hubs + article templates
 site.css, site.js                                        Shared styles and behaviour
 fonts.css, fonts/                                        Self-hosted webfonts
 images/                                                  Logos, icons, gradients
@@ -108,7 +109,7 @@ does no screening of its own; n8n discards submissions where the honeypot is
 filled. Do not read the zero-off-origin-requests property above as implying
 the endpoint is protected. It says nothing about it.
 
-Email — double opt-in, unsubscribe, sequences — is handled by **MailerLite**,
+Email — double opt-in, unsubscribe, sequences — is handled by **Brevo**,
 downstream of n8n. The site never implements email logic.
 
 ## Host dependencies
@@ -127,13 +128,22 @@ The first row is the one to be careful about: there is no `.gitignore`-style
 guarantee here. `_`-prefixed directories are unpublished **only** because Jekyll is
 running, and Jekyll is running only because Pages turns it on by default.
 
-## Working on both languages
+## Working in five languages
 
-EN and PT pages are separate files that must be changed together. The language
-switcher links each page to its counterpart; the logo always points at the home
-page **of the current language**. The quiz passes its result to the contact form
-as `?service=SD|SC|SA|TD` — both languages use the same English `<option>`
-values, only the labels are translated.
+English sits at the root; Portuguese, German, French and Spanish in `pt/`, `de/`,
+`fr/` and `es/`, with the same file names. Every page exists in all five, except
+`legal.html`, which is English and Portuguese only (the DE/FR/ES footers link to
+`/legal.html`). The copies of a page are separate files that must be changed
+together. The language switcher (nav and mobile menu) links each page to its
+counterparts; the logo always points at the home page **of the current
+language**. Terms and register per language: `_docs/GLOSSARY.md`.
+
+Only EN and PT pages carry forms. Where the English page has the contact or the
+newsletter form, the DE/FR/ES page has a `.no-form` block instead (styled in
+`base.css`): it keeps the form's `id`, says the studio replies in English or
+Portuguese, and links to the English form. The quiz passes its result to the
+contact form as `?service=SD|SC|SA|TD` — EN and PT use the same English
+`<option>` values, only the labels are translated.
 
 ## Checking your work
 
@@ -156,7 +166,7 @@ own browser is not installed, point them at one that is:
 |---|---|
 | `html-structure` | unbalanced tags, duplicate ids — an unclosed `<div>` blanked two PT pages in production; the shared files' `?v=` missing or different between pages |
 | `links` | internal links and assets that do not resolve |
-| `parity` | an EN page with no PT counterpart, and `hreflang` pairs that do not point at each other |
+| `parity` | a page missing in one of its languages (five, or EN and PT for `legal.html`), `hreflang` that does not point at the right files, a form on a DE/FR/ES page or a missing `.no-form` block in its place, and page CSS or JavaScript that differs from English |
 | `contrast` | text below its WCAG AA threshold, measured in a browser |
 | `shared-logic` | reveal or mobile-menu logic pasted back into a page |
 | `base-css` | shared rules still sitting inline, so `base.css` has gone stale |
@@ -189,7 +199,8 @@ node og.mjs         # Open Graph images in images/ (run grain.mjs first; needs C
 
 These still need a human, and are worth doing after any visual change:
 
-- the page at 375px wide with the mobile menu open
+- the page at 375px and 1440px wide with the mobile menu open, in each of its languages
+  (EN, PT, DE, FR, ES; legal in EN and PT)
 - the page with JavaScript disabled — content must still be reachable
 - a form submitted with a malformed email, and with the network offline
 - whether the result actually looks right

@@ -130,6 +130,13 @@
 
   var isOpen = false;
 
+  /* The button's labels in the page's own language: "open" is the label the
+     markup starts with, "close" comes from data-label-close (English if a
+     page has none). Hard-coded English here once overwrote the Portuguese
+     label on the first tap (#95). */
+  var openLabel = hamburger.getAttribute('aria-label') || 'Open navigation menu';
+  var closeLabel = hamburger.getAttribute('data-label-close') || 'Close navigation menu';
+
   /* Only elements that are actually rendered — on desktop the menu is
      display:none and this correctly returns nothing. */
   function menuFocusables() {
@@ -147,7 +154,7 @@
     hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
     hamburger.setAttribute(
       'aria-label',
-      open ? 'Close navigation menu' : 'Open navigation menu'
+      open ? closeLabel : openLabel
     );
     document.body.style.overflow = open ? 'hidden' : '';
 

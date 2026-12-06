@@ -4,7 +4,7 @@ The site's only cross-system contract: what its forms send, who receives it,
 what reaches n8n, and what the visitor gets back. If a form changes, this file
 changes in the same PR.
 
-Since v1.66 the forms post to the **form front door**, a Cloudflare Worker on the
+Since v1.68 the forms post to the **form front door**, a Cloudflare Worker on the
 site's own domain. It stores each submission, answers the visitor, and forwards
 the unchanged body to n8n, retrying until n8n confirms. How it works and how it
 is run: [`_docs/FORM_FRONT_DOOR.md`](_docs/FORM_FRONT_DOOR.md); code in `_intake/`.

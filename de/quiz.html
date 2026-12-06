@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Welcher Service passt? – Lumen and Pixel</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta name="theme-color" content="#021829" />
+  <link rel="canonical" href="https://www.lumenandpixel.com/de/quiz.html" />
+<link rel="alternate" hreflang="en" href="https://www.lumenandpixel.com/quiz.html" />
+<link rel="alternate" hreflang="pt" href="https://www.lumenandpixel.com/pt/quiz.html" />
+<link rel="alternate" hreflang="de" href="https://www.lumenandpixel.com/de/quiz.html" />
+<link rel="alternate" hreflang="fr" href="https://www.lumenandpixel.com/fr/quiz.html" />
+<link rel="alternate" hreflang="es" href="https://www.lumenandpixel.com/es/quiz.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.lumenandpixel.com/quiz.html" />
+  <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Vier Fragen, und Sie wissen, welcher Service von Lumen and Pixel zu Ihrer Veranstaltung passt." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lumen and Pixel" />
+<meta property="og:title" content="Welcher Service passt? – Lumen and Pixel" />
+<meta property="og:description" content="Vier Fragen, und Sie wissen, welcher Service von Lumen and Pixel zu Ihrer Veranstaltung passt." />
+<meta property="og:url" content="https://www.lumenandpixel.com/de/quiz.html" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:locale:alternate" content="en_GB" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Das Logo von Lumen and Pixel und die Zeile „The creative is ready. Is the system?“ auf Dunkelblau" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Welcher Service passt? – Lumen and Pixel" />
+<meta name="twitter:description" content="Vier Fragen, und Sie wissen, welcher Service von Lumen and Pixel zu Ihrer Veranstaltung passt." />
+<meta name="twitter:image" content="https://www.lumenandpixel.com/images/og-image.jpg" />
+<link rel="stylesheet" href="/fonts.css?v=1.65" />
+<link rel="stylesheet" href="/base.css?v=1.65" />
+<style>
+  /* Kept identical in quiz.html and pt/quiz.html: change both together. */
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ── QUIZ SHELL ── the whole quiz is one view: Patch (tone on dark) + grain */
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 108px var(--space-lg) var(--space-4xl); }
+  .quiz-wrap { width: 100%; max-width: 700px; }
+
+  /* Progress: four square-cornered segments. Done is filled green, the
+     current one is blue and taller, so the state is not colour alone. */
+  .progress-bar { display: flex; align-items: flex-end; gap: var(--space-xxs); height: 8px; margin-bottom: var(--space-2xl); }
+  .progress-segment { height: 4px; flex: 1; background: var(--border); transition: background var(--dur-transition) var(--ease-fade); }
+  .progress-segment.done { background: var(--accent); }
+  .progress-segment.active { height: 8px; background: var(--blue-300); }
+
+  /* Question screens: hidden by default, only .active shows */
+  .q-screen { display: none; }
+  .q-screen.active { display: block; animation: fadeUp var(--dur-transition) var(--ease-enter) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .q-label { margin-bottom: var(--space-md); }
+  .q-text { margin-bottom: var(--space-sm); }
+  .q-sub { font-size: 16px; font-weight: 300; color: var(--text-muted); line-height: 1.6; margin-bottom: var(--space-xl); max-width: 520px; }
+
+  /* Options are choices, not calls to action: outlined, never filled green.
+     Selected = green border + filled letter + a square marker on the right. */
+  .options { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .option-btn { display: flex; align-items: flex-start; gap: var(--space-md); width: 100%; background: var(--surface); border: 1px solid var(--border); padding: var(--space-md) var(--space-lg); cursor: pointer; text-align: left; color: var(--text); font-family: var(--font-body); transition: border-color var(--dur-micro) var(--ease-fade); }
+  .option-btn:hover { border-color: var(--blue-300); }
+  .option-btn.selected { border-color: var(--accent); }
+  .option-btn::after { content: ''; flex-shrink: 0; align-self: center; width: 12px; height: 12px; border: 1px solid var(--border); }
+  .option-btn.selected::after { border-color: var(--accent); background: var(--accent); }
+  .option-letter { font-family: var(--font-display); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; color: var(--accent); border: 1px solid var(--border); flex-shrink: 0; width: 22px; height: 22px; }
+  .option-btn.selected .option-letter { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .option-content { flex: 1; }
+  .option-title { font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: var(--space-xxs); display: block; }
+  .option-desc { font-size: 14px; font-weight: 400; color: var(--text-muted); line-height: 1.55; display: block; }
+
+  /* Back / Next. Next is the shared .btn-primary; Back is the shared
+     .btn-text .btn-text-back (leading arrow), kept quiet here: muted. */
+  .q-actions { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-lg); gap: var(--space-md); }
+  .btn-back { color: var(--text-muted); }
+  .btn-back:hover { color: var(--text); }
+  .btn-back:disabled { opacity: 0; pointer-events: none; }
+  .btn-next:disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+
+  /* Result screen */
+  #result-screen { display: none; }
+  #result-screen.active { display: block; animation: fadeUp var(--dur-transition) var(--ease-enter) both; }
+  .result-badge { margin-bottom: var(--space-lg); }
+  .result-service { margin-bottom: var(--space-sm); }
+  .result-service em { font-style: normal; color: var(--accent); }
+  .result-mode { font-family: var(--font-display); font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--blue-300); }
+  .result-divider { width: 40px; height: 1px; background: var(--border); margin: var(--space-xl) 0; }
+  .result-why { color: var(--text-muted); max-width: 580px; margin-bottom: var(--space-lg); }
+  .result-mode-desc { font-size: 14px; font-weight: 400; color: var(--text-muted); line-height: 1.55; max-width: 560px; border-left: 2px solid var(--accent); padding-left: var(--space-md); margin-bottom: var(--space-2xl); }
+  .result-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xl); }
+  .result-restart { font-family: var(--font-body); font-size: 14px; font-weight: 600; line-height: 1; color: var(--text-muted); background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0; transition: color var(--dur-micro) var(--ease-fade); display: block; }
+  .result-restart:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .q-actions { flex-direction: column-reverse; align-items: stretch; }
+    .btn-back { justify-content: center; }
+    .result-actions { flex-direction: column; align-items: stretch; }
+  }
+</style>
+<link rel="stylesheet" href="/site.css?v=1.65" />
+<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
+<script>window.__lpRevealFailsafe=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("visible");});},4000);</script>
+<script src="/site.js?v=1.65" defer></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Inhalt springen</a>
+<nav aria-label="Hauptnavigation">
+  <a href="index.html" class="nav-logo" aria-label="Lumen and Pixel – Startseite">
+    <img class="nav-logo-mark" src="../images/logo-mark.svg" alt="Lumen and Pixel" width="236" height="236" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="services.html">Leistungen</a></li>
+    <li><a href="about.html">Über uns</a></li>
+    <li><a href="field-notes/index.html">Field Notes</a></li>
+    <li><a href="quiz.html" class="nav-quiz-link active" aria-current="page">Welcher Service passt?</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="about.html#contact-form" class="nav-cta">Jetzt anfragen</a>
+    <div class="lang-switch" role="group" aria-label="Sprachauswahl">
+      <a href="../quiz.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../pt/quiz.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="quiz.html" hreflang="de" lang="de" class="active" aria-current="true">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../fr/quiz.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../es/quiz.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+    </div>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Navigationsmenü öffnen" data-label-close="Navigationsmenü schließen" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigationsmenü" aria-modal="true">
+  <ul>
+    <li><a href="services.html">Leistungen</a></li>
+    <li><a href="about.html">Über uns</a></li>
+    <li><a href="field-notes/index.html">Field Notes</a></li>
+    <li><a href="quiz.html" aria-current="page">Welcher Service passt?</a></li>
+  </ul>
+  <a href="about.html#contact-form" class="mobile-cta">Jetzt anfragen</a>
+  <div class="mobile-lang-switch" role="group" aria-label="Sprachauswahl">
+    <a href="../quiz.html" hreflang="en" lang="en">EN<span class="sr-only"> English</span></a><span aria-hidden="true">/</span><a href="../pt/quiz.html" hreflang="pt" lang="pt">PT<span class="sr-only"> Português</span></a><span aria-hidden="true">/</span><a href="quiz.html" hreflang="de" lang="de" class="active" aria-current="true">DE<span class="sr-only"> Deutsch</span></a><span aria-hidden="true">/</span><a href="../fr/quiz.html" hreflang="fr" lang="fr">FR<span class="sr-only"> Français</span></a><span aria-hidden="true">/</span><a href="../es/quiz.html" hreflang="es" lang="es">ES<span class="sr-only"> Español</span></a>
+  </div>
+</div>
+
+<main id="main-content" class="patch-tone grain">
+  <div class="quiz-wrap">
+
+    <div class="progress-bar" role="progressbar" aria-label="Fortschritt" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4" id="progress-bar">
+      <div class="progress-segment active" id="seg-0"></div>
+      <div class="progress-segment" id="seg-1"></div>
+      <div class="progress-segment" id="seg-2"></div>
+      <div class="progress-segment" id="seg-3"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-screen active" id="q0">
+      <p class="q-label eyebrow">Frage 1 von 4</p>
+      <h1 class="q-text display-md">Wo ist bei Ihrer Show gerade die größte Lücke?</h1>
+      <p class="q-sub">Überlegen Sie, was das Projekt im Moment ausbremst.</p>
+      <div class="options" role="group" aria-label="Eine Antwort wählen">
+        <button class="option-btn" data-scores='{"SD":4,"SC":1,"SA":1,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":1}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">Das Konzept steht, aber niemand kann es sehen</span>
+            <span class="option-desc">Es gibt eine kreative Richtung, aber nichts Sichtbares. Der Kunde hat nicht freigegeben, und im Team hat jeder ein anderes Bild im Kopf.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":4,"SA":1,"TD":1}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">Die Systeme sprechen nicht miteinander</span>
+            <span class="option-desc">Licht, Video und Ton laufen getrennt. Es gibt keine Showsteuerung, die sie auf eine gemeinsame Timeline bringt.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":4,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">Niemand hat die technische Infrastruktur definiert</span>
+            <span class="option-desc">Signalwege, Gerätespezifikation und Integrationslogik sind nicht geplant. Wir bauen auf Annahmen statt auf einem dokumentierten System.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":1,"TD":4}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">Vor Ort entscheidet niemand technisch verbindlich</span>
+            <span class="option-desc">Kreative, Crew und Veranstaltungsort arbeiten nebeneinander her. Dinge gehen verloren, und niemand verantwortet das technische Ergebnis.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" disabled aria-label="Zurück">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Zurück
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-0">
+          Weiter
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-screen" id="q1">
+      <p class="q-label eyebrow">Frage 2 von 4</p>
+      <h1 class="q-text display-md">Wo stehen Sie im Produktionsablauf?</h1>
+      <p class="q-sub">Davon hängt ab, welche Variante des Service zu Ihrer Lage passt.</p>
+      <div class="options" role="group" aria-label="Eine Antwort wählen">
+        <button class="option-btn" data-scores='{"SD":2,"SC":2,"SA":2,"TD":1}' data-engage='{"earlyStage":2,"wantsLead":1}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">Frühe Planung – Konzeptphase</span>
+            <span class="option-desc">Die Show nimmt Form an. Was jetzt entschieden wird, bestimmt alles Weitere.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":2,"SC":2,"SA":2,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":1}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">Vorproduktion – 6 bis 12 Wochen vorher</span>
+            <span class="option-desc">Die Richtung steht, die Dienstleister bekommen ihr Briefing, die Produktion kommt in Fahrt.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":2,"SA":1,"TD":2}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">Kurz davor – weniger als 4 Wochen bis zur Show</span>
+            <span class="option-desc">Die Show steht fest. Jetzt geht es um Umsetzung und darum, Risiken klein zu halten.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":0,"SC":1,"SA":0,"TD":3}' data-engage='{"earlyStage":0,"wantsLead":2}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">Schon in Produktion oder vor Ort</span>
+            <span class="option-desc">Es läuft bereits. Wir brauchen jemanden im Raum, der entscheidet, nicht noch jemanden, der plant.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" aria-label="Zurück">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Zurück
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-1">
+          Weiter
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-screen" id="q2">
+      <p class="q-label eyebrow">Frage 3 von 4</p>
+      <h1 class="q-text display-md">Wer trifft sonst noch technische Entscheidungen?</h1>
+      <p class="q-sub">Daran sehen wir, ob Sie jemanden brauchen, der führt, oder einen Spezialisten, der unterstützt, was schon läuft.</p>
+      <div class="options" role="group" aria-label="Eine Antwort wählen">
+        <button class="option-btn" data-scores='{"SD":2,"SC":1,"SA":2,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":2}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">Niemand – genau deshalb sind wir hier</span>
+            <span class="option-desc">Das Projekt hat keine technische Leitung. Wir brauchen jemanden, der diese Rolle von Anfang an übernimmt.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":2,"SA":1,"TD":2}' data-engage='{"earlyStage":0,"wantsLead":2}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">Eine Produktions- oder Eventleitung, aber keine technische Fachkraft</span>
+            <span class="option-desc">Jemand kümmert sich um die Logistik, aber niemand im Raum kennt sich wirklich mit AV oder Showsystemen aus.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":2,"SA":2,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">Wir haben ein Team, brauchen aber Fachwissen für einen Bereich</span>
+            <span class="option-desc">Die Produktion ist besetzt. Wir brauchen jemanden, der einen bestimmten Teil verantwortet, nicht die ganze Technik.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":1,"TD":3}' data-engage='{"earlyStage":0,"wantsLead":1}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">Ein komplettes Produktionsteam – uns fehlt die erfahrene technische Aufsicht</span>
+            <span class="option-desc">Crew und Dienstleister stehen. Es fehlt eine Technische Leitung, die alle abstimmt und am Ende entscheidet.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" aria-label="Zurück">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Zurück
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-2">
+          Weiter
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-screen" id="q3">
+      <p class="q-label eyebrow">Frage 4 von 4</p>
+      <h1 class="q-text display-md">Woran messen Sie den Erfolg dieses Projekts?</h1>
+      <p class="q-sub">Ihr Ziel bestätigt, welcher Service zu Ihrem Projekt passt.</p>
+      <div class="options" role="group" aria-label="Eine Antwort wählen">
+        <button class="option-btn" data-scores='{"SD":3,"SC":1,"SA":1,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">A</span>
+          <span class="option-content">
+            <span class="option-title">Alle haben dasselbe Bild von der Show</span>
+            <span class="option-desc">Der Kunde gibt schnell frei, die Crew hat eine gemeinsame Vorlage, und das Design lässt sich ab dem ersten Aufbautag umsetzen.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":3,"SA":1,"TD":1}' data-engage='{"earlyStage":0,"wantsLead":0}'>
+          <span class="option-letter">B</span>
+          <span class="option-content">
+            <span class="option-title">Jeder Cue sitzt genau dort, wo er hingehört, jedes Mal</span>
+            <span class="option-desc">Die Show läuft präzise: Licht, Video und Effekte bleiben synchron, egal wie oft sie gespielt wird.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":3,"TD":1}' data-engage='{"earlyStage":1,"wantsLead":0}'>
+          <span class="option-letter">C</span>
+          <span class="option-content">
+            <span class="option-title">Das technische System ist dokumentiert, nichts bleibt ein Rätsel</span>
+            <span class="option-desc">Jede Fachkraft kann das System übernehmen, verstehen und Fehler finden, weil es geplant und nicht improvisiert wurde.</span>
+          </span>
+        </button>
+        <button class="option-btn" data-scores='{"SD":1,"SC":1,"SA":1,"TD":3}' data-engage='{"earlyStage":0,"wantsLead":2}'>
+          <span class="option-letter">D</span>
+          <span class="option-content">
+            <span class="option-title">Die Show läuft wie geplant, und nichts geht sichtbar schief</span>
+            <span class="option-desc">Eine erfahrene technische Fachkraft war im Raum, hat jede Systementscheidung getroffen und konnte eingreifen, sobald sich etwas verschob.</span>
+          </span>
+        </button>
+      </div>
+      <div class="q-actions">
+        <button class="btn-back btn-text btn-text-back" aria-label="Zurück">
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M12 5H0M4 1L0 5l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Zurück
+        </button>
+        <button class="btn-next btn-primary" disabled id="next-3">
+          Zum Ergebnis
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div id="result-screen">
+      <div class="result-badge tag">Ihr Ergebnis</div>
+      <h1 class="result-service display-xl" id="result-service-name"></h1>
+      <p class="result-mode" id="result-mode-name"></p>
+      <div class="result-divider"></div>
+      <p class="result-why lead" id="result-why"></p>
+      <p class="result-mode-desc" id="result-mode-desc"></p>
+      <div class="result-actions">
+        <a class="result-primary btn-primary" id="result-link-service" href="services.html">
+          Alles zu diesem Service
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="result-secondary btn-secondary" id="result-link-contact" href="about.html#contact-form">
+          Gespräch beginnen
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1.5 9.5l8-8M9.5 1.5H3M9.5 1.5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <button class="result-restart" id="restart-btn">Neu beginnen</button>
+    </div>
+
+    <noscript>
+      <div class="result-divider"></div>
+      <p class="q-sub">„Welcher Service passt?“ braucht JavaScript.</p>
+      <div class="result-actions">
+        <a class="result-primary btn-primary" href="services.html">Die vier Leistungen ansehen <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="result-secondary btn-secondary" href="about.html#contact-form">Erzählen Sie uns von Ihrem Projekt <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1.5 9.5l8-8M9.5 1.5H3M9.5 1.5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+      </div>
+    </noscript>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Lumen and Pixel</span>
+    <div class="footer-nav" role="navigation" aria-label="Fußzeile">
+      <ul>
+        <li><a href="services.html">Leistungen</a></li>
+        <li><a href="about.html">Über uns</a></li>
+        <li><a href="field-notes/index.html">Field Notes</a></li>
+        <li><a href="resources.html">Ressourcen</a></li>
+        <li><a href="about.html#contact-form">Kontakt</a></li>
+      </ul>
+    </div>
+    <ul class="footer-social">
+      <li><a href="https://www.instagram.com/lumenandpixel" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-and-pixel" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="../legal.html#privacy">Datenschutz</a></li>
+      <li><a href="../legal.html#terms">Nutzungsbedingungen</a></li>
+      <li><a href="../legal.html#cookies">Cookies</a></li>
+    </ul>
+    <span class="footer-copy" data-copyright-year>&#169; Lumen and Pixel 2026</span>
+  </div>
+</footer>
+
+<script>
+// ─── SERVICE DATA ─────────────────────────────────────────────────────────────
+var SERVICES = {
+  SD: {
+    nameHTML: 'Show-<br><em>Design</em>',
+    anchor: '#show-design',
+    why: "Ihre Antworten zeigen eine Lücke zwischen kreativer Idee und technischer Realität. Show-Design schließt diese Lücke: Wir bauen das visuelle System, das Ihre Vorstellung mit dem verbindet, was sich auf der Bühne bauen und programmieren lässt.",
+    modes: {
+      lead: { name: 'Design-Leitung', desc: "Nach Zeitplan und Team brauchen Sie jemanden, der den Designprozess vom Konzept bis zur Übergabe verantwortet, nicht nur daran mitarbeitet. Wir übernehmen das Briefing und führen es bis zu einem produktionsreifen Ergebnis." },
+      support: { name: 'Design-Unterstützung', desc: "Ihr Team steht, und Sie brauchen Fachwissen für einen bestimmten Teil: Previsualisierung, das visuelle System oder die technische Dokumentation. Wir steigen dort ein, wo Sie uns brauchen, im Umfang, den das Projekt verlangt." }
+    }
+  },
+  SC: {
+    nameHTML: 'Showsteuerung <br><em>&amp; Automation</em>',
+    anchor: '#show-control',
+    why: "Ihre Antworten zeigen ein Synchronisationsproblem: Mehrere Systeme müssen gemeinsam auslösen, und heute tun sie es nicht. Showsteuerung & Automation gibt der Show eine einzige Uhr, nach der alles läuft. Damit fallen die manuellen Entscheidungen und Timing-Risiken weg, die sich am Showtag summieren.",
+    modes: {
+      lead: { name: 'Programmierung & Betrieb vor Ort', desc: "Bei Ihrem Produktionsstand brauchen Sie jemanden, der vor Ort programmiert, kurzfristige Änderungen umsetzt und die Show fährt." },
+      support: { name: 'Programmierung in der Vorproduktion', desc: "Ihr Zeitplan erlaubt es, das komplette Showfile zu programmieren, bevor Sie den Veranstaltungsort betreten. Die Show ist am ersten Aufbautag fertig: Cues, Timecode-Maps, Notfallzustände und ein Briefing für die Bedienung, alles vorab übergeben." }
+    }
+  },
+  SA: {
+    nameHTML: 'System-<br><em>architektur</em>',
+    anchor: '#system-architecture',
+    why: "Ihre Antworten zeigen ein Infrastrukturproblem: Das technische Rückgrat der Show ist nicht sauber geplant. Systemarchitektur legt jeden Signalweg, jedes Steuernetz und jede Geräteschnittstelle fest, bevor ein Kabel liegt. So steht die Show auf dokumentierten Fakten statt auf Annahmen.",
+    modes: {
+      lead: { name: 'Komplette Architektur', desc: "Sie sind in einer Phase, in der sich das System noch von Grund auf richtig planen lässt. Wir erfassen die gesamte Infrastruktur: Signalfluss, Steuernetze, Gerätespezifikation und Dokumentation. Sie erhalten sie als produktionsreifes Briefing für Ihre Dienstleister und Ihre Crew." },
+      support: { name: 'Audit & Prüfung', desc: "Ein System existiert oder wird gerade spezifiziert. Wir prüfen es gegen die tatsächlichen Anforderungen Ihrer Show, finden die Risiken in den Lücken und liefern ein klares Dokument mit Empfehlungen. So finden Sie Probleme am schnellsten, bevor sie am Showtag zum Notfall werden." }
+    }
+  },
+  TD: {
+    nameHTML: 'Technische <br><em>Leitung</em>',
+    anchor: '#technical-direction',
+    why: "Ihre Antworten zeigen eine Lücke in der Verantwortung: Niemand versteht zugleich die kreative Absicht und die technische Infrastruktur und hat die Befugnis, beides abzustimmen. Technische Leitung übernimmt diese Rolle. Wir verbinden Crew, Kreativteam und Veranstaltungsort, damit jedes Element der Show so ankommt wie geplant.",
+    modes: {
+      lead: { name: 'Kompletter Produktionszyklus', desc: "Ihr Projekt braucht technische Führung von der Planung bis zum Abschluss nach der Show. Wir steigen früh ein und verantworten Technical Rider, Ortsbesichtigungen, Briefings der Dienstleister und den Probenplan. So kommt die Show bereits abgestimmt zum Aufbau." },
+      support: { name: 'Leitung am Showtag', desc: "Die Vorproduktion ist erledigt. Sie brauchen beim Aufbau, bei der Probe und in der Live-Show eine erfahrene technische Leitung im Raum: jemanden, der schnell entscheidet und dafür sorgt, dass alles nach Plan läuft." }
+    }
+  }
+};
+
+var TOTAL_Q = 4;
+var SCORE_KEYS = ['SD', 'SC', 'SA', 'TD'];
+var RESULT_STEP = TOTAL_Q;          // the step index that means "show the result"
+var currentQ = 0;
+var answers = new Array(TOTAL_Q).fill(null);
+
+var prefersReducedMotion = window.matchMedia
+  && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var screens = document.querySelectorAll('.q-screen');
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+}
+
+/* Option metadata is carried in data-attributes. A malformed or missing one
+   would otherwise throw inside the click handler and silently kill the quiz,
+   so parse defensively and fall back to a zero-weight answer. */
+function parseData(btn, attr) {
+  try {
+    return JSON.parse(btn.getAttribute(attr)) || {};
+  } catch (err) {
+    return {};
+  }
+}
+
+function updateProgress(step) {
+  for (var i = 0; i < TOTAL_Q; i++) {
+    var seg = document.getElementById('seg-' + i);
+    if (step >= RESULT_STEP || i < step) seg.className = 'progress-segment done';
+    else if (i === step) seg.className = 'progress-segment active';
+    else seg.className = 'progress-segment';
+  }
+  document.getElementById('progress-bar')
+    .setAttribute('aria-valuenow', Math.min(step + 1, TOTAL_Q));
+}
+
+/* Record an answer. Shared by the click handler and by state restored from
+   the URL, so both paths produce identical state. */
+function applyAnswer(qIndex, optIndex) {
+  var screen = screens[qIndex];
+  if (!screen) return false;
+  var options = screen.querySelectorAll('.option-btn');
+  var btn = options[optIndex];
+  if (!btn) return false;
+
+  options.forEach(function(b) {
+    b.classList.remove('selected');
+    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+  });
+  btn.classList.add('selected');
+
+  answers[qIndex] = {
+    scores: parseData(btn, 'data-scores'),
+    engage: parseData(btn, 'data-engage'),
+    index: optIndex
+  };
+
+  var nb = document.getElementById('next-' + qIndex);
+  if (nb) nb.disabled = false;
+  return true;
+}
+
+function showScreen(index) {
+  screens.forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('result-screen').classList.remove('active');
+  var screen = document.getElementById('q' + index);
+  if (!screen) return;
+  screen.classList.add('active');
+  currentQ = index;
+  updateProgress(index);
+  scrollToTop();
+
+  /* The control that triggered this transition is now display:none, so focus
+     would fall back to <body> and a keyboard user would have to tab from the
+     top of the document on every question. Move it to the new heading. */
+  var heading = screen.querySelector('h1, h2, .q-title');
+  if (heading) {
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function showResult() {
+  screens.forEach(function(s) { s.classList.remove('active'); });
+  var rs = document.getElementById('result-screen');
+  rs.classList.add('active');
+  updateProgress(RESULT_STEP);
+  renderResult();
+  scrollToTop();
+
+  var heading = document.getElementById('result-service-name');
+  if (heading) {
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function render(step) {
+  if (step >= RESULT_STEP) showResult();
+  else showScreen(step);
+}
+
+/* \u2500\u2500 URL state \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+   Without this the browser Back button leaves the page entirely \u2014 the most
+   natural "previous question" gesture destroys every answer \u2014 and a result
+   can be neither refreshed nor shared. The step and the chosen option index
+   per question are small enough to live in the hash.                        */
+
+function encodeState(step) {
+  var digits = answers.map(function(a) {
+    return a ? String(a.index) : '-';
+  }).join('');
+  return '#s=' + step + '&a=' + digits;
+}
+
+function readState() {
+  var m = /^#s=(\d+)&a=([\d-]*)$/.exec(window.location.hash || '');
+  if (!m) return null;
+  var step = parseInt(m[1], 10);
+  if (!(step >= 0 && step <= RESULT_STEP)) return null;
+  return { step: step, digits: m[2] };
+}
+
+function restoreAnswers(digits) {
+  var restored = 0;
+  for (var i = 0; i < TOTAL_Q; i++) {
+    var ch = digits.charAt(i);
+    if (ch && ch !== '-' && applyAnswer(i, parseInt(ch, 10))) restored++;
+  }
+  return restored;
+}
+
+function navigate(step) {
+  render(step);
+  if (window.history && history.pushState) {
+    history.pushState({ lpStep: step }, '', encodeState(step));
+  }
+}
+
+function replaceState(step) {
+  if (window.history && history.replaceState) {
+    history.replaceState({ lpStep: step }, '', encodeState(step));
+  }
+}
+
+window.addEventListener('popstate', function(e) {
+  var step = e.state && typeof e.state.lpStep === 'number'
+    ? e.state.lpStep
+    : (readState() || { step: 0 }).step;
+  render(step);
+});
+
+// Attach option click handlers
+screens.forEach(function(screen, qIndex) {
+  screen.querySelectorAll('.option-btn').forEach(function(btn, optIndex) {
+    // Selection was previously conveyed by class alone, which assistive tech
+    // cannot see. Establish the state up front so it's consistent from load.
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function() {
+      applyAnswer(qIndex, optIndex);
+      // Keep the URL in step with the answer without adding a history entry \u2014
+      // choosing an option isn't a navigation.
+      replaceState(currentQ);
+    });
+  });
+});
+
+// Next / Back buttons
+for (var qi = 0; qi < TOTAL_Q; qi++) {
+  (function(idx) {
+    var nb = document.getElementById('next-' + idx);
+    if (nb) {
+      nb.addEventListener('click', function() { navigate(idx + 1); });
+    }
+  })(qi);
+}
+
+/* Delegate to the browser so the in-page Back button and the browser's own
+   Back button can't disagree about where "back" is. */
+document.querySelectorAll('.btn-back').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    if (window.history && history.length > 1) history.back();
+    else if (currentQ > 0) navigate(currentQ - 1);
+  });
+});
+
+function computeResult() {
+  var totals = { SD: 0, SC: 0, SA: 0, TD: 0 };
+  var engage = { earlyStage: 0, wantsLead: 0 };
+  answers.forEach(function(a) {
+    if (!a) return;
+    SCORE_KEYS.forEach(function(k) { totals[k] += (a.scores[k] || 0); });
+    Object.keys(engage).forEach(function(k) { engage[k] += (a.engage[k] || 0); });
+  });
+  /* Ties resolve to the earliest key in SCORE_KEYS order (SD \u2192 SC \u2192 SA \u2192 TD).
+     A perfectly balanced answer set therefore always returns Show Design;
+     that is intentional and stable, not a coin flip. */
+  var win = SCORE_KEYS.reduce(function(a, b) { return totals[a] >= totals[b] ? a : b; });
+  var isEarly = engage.earlyStage >= 3;
+  var isLead  = engage.wantsLead  >= 4;
+  var modeKey;
+  if (win === 'SD') modeKey = isLead ? 'lead' : 'support';
+  else if (win === 'SC') modeKey = isEarly ? 'support' : 'lead';
+  else if (win === 'SA') modeKey = isEarly ? 'lead' : 'support';
+  else modeKey = (isEarly || isLead) ? 'lead' : 'support';
+  return { win: win, modeKey: modeKey };
+}
+
+function renderResult() {
+  var r = computeResult();
+  var svc = SERVICES[r.win];
+  var mode = svc.modes[r.modeKey];
+  document.getElementById('result-service-name').innerHTML = svc.nameHTML;
+  document.getElementById('result-mode-name').textContent = '\u2192 ' + mode.name;
+  document.getElementById('result-why').textContent = svc.why;
+  document.getElementById('result-mode-desc').textContent = mode.desc;
+  document.getElementById('result-link-service').href = 'services.html' + svc.anchor;
+  document.getElementById('result-link-contact').href = 'about.html?service=' + encodeURIComponent(r.win) + '#contact-form';
+}
+
+document.getElementById('restart-btn').addEventListener('click', function() {
+  answers.fill(null);
+  document.querySelectorAll('.option-btn').forEach(function(b) {
+    b.classList.remove('selected');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  for (var i = 0; i < TOTAL_Q; i++) {
+    var nb = document.getElementById('next-' + i);
+    if (nb) nb.disabled = true;
+  }
+  navigate(0);
+});
+
+/* Boot: resume from the URL if it describes a valid state, otherwise start
+   clean. A result step with no answers behind it falls back to question 1. */
+(function() {
+  var state = readState();
+  if (state) {
+    var restored = restoreAnswers(state.digits);
+    var step = (state.step === RESULT_STEP && restored === 0) ? 0 : state.step;
+    render(step);
+    replaceState(step);
+  } else {
+    render(0);
+    replaceState(0);
+  }
+})();
+
+
+</script>
+</body>
+</html>
