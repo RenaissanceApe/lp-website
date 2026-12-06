@@ -116,6 +116,14 @@ reason (usually a missing permission on the token).
 
 *Deploy* / save.
 
+**6a. Keep Cloudflare Web Analytics off.** When you create the Worker, the route or any new
+Cloudflare site, leave **Web Analytics off**: Cloudflare dashboard → *Web Analytics* → *Disable*
+(or choose no automatic setup if Cloudflare offers it). Cloudflare's analytics injects a script
+from `static.cloudflareinsights.com` into every page, which breaks the Legal page's promise of no
+analytics and no third-party code (it was switched off on 6 Dec 2026, lp-website #112). Then
+check: open `https://www.lumenandpixel.com/` in Chrome, right-click → *Inspect* → *Network* tab,
+reload the page, and type `cloudflareinsights` in the filter box. Expected: **no request listed**.
+
 **7. One test submission.** On a Mac, open *Terminal* and paste:
 
 ```
